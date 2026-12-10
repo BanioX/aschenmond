@@ -55,4 +55,7 @@ Alle offenen Fragen aus dem Auftrag habe ich selbst entschieden. Hier steht, was
 |---|---|---|
 | Steam-Veröffentlichung | Steam braucht ein Partner-Konto und eine App-ID des Nutzers | Electron-Builds sind fertig vorbereitet (`npm run dist:*`); Steam-Upload beschreibt die README. |
 | iOS-/Android-Store | Braucht Konten, Xcode bzw. Android Studio auf einem eigenen Rechner | Capacitor ist eingerichtet; die Schritte stehen in der README. |
-| Mac-Build | Ein signierter Mac-Build braucht einen Mac | Linux und Windows werden hier gebaut; Mac über `npm run dist:mac` auf einem Mac. |
+| Mac-Build | Ein signierter Mac-Build braucht einen Mac | Linux und Windows werden hier gebaut; Mac baut der Workflow `release` auf einem macOS-Runner von GitHub (unsigniert) oder `npm run dist:mac` auf einem Mac. |
+| Windows-Installer | Der NSIS-Installer und die portable .exe brauchen beim Bauen unter Linux Wine | Hier entsteht ein zip mit `Aschenmond.exe`; Installer und portable .exe baut der Workflow `release` auf Windows. |
+| 60 FPS mit 80 Gegnern nachweisen | Der Container hat keine GPU, WebGL läuft in Software (SwiftShader) mit 10 bis 14 Bildern je Sekunde, davon über 90 % im Grafiktreiber | Gemessen wird die Rechenzeit im Spiel: mit 114 Figuren braucht ein Schritt der Welt 0,4 bis 0,9 ms und ein ganzes Bild an Logik 1,1 bis 1,8 ms, also weit unter den 16,7 ms für 60 FPS. Auf echter Hardware mit `?stress` und F3 nachprüfen. |
+| Eine Stunde ohne Fehler und Lecks | Läuft in Software-WebGL nur langsam | `scripts/soak.mjs` spielt eine Stunde mit zufälligen Gesten und Kartenwechseln und misst den Speicher nach erzwungener Bereinigung; Ergebnis in `docs/SOAK.md`. |

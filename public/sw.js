@@ -1,5 +1,5 @@
 // Offline-Cache: beim ersten Laden alles Nötige ablegen, danach zuerst aus dem Cache liefern und im Hintergrund auffrischen.
-const CACHE = 'aschenmond-v1';
+const CACHE = 'aschenmond-v2';
 const CORE = ['./assets/atlas.png', './assets/atlas.json', './assets/logo.png', './', './index.html', './manifest.webmanifest', './favicon.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
