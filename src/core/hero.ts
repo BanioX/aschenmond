@@ -48,6 +48,15 @@ export class HeroCtl {
   aim: { x: number; y: number } | null = null;
   private queue: Gesture[] = [];
   private buffered: { g: Gesture; t: number } | null = null;
+  private warnT: Record<string, number> = {};
+  /** Hinweis über dem Kopf (zu wenig Mana, Ausdauer, Pfeile), höchstens einmal pro Sekunde */
+  private warn(key: string, col: string): void {
+    const t = this.w.t;
+    if (t - (this.warnT[key] ?? -9) < 1) return;
+    this.warnT[key] = t;
+    const a = this.a;
+    this.w.fx.push('text', a.x, a.y, 2.2, 0, 0, col, key);
+  }
   /** Halten: Art, Beginn, Hälfte */
   hold: HalfMap['hold'] | null = null;
   holdT = 0; holdHalf: 'L' | 'R' = 'R'; crossed = false;
@@ -317,11 +326,11 @@ export class HeroCtl {
     if ((this.cat === 'ammo') && act.tags?.includes('ammo')) {
       const n = this.load.ammoCount[this.load.ammo] ?? 0;
       const need = id === 'g_volley' ? 3 : id === 'g_rain' ? 5 : 1;
-      if (n < need) { w.fx.push('text', a.x, a.y, 2.2, 0, 0, '#ff8060', 'noammo'); return; }
+      if (n < need) { this.warn('noammo', '#ff8060'); return; }
       this.load.ammoCount[this.load.ammo] = n - need;
     }
-    if (a.mp < mp) { w.fx.push('text', a.x, a.y, 2.2, 0, 0, '#6090ff', 'nomana'); return; }
-    if (sta > 0 && a.sta < sta * 0.5) { w.fx.push('text', a.x, a.y, 2.2, 0, 0, '#ffd060', 'nostamina'); return; }
+    if (a.mp < mp) { this.warn('nomana', '#6090ff'); return; }
+    if (sta > 0 && a.sta < sta * 0.5) { this.warn('nostamina', '#ffd060'); return; }
     a.mp -= mp; a.sta = Math.max(0, a.sta - sta);
     if (sta > 0) this.staDelay = 0.6;
     // Richtung
@@ -369,7 +378,7 @@ export class HeroCtl {
     const en = this.load.enchants;
     const elem: Elem = dir === 'U' ? en[0] : dir === 'L' ? en[1] : dir === 'R' ? en[2] : dir === 'D' ? en[3] : this.enchant?.elem ?? en[0];
     const cost = 12 * this.costMul('rune');
-    if (a.mp < cost) { this.w.fx.push('text', a.x, a.y, 2.2, 0, 0, '#6090ff', 'nomana'); return; }
+    if (a.mp < cost) { this.warn('nomana', '#6090ff'); return; }
     if (!this.canAct()) return;
     a.mp -= cost;
     this.enchant = { elem, t: this.mastery.perk('enchantLong') ? 22 : 15 };
@@ -518,7 +527,7 @@ export class HeroCtl {
     const a = this.a, f = FORMS[this.load.form];
     if (!f || !this.load.forms.includes(f.id)) return false;
     const cost = f.mp * (this.mastery.perk('formCheap') ? 0.75 : 1);
-    if (a.mp < cost) { this.w.fx.push('text', a.x, a.y, 2.2, 0, 0, '#6090ff', 'nomana'); return false; }
+    if (a.mp < cost) { this.warn('nomana', '#6090ff'); return false; }
     a.mp -= cost;
     this.transformed = true;
     a.form = f.id; a.set = 'form_' + f.id; a.fly = !!f.fly; a.ghost = !!f.ghost;

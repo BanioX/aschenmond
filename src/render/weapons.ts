@@ -12,7 +12,7 @@ const cache = new Map<string, HeldArt>();
 
 function make(w: number, h: number, gx: number, gy: number, draw: (g: CanvasRenderingContext2D) => void): HeldArt {
   const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h);
-  const g = c.getContext('2d')!;
+  const g = c.getContext('2d', { willReadFrequently: true })!;
   g.translate(gx, gy);
   draw(g);
   // Pixel-Look: harte Kante + dunkle Kontur
