@@ -121,6 +121,7 @@ export class AiBrain implements Brain {
     const ok: FoeAttack[] = [];
     for (const k of list) {
       if ((a.cds[k.id] ?? 0) > 0) continue;
+      if (a.has('silence') && (k.kind === 'cast' || k.kind === 'beam' || k.kind === 'heal' || k.kind === 'summon' || k.kind === 'counter')) continue;
       const mn = k.min ?? 0;
       const mx = k.max ?? (k.kind === 'melee' || k.kind === 'cone' ? (k.reach ?? 1.6) + t.r : k.kind === 'charge' ? 9 : k.kind === 'leap' ? 7 : k.kind === 'nova' ? (k.radius ?? 2.5) * 0.9 : 11);
       if (d < mn || d > mx) continue;

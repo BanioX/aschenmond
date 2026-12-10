@@ -39,9 +39,9 @@ He ferries the dead across the willow moor – only to the wrong shore. His lant
 | Damage | 14 |
 | Armour | 8 |
 | Speed | 2.2 |
-| Weaknesses | Fire ×1.25, Light ×1.4, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.25, Light ×1.4, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6, Ice ×0.6 |
-| Traits | Undead (light hits twice as hard, silver ×1.8) |
+| Traits | Undead (light hits twice as hard, silver ×1.4) |
 | Experience, gold | 320, 24–72 |
 | Where | [Willowmoor](World-and-Story.md#willowmoor) |
 
@@ -112,9 +112,9 @@ The last abbess of the Sunken Abbey. She became one with her bell, and every tol
 | Damage | 17 |
 | Armour | 15 |
 | Speed | 1.7 |
-| Weaknesses | Fire ×1.25, Light ×1.3, Lightning ×1.2, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.25, Light ×1.3, Lightning ×1.2, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6 |
-| Traits | Undead (light hits twice as hard, silver ×1.8), Heavy |
+| Traits | Undead (light hits twice as hard, silver ×1.4), Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 650, 60–180 |
 | Where | [Sunken Abbey](World-and-Story.md#sunken-abbey) |
 
@@ -151,9 +151,9 @@ Lord of the Raven Heights, more bird than man. Pressed hard, he bursts into a fl
 | Damage | 22 |
 | Armour | 18 |
 | Speed | 3.2 |
-| Weaknesses | Lightning ×1.5, Fire ×1.2, silver arrows ×1.8 |
+| Weaknesses | Lightning ×1.5, Fire ×1.2, silver arrows ×1.8 at night |
 | Resistances | Wind ×0.5 |
-| Traits | Flying (flies over obstacles), Beast (silver ×1.8) |
+| Traits | Flying (flies over obstacles), Beast (silver ×1.8 at night, ×1.4 by day) |
 | Experience, gold | 800, 72–168 |
 | Where | [Raven Heights](World-and-Story.md#raven-heights) |
 
@@ -227,7 +227,7 @@ Once a captain of the Silver Watch and Brannoc’s friend. Now he drives the iro
 | Speed | 1.9 |
 | Weaknesses | Lightning ×1.5 |
 | Resistances | Fire ×0.8, Poison ×0.4 |
-| Traits | Heavy |
+| Traits | Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 1600, 180–420 |
 | Where | [Silent Monastery](World-and-Story.md#silent-monastery) |
 
@@ -266,7 +266,7 @@ In the ruins of the Circle he forges weapons from fallen stardust. Every hammer 
 | Speed | 2 |
 | Weaknesses | Ice ×1.4, Poison ×1.2 |
 | Resistances | Lightning ×0.3, Fire ×0.6 |
-| Traits | Heavy |
+| Traits | Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 1700, 144–312 |
 | Where | [Star Ruins](World-and-Story.md#star-ruins) |
 
@@ -524,9 +524,9 @@ What the blight leaves of a person: grey skin, glowing eyes, hunger. Harmless al
 | Damage | 8 |
 | Armour | 0 |
 | Speed | 2.9 |
-| Weaknesses | Fire ×1.25, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.25, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6 |
-| Traits | Undead (light hits twice as hard, silver ×1.8), Swarm, stronger at new moon |
+| Traits | Undead (light hits twice as hard, silver ×1.4), Swarm (+10% damage per other swarm foe nearby (up to +30%)), stronger at new moon |
 | Experience, gold | 10, 2–6 (chance 45 %) |
 | Where | [Storm Cliffs](World-and-Story.md#storm-cliffs), [Whisperwood](World-and-Story.md#whisperwood), [Willowmoor](World-and-Story.md#willowmoor), [Sunken Abbey](World-and-Story.md#sunken-abbey), called by Sister Lime |
 
@@ -548,9 +548,9 @@ The abbey bell calls them from the sea. Slow, heavy with water, and they hit har
 | Damage | 12 |
 | Armour | 6 |
 | Speed | 1.6 |
-| Weaknesses | Fire ×1.25, Lightning ×1.4, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.25, Lightning ×1.4, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6, Ice ×0.8 |
-| Traits | Undead (light hits twice as hard, silver ×1.8), Heavy |
+| Traits | Undead (light hits twice as hard, silver ×1.4), Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 16, 2–6 (chance 45 %) |
 | Where | [Storm Cliffs](World-and-Story.md#storm-cliffs), [Sunken Abbey](World-and-Story.md#sunken-abbey), called by The Faceless Ferryman, The Bell Mother |
 
@@ -596,9 +596,9 @@ The ash did not kill the wolves of the willow moor, it only made them hungrier. 
 | Damage | 9 |
 | Armour | 0 |
 | Speed | 3.8 |
-| Weaknesses | Fire ×1.3, Poison ×1.2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.3, Poison ×1.2, silver arrows ×1.8 at night |
 | Resistances | – |
-| Traits | Beast (silver ×1.8), stronger at full moon |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day), stronger at full moon |
 | Experience, gold | 12, 2–6 (chance 45 %) |
 | Where | [Whisperwood](World-and-Story.md#whisperwood), [Willowmoor](World-and-Story.md#willowmoor) |
 
@@ -620,9 +620,9 @@ They eat ash and are never sated. A flock pecks at your eyes and flees before yo
 | Damage | 6 |
 | Armour | 0 |
 | Speed | 4.4 |
-| Weaknesses | Fire ×1.3, Poison ×1.2, Wind ×1.6, Lightning ×1.3, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.3, Poison ×1.2, Wind ×1.6, Lightning ×1.3, silver arrows ×1.8 at night |
 | Resistances | – |
-| Traits | Beast (silver ×1.8), Flying (flies over obstacles), Swarm |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day), Flying (flies over obstacles), Swarm (+10% damage per other swarm foe nearby (up to +30%)) |
 | Experience, gold | 7, 2–6 (chance 45 %) |
 | Where | [Storm Cliffs](World-and-Story.md#storm-cliffs), [Whisperwood](World-and-Story.md#whisperwood), [Willowmoor](World-and-Story.md#willowmoor), [Raven Heights](World-and-Story.md#raven-heights), called by Raven Lord Vael |
 
@@ -716,9 +716,9 @@ A gamekeeper the ash did not wholly take. He keeps his distance and aims well. R
 | Damage | 10 |
 | Armour | 2 |
 | Speed | 2.6 |
-| Weaknesses | Fire ×1.2, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.2, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6 |
-| Traits | Undead (light hits twice as hard, silver ×1.8) |
+| Traits | Undead (light hits twice as hard, silver ×1.4) |
 | Experience, gold | 14, 2–6 (chance 45 %) |
 | Where | [Storm Cliffs](World-and-Story.md#storm-cliffs), [Whisperwood](World-and-Story.md#whisperwood) |
 
@@ -741,9 +741,9 @@ He prayed to the bell until it answered. His lantern swallows spells – meet hi
 | Damage | 10 |
 | Armour | 4 |
 | Speed | 2 |
-| Weaknesses | Fire ×1.25, Light ×1.4, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.25, Light ×1.4, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6 |
-| Traits | Undead (light hits twice as hard, silver ×1.8), Counterspell (throws the hero’s spells back when close) |
+| Traits | Undead (light hits twice as hard, silver ×1.4), Counterspell (throws the hero’s spells back when close) |
 | Experience, gold | 22, 6–18 |
 | Where | [Sunken Abbey](World-and-Story.md#sunken-abbey) |
 
@@ -766,9 +766,9 @@ An echo from the abbey that will not fade. Steel slides through it; light and sp
 | Damage | 11 |
 | Armour | 0 |
 | Speed | 2.4 |
-| Weaknesses | Fire ×1.25, Light ×1.5, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.25, Light ×1.5, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6, plain steel ×0.35 |
-| Traits | Undead (light hits twice as hard, silver ×1.8), Ethereal (plain steel only does 35% damage), Flying (flies over obstacles), stronger at full moon |
+| Traits | Undead (light hits twice as hard, silver ×1.4), Ethereal (plain steel only does 35% damage), Flying (flies over obstacles), stronger at full moon |
 | Experience, gold | 16, 2–6 (chance 45 %) |
 | Where | [Sunken Abbey](World-and-Story.md#sunken-abbey), called by The Bell Mother |
 
@@ -792,9 +792,9 @@ Pale wolves of the pass. Their breath freezes boots to the ground. They shy from
 | Damage | 16 |
 | Armour | 6 |
 | Speed | 3.9 |
-| Weaknesses | Fire ×1.6, Poison ×1.2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.6, Poison ×1.2, silver arrows ×1.8 at night |
 | Resistances | Ice ×0.3 |
-| Traits | Beast (silver ×1.8), stronger at full moon |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day), stronger at full moon |
 | Experience, gold | 30, 6–14 (chance 45 %) |
 | Where | [Frost Pass](World-and-Story.md#frost-pass) |
 
@@ -816,9 +816,9 @@ Fallen pass wardens, frozen in the ice and risen again. Their blades make blood 
 | Damage | 18 |
 | Armour | 14 |
 | Speed | 2.4 |
-| Weaknesses | Fire ×1.6, light additionally ×2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.6, light additionally ×2, silver arrows ×1.4 |
 | Resistances | Poison ×0.4, Shadow ×0.6, Ice ×0.2 |
-| Traits | Undead (light hits twice as hard, silver ×1.8) |
+| Traits | Undead (light hits twice as hard, silver ×1.4) |
 | Experience, gold | 38, 6–14 (chance 45 %) |
 | Where | [Frost Pass](World-and-Story.md#frost-pass), [Silent Monastery](World-and-Story.md#silent-monastery) |
 
@@ -843,7 +843,7 @@ Broken from the walls of the salt mines, given life by the Salt Widow. Slow, but
 | Speed | 1.4 |
 | Weaknesses | Lightning ×1.5, Ice ×1.3 |
 | Resistances | Earth ×0.4, Poison ×0.2, Fire ×0.8 |
-| Traits | Heavy |
+| Traits | Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 70, 18–42 |
 | Where | [Salt Mines](World-and-Story.md#salt-mines), called by The Salt Widow |
 
@@ -866,9 +866,9 @@ Spiders the size of dogs nesting in the tunnels. They always come in numbers.
 | Damage | 13 |
 | Armour | 4 |
 | Speed | 3.6 |
-| Weaknesses | Fire ×1.6, Poison ×1.2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.6, Poison ×1.2, silver arrows ×1.8 at night |
 | Resistances | – |
-| Traits | Beast (silver ×1.8), Swarm |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day), Swarm (+10% damage per other swarm foe nearby (up to +30%)) |
 | Experience, gold | 18, 6–14 (chance 45 %) |
 | Where | [Salt Mines](World-and-Story.md#salt-mines), called by The Salt Widow |
 
@@ -892,7 +892,7 @@ Vael’s bodyguard in black iron. The tower shield covers his whole front – at
 | Speed | 2.1 |
 | Weaknesses | Lightning ×1.3 |
 | Resistances | Shadow ×0.7 |
-| Traits | Front guard (from the front only heavy blows, bashes or spells get through), Heavy |
+| Traits | Front guard (from the front only heavy blows, bashes or spells get through), Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 55, 18–42 |
 | Where | [Raven Heights](World-and-Story.md#raven-heights) |
 
@@ -965,9 +965,9 @@ Hounds of bone and ash that feel nothing any more. Silver and fire break them.
 | Damage | 18 |
 | Armour | 10 |
 | Speed | 3.6 |
-| Weaknesses | Fire ×1.5, Poison ×1.2, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.5, Poison ×1.2, silver arrows ×1.8 at night |
 | Resistances | – |
-| Traits | Beast (silver ×1.8), stronger at new moon |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day), stronger at new moon |
 | Experience, gold | 36, 6–14 (chance 45 %) |
 | Where | [Raven Heights](World-and-Story.md#raven-heights) |
 
@@ -1017,7 +1017,7 @@ Soldiers of the Watch, welded into their armour and led by the Iron Shepherd. Ha
 | Speed | 1.6 |
 | Weaknesses | Lightning ×1.7 |
 | Resistances | Fire ×0.8, Poison ×0.5 |
-| Traits | Heavy |
+| Traits | Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 65, 18–42 |
 | Where | [Frost Pass](World-and-Story.md#frost-pass), [Silent Monastery](World-and-Story.md#silent-monastery), called by The Iron Shepherd |
 
@@ -1044,7 +1044,7 @@ Clots of the nothing behind the moon, welling out of the Scar. At new moon they 
 | Speed | 3.2 |
 | Weaknesses | Light ×1.8, Fire ×1.2 |
 | Resistances | Shadow ×0.2 |
-| Traits | Swarm, stronger at new moon |
+| Traits | Swarm (+10% damage per other swarm foe nearby (up to +30%)), stronger at new moon |
 | Experience, gold | 40, 12–26 (chance 45 %) |
 | Where | [The Scar](World-and-Story.md#the-scar), called by Eclipse Priest, Morvath, the Moon-Eater |
 
@@ -1068,7 +1068,7 @@ A giant of baked ash and embers. It tears chunks from the ground and hurls them.
 | Speed | 1.4 |
 | Weaknesses | Ice ×1.7, Lightning ×1.2 |
 | Resistances | Fire ×0.1, Earth ×0.5 |
-| Traits | Heavy |
+| Traits | Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 220, 36–78 |
 | Where | [The Scar](World-and-Story.md#the-scar) |
 
@@ -1091,9 +1091,9 @@ Huge pale moths drunk on moonlight. Their dust blinds. At full moon they grow re
 | Damage | 24 |
 | Armour | 0 |
 | Speed | 3.8 |
-| Weaknesses | Fire ×1.8, Wind ×1.4, Shadow ×1.3, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.8, Wind ×1.4, Shadow ×1.3, silver arrows ×1.8 at night |
 | Resistances | Light ×0.3 |
-| Traits | Flying (flies over obstacles), Beast (silver ×1.8), stronger at full moon |
+| Traits | Flying (flies over obstacles), Beast (silver ×1.8 at night, ×1.4 by day), stronger at full moon |
 | Experience, gold | 50, 12–26 (chance 45 %) |
 | Where | [The Scar](World-and-Story.md#the-scar), [Ash Desert](World-and-Story.md#ash-desert), called by The Moon Bride |
 
@@ -1116,9 +1116,9 @@ Long-legged hunters of the ash desert. They charge from far away – sidestep.
 | Damage | 30 |
 | Armour | 14 |
 | Speed | 4 |
-| Weaknesses | Fire ×1.3, Poison ×1.2, Ice ×1.4, silver arrows ×1.8 |
+| Weaknesses | Fire ×1.3, Poison ×1.2, Ice ×1.4, silver arrows ×1.8 at night |
 | Resistances | Earth ×0.7 |
-| Traits | Beast (silver ×1.8) |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day) |
 | Experience, gold | 70, 12–26 (chance 45 %) |
 | Where | [Ash Desert](World-and-Story.md#ash-desert), called by The Ash Rider |
 
@@ -1168,7 +1168,7 @@ Armour of polished moonglass with no one left inside. They turn every blow back 
 | Speed | 2.4 |
 | Weaknesses | Earth ×1.4, Lightning ×1.3 |
 | Resistances | Light ×0.2 |
-| Traits | Vulnerable only after a parry (only vulnerable after a parry), Heavy |
+| Traits | Vulnerable only after a parry (only vulnerable after a parry), Heavy (knockback only 30%, stagger half as long) |
 | Experience, gold | 110, 36–78 |
 | Where | [Star Ruins](World-and-Story.md#star-ruins), [Moon Tower](World-and-Story.md#moon-tower), called by The Star Smith |
 
@@ -1268,9 +1268,9 @@ It burrows through the crater floor and bursts up underfoot. Its body is stone a
 | Damage | 32 |
 | Armour | 24 |
 | Speed | 2.8 |
-| Weaknesses | Wind ×1.5, Ice ×1.3, silver arrows ×1.8 |
+| Weaknesses | Wind ×1.5, Ice ×1.3, silver arrows ×1.8 at night |
 | Resistances | Earth ×0.3 |
-| Traits | Beast (silver ×1.8) |
+| Traits | Beast (silver ×1.8 at night, ×1.4 by day) |
 | Experience, gold | 80, 12–26 (chance 45 %) |
 | Where | [The Scar](World-and-Story.md#the-scar) |
 

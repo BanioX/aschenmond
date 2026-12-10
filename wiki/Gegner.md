@@ -39,9 +39,9 @@ Er setzt die Toten über das Weidenmoor – nur ans falsche Ufer. Seine Laterne 
 | Schaden | 14 |
 | Rüstung | 8 |
 | Tempo | 2,2 |
-| Schwächen | Feuer ×1,25, Licht ×1,4, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,25, Licht ×1,4, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6, Eis ×0,6 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8) |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4) |
 | Erfahrung, Gold | 320, 24–72 |
 | Wo | [Weidenmoor](Welt-und-Geschichte.md#weidenmoor) |
 
@@ -112,9 +112,9 @@ Die letzte Äbtissin der Versunkenen Abtei. Sie wurde eins mit ihrer Glocke, und
 | Schaden | 17 |
 | Rüstung | 15 |
 | Tempo | 1,7 |
-| Schwächen | Feuer ×1,25, Licht ×1,3, Blitz ×1,2, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,25, Licht ×1,3, Blitz ×1,2, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8), Schwer |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4), Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 650, 60–180 |
 | Wo | [Versunkene Abtei](Welt-und-Geschichte.md#versunkene-abtei) |
 
@@ -151,9 +151,9 @@ Herr der Rabenhöhen, mehr Vogel als Mensch. Wird er bedrängt, zerfällt er in 
 | Schaden | 22 |
 | Rüstung | 18 |
 | Tempo | 3,2 |
-| Schwächen | Blitz ×1,5, Feuer ×1,2, Silberpfeile ×1,8 |
+| Schwächen | Blitz ×1,5, Feuer ×1,2, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | Wind ×0,5 |
-| Eigenschaften | Fliegt (fliegt über Hindernisse), Bestie (Silber ×1,8) |
+| Eigenschaften | Fliegt (fliegt über Hindernisse), Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag) |
 | Erfahrung, Gold | 800, 72–168 |
 | Wo | [Rabenhöhen](Welt-und-Geschichte.md#rabenhöhen) |
 
@@ -227,7 +227,7 @@ Einst Hauptmann der Silbernen Wacht und Brannocs Freund. Jetzt treibt er die Eis
 | Tempo | 1,9 |
 | Schwächen | Blitz ×1,5 |
 | Resistenzen | Feuer ×0,8, Gift ×0,4 |
-| Eigenschaften | Schwer |
+| Eigenschaften | Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 1600, 180–420 |
 | Wo | [Schweigendes Kloster](Welt-und-Geschichte.md#schweigendes-kloster) |
 
@@ -266,7 +266,7 @@ Er schmiedet in den Ruinen des Zirkels Waffen aus gefallenem Sternenstaub. Jeder
 | Tempo | 2 |
 | Schwächen | Eis ×1,4, Gift ×1,2 |
 | Resistenzen | Blitz ×0,3, Feuer ×0,6 |
-| Eigenschaften | Schwer |
+| Eigenschaften | Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 1700, 144–312 |
 | Wo | [Sternenruinen](Welt-und-Geschichte.md#sternenruinen) |
 
@@ -524,9 +524,9 @@ Was die Fäule von einem Menschen übrig lässt: graue Haut, glühende Augen, Hu
 | Schaden | 8 |
 | Rüstung | 0 |
 | Tempo | 2,9 |
-| Schwächen | Feuer ×1,25, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,25, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8), Schwarm, stärker bei Neumond |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4), Schwarm (+10 % Schaden je weiterem Schwarm-Gegner in der Nähe (bis +30 %)), stärker bei Neumond |
 | Erfahrung, Gold | 10, 2–6 (Chance 45 %) |
 | Wo | [Sturmklippen](Welt-und-Geschichte.md#sturmklippen), [Flüsterwald](Welt-und-Geschichte.md#flüsterwald), [Weidenmoor](Welt-und-Geschichte.md#weidenmoor), [Versunkene Abtei](Welt-und-Geschichte.md#versunkene-abtei), gerufen von Schwester Kalk |
 
@@ -548,9 +548,9 @@ Die Glocke der Abtei ruft sie aus dem Meer. Sie sind langsam, schwer von Wasser 
 | Schaden | 12 |
 | Rüstung | 6 |
 | Tempo | 1,6 |
-| Schwächen | Feuer ×1,25, Blitz ×1,4, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,25, Blitz ×1,4, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6, Eis ×0,8 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8), Schwer |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4), Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 16, 2–6 (Chance 45 %) |
 | Wo | [Sturmklippen](Welt-und-Geschichte.md#sturmklippen), [Versunkene Abtei](Welt-und-Geschichte.md#versunkene-abtei), gerufen von Der Fährmann ohne Gesicht, Die Glockenmutter |
 
@@ -596,9 +596,9 @@ Die Asche hat die Wölfe des Weidenmoors nicht getötet, nur hungriger gemacht. 
 | Schaden | 9 |
 | Rüstung | 0 |
 | Tempo | 3,8 |
-| Schwächen | Feuer ×1,3, Gift ×1,2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,3, Gift ×1,2, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | – |
-| Eigenschaften | Bestie (Silber ×1,8), stärker bei Vollmond |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag), stärker bei Vollmond |
 | Erfahrung, Gold | 12, 2–6 (Chance 45 %) |
 | Wo | [Flüsterwald](Welt-und-Geschichte.md#flüsterwald), [Weidenmoor](Welt-und-Geschichte.md#weidenmoor) |
 
@@ -620,9 +620,9 @@ Sie fressen Asche und werden davon nicht satt. Ein Schwarm hackt nach den Augen 
 | Schaden | 6 |
 | Rüstung | 0 |
 | Tempo | 4,4 |
-| Schwächen | Feuer ×1,3, Gift ×1,2, Wind ×1,6, Blitz ×1,3, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,3, Gift ×1,2, Wind ×1,6, Blitz ×1,3, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | – |
-| Eigenschaften | Bestie (Silber ×1,8), Fliegt (fliegt über Hindernisse), Schwarm |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag), Fliegt (fliegt über Hindernisse), Schwarm (+10 % Schaden je weiterem Schwarm-Gegner in der Nähe (bis +30 %)) |
 | Erfahrung, Gold | 7, 2–6 (Chance 45 %) |
 | Wo | [Sturmklippen](Welt-und-Geschichte.md#sturmklippen), [Flüsterwald](Welt-und-Geschichte.md#flüsterwald), [Weidenmoor](Welt-und-Geschichte.md#weidenmoor), [Rabenhöhen](Welt-und-Geschichte.md#rabenhöhen), gerufen von Rabenfürst Vael |
 
@@ -716,9 +716,9 @@ Ein Wildhüter, den die Asche nicht ganz genommen hat. Er hält Abstand und ziel
 | Schaden | 10 |
 | Rüstung | 2 |
 | Tempo | 2,6 |
-| Schwächen | Feuer ×1,2, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,2, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8) |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4) |
 | Erfahrung, Gold | 14, 2–6 (Chance 45 %) |
 | Wo | [Sturmklippen](Welt-und-Geschichte.md#sturmklippen), [Flüsterwald](Welt-und-Geschichte.md#flüsterwald) |
 
@@ -741,9 +741,9 @@ Er betete zur Glocke, bis sie antwortete. Seine Laterne verschluckt Zauber – g
 | Schaden | 10 |
 | Rüstung | 4 |
 | Tempo | 2 |
-| Schwächen | Feuer ×1,25, Licht ×1,4, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,25, Licht ×1,4, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8), Zauberbann (wirft Zauber des Helden in der Nähe zurück) |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4), Zauberbann (wirft Zauber des Helden in der Nähe zurück) |
 | Erfahrung, Gold | 22, 6–18 |
 | Wo | [Versunkene Abtei](Welt-und-Geschichte.md#versunkene-abtei) |
 
@@ -766,9 +766,9 @@ Ein Echo aus der Abtei, das nicht verklingen will. Stahl gleitet durch ihn hindu
 | Schaden | 11 |
 | Rüstung | 0 |
 | Tempo | 2,4 |
-| Schwächen | Feuer ×1,25, Licht ×1,5, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,25, Licht ×1,5, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6, Stahl ohne Element ×0,35 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8), Geisterhaft (Stahl ohne Element macht nur 35 % Schaden), Fliegt (fliegt über Hindernisse), stärker bei Vollmond |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4), Geisterhaft (Stahl ohne Element macht nur 35 % Schaden), Fliegt (fliegt über Hindernisse), stärker bei Vollmond |
 | Erfahrung, Gold | 16, 2–6 (Chance 45 %) |
 | Wo | [Versunkene Abtei](Welt-und-Geschichte.md#versunkene-abtei), gerufen von Die Glockenmutter |
 
@@ -792,9 +792,9 @@ Bleiche Wölfe des Passes. Ihr Atem friert Stiefel am Boden fest. Feuer scheuen 
 | Schaden | 16 |
 | Rüstung | 6 |
 | Tempo | 3,9 |
-| Schwächen | Feuer ×1,6, Gift ×1,2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,6, Gift ×1,2, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | Eis ×0,3 |
-| Eigenschaften | Bestie (Silber ×1,8), stärker bei Vollmond |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag), stärker bei Vollmond |
 | Erfahrung, Gold | 30, 6–14 (Chance 45 %) |
 | Wo | [Frostpass](Welt-und-Geschichte.md#frostpass) |
 
@@ -816,9 +816,9 @@ Gefallene Passwächter, im Eis erstarrt und wieder aufgestanden. Ihre Klingen la
 | Schaden | 18 |
 | Rüstung | 14 |
 | Tempo | 2,4 |
-| Schwächen | Feuer ×1,6, Licht zusätzlich ×2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,6, Licht zusätzlich ×2, Silberpfeile ×1,4 |
 | Resistenzen | Gift ×0,4, Schatten ×0,6, Eis ×0,2 |
-| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,8) |
+| Eigenschaften | Untot (Licht trifft doppelt, Silber ×1,4) |
 | Erfahrung, Gold | 38, 6–14 (Chance 45 %) |
 | Wo | [Frostpass](Welt-und-Geschichte.md#frostpass), [Schweigendes Kloster](Welt-und-Geschichte.md#schweigendes-kloster) |
 
@@ -843,7 +843,7 @@ Aus den Wänden der Salzminen gebrochen, von der Salzwitwe beseelt. Langsam, abe
 | Tempo | 1,4 |
 | Schwächen | Blitz ×1,5, Eis ×1,3 |
 | Resistenzen | Erde ×0,4, Gift ×0,2, Feuer ×0,8 |
-| Eigenschaften | Schwer |
+| Eigenschaften | Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 70, 18–42 |
 | Wo | [Salzminen](Welt-und-Geschichte.md#salzminen), gerufen von Die Salzwitwe |
 
@@ -866,9 +866,9 @@ Spinnen so groß wie Hunde, die in den Stollen nisten. Sie kommen immer zu viele
 | Schaden | 13 |
 | Rüstung | 4 |
 | Tempo | 3,6 |
-| Schwächen | Feuer ×1,6, Gift ×1,2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,6, Gift ×1,2, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | – |
-| Eigenschaften | Bestie (Silber ×1,8), Schwarm |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag), Schwarm (+10 % Schaden je weiterem Schwarm-Gegner in der Nähe (bis +30 %)) |
 | Erfahrung, Gold | 18, 6–14 (Chance 45 %) |
 | Wo | [Salzminen](Welt-und-Geschichte.md#salzminen), gerufen von Die Salzwitwe |
 
@@ -892,7 +892,7 @@ Vaels Leibwache in schwarzem Eisen. Der Turmschild deckt die ganze Front – gre
 | Tempo | 2,1 |
 | Schwächen | Blitz ×1,3 |
 | Resistenzen | Schatten ×0,7 |
-| Eigenschaften | Deckung vorn (von vorn nur mit schweren Hieben, Schildstößen oder Zaubern zu treffen), Schwer |
+| Eigenschaften | Deckung vorn (von vorn nur mit schweren Hieben, Schildstößen oder Zaubern zu treffen), Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 55, 18–42 |
 | Wo | [Rabenhöhen](Welt-und-Geschichte.md#rabenhöhen) |
 
@@ -965,9 +965,9 @@ Hunde aus Knochen und Asche, die nichts mehr fühlen. Silber und Feuer brechen s
 | Schaden | 18 |
 | Rüstung | 10 |
 | Tempo | 3,6 |
-| Schwächen | Feuer ×1,5, Gift ×1,2, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,5, Gift ×1,2, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | – |
-| Eigenschaften | Bestie (Silber ×1,8), stärker bei Neumond |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag), stärker bei Neumond |
 | Erfahrung, Gold | 36, 6–14 (Chance 45 %) |
 | Wo | [Rabenhöhen](Welt-und-Geschichte.md#rabenhöhen) |
 
@@ -1017,7 +1017,7 @@ Soldaten der Wacht, in ihre Rüstungen geschweißt und vom Eisenhirten geführt.
 | Tempo | 1,6 |
 | Schwächen | Blitz ×1,7 |
 | Resistenzen | Feuer ×0,8, Gift ×0,5 |
-| Eigenschaften | Schwer |
+| Eigenschaften | Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 65, 18–42 |
 | Wo | [Frostpass](Welt-und-Geschichte.md#frostpass), [Schweigendes Kloster](Welt-und-Geschichte.md#schweigendes-kloster), gerufen von Der Eisenhirte |
 
@@ -1044,7 +1044,7 @@ Klumpen aus dem Nichts hinter dem Mond, die aus der Narbe quellen. Bei Neumond t
 | Tempo | 3,2 |
 | Schwächen | Licht ×1,8, Feuer ×1,2 |
 | Resistenzen | Schatten ×0,2 |
-| Eigenschaften | Schwarm, stärker bei Neumond |
+| Eigenschaften | Schwarm (+10 % Schaden je weiterem Schwarm-Gegner in der Nähe (bis +30 %)), stärker bei Neumond |
 | Erfahrung, Gold | 40, 12–26 (Chance 45 %) |
 | Wo | [Die Narbe](Welt-und-Geschichte.md#die-narbe), gerufen von Finsternispriester, Morvath, der Mondfresser |
 
@@ -1068,7 +1068,7 @@ Ein Riese aus verbackener Asche und Glut. Er reißt Brocken aus dem Boden und wi
 | Tempo | 1,4 |
 | Schwächen | Eis ×1,7, Blitz ×1,2 |
 | Resistenzen | Feuer ×0,1, Erde ×0,5 |
-| Eigenschaften | Schwer |
+| Eigenschaften | Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 220, 36–78 |
 | Wo | [Die Narbe](Welt-und-Geschichte.md#die-narbe) |
 
@@ -1091,9 +1091,9 @@ Riesige bleiche Falter, die vom Mondlicht trunken sind. Ihr Staub blendet. Bei V
 | Schaden | 24 |
 | Rüstung | 0 |
 | Tempo | 3,8 |
-| Schwächen | Feuer ×1,8, Wind ×1,4, Schatten ×1,3, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,8, Wind ×1,4, Schatten ×1,3, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | Licht ×0,3 |
-| Eigenschaften | Fliegt (fliegt über Hindernisse), Bestie (Silber ×1,8), stärker bei Vollmond |
+| Eigenschaften | Fliegt (fliegt über Hindernisse), Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag), stärker bei Vollmond |
 | Erfahrung, Gold | 50, 12–26 (Chance 45 %) |
 | Wo | [Die Narbe](Welt-und-Geschichte.md#die-narbe), [Aschenwüste](Welt-und-Geschichte.md#aschenwüste), gerufen von Die Mondbraut |
 
@@ -1116,9 +1116,9 @@ Langbeinige Jäger der Aschenwüste. Sie nehmen Anlauf aus großer Entfernung �
 | Schaden | 30 |
 | Rüstung | 14 |
 | Tempo | 4 |
-| Schwächen | Feuer ×1,3, Gift ×1,2, Eis ×1,4, Silberpfeile ×1,8 |
+| Schwächen | Feuer ×1,3, Gift ×1,2, Eis ×1,4, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | Erde ×0,7 |
-| Eigenschaften | Bestie (Silber ×1,8) |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag) |
 | Erfahrung, Gold | 70, 12–26 (Chance 45 %) |
 | Wo | [Aschenwüste](Welt-und-Geschichte.md#aschenwüste), gerufen von Der Aschenreiter |
 
@@ -1168,7 +1168,7 @@ Rüstungen aus poliertem Mondglas, in denen niemand mehr steckt. Sie werfen jede
 | Tempo | 2,4 |
 | Schwächen | Erde ×1,4, Blitz ×1,3 |
 | Resistenzen | Licht ×0,2 |
-| Eigenschaften | Nur nach Parade verwundbar (nur nach einer Parade verwundbar), Schwer |
+| Eigenschaften | Nur nach Parade verwundbar (nur nach einer Parade verwundbar), Schwer (Rückstoß nur 30 %, Taumeln halb so lang) |
 | Erfahrung, Gold | 110, 36–78 |
 | Wo | [Sternenruinen](Welt-und-Geschichte.md#sternenruinen), [Mondturm](Welt-und-Geschichte.md#mondturm), gerufen von Der Sternenschmied |
 
@@ -1268,9 +1268,9 @@ Sie wühlt sich durch den Kraterboden und bricht unter den Füßen hervor. Ihr L
 | Schaden | 32 |
 | Rüstung | 24 |
 | Tempo | 2,8 |
-| Schwächen | Wind ×1,5, Eis ×1,3, Silberpfeile ×1,8 |
+| Schwächen | Wind ×1,5, Eis ×1,3, Silberpfeile ×1,8 bei Nacht |
 | Resistenzen | Erde ×0,3 |
-| Eigenschaften | Bestie (Silber ×1,8) |
+| Eigenschaften | Bestie (Silber ×1,8 bei Nacht, ×1,4 am Tag) |
 | Erfahrung, Gold | 80, 12–26 (Chance 45 %) |
 | Wo | [Die Narbe](Welt-und-Geschichte.md#die-narbe) |
 

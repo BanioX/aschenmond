@@ -322,10 +322,10 @@ Ladestufen der Kugeln ab 0 s, 0,6 s, 1,3 s Halten. Mondfaktoren gelten nur nacht
 | Brennt | `burn` | ja | 0,5 s |   | `#ff7a2a` |
 | Unterkühlt | `chill` | ja |   | 35 % | `#8fdcff` |
 | Gefroren | `freeze` | ja |   |   | `#c8f0ff` |
-| Geschockt | `shock` | ja | 0,7 s |   | `#d9d2ff` |
+| Geschockt | `shock` | ja | 0,5 s |   | `#d9d2ff` |
 | Gefesselt | `root` | ja |   |   | `#7a9a3a` |
 | Blutet | `bleed` | ja | 0,5 s |   | `#b01e2a` |
-| Vergiftet | `poison` | ja | 1 s |   | `#8ccf3a` |
+| Vergiftet | `poison` | ja | 0,5 s |   | `#8ccf3a` |
 | Geblendet | `blind` | ja |   |   | `#fff1b0` |
 | Verflucht | `curse` | ja |   |   | `#8a5ad6` |
 | Taumelt | `stagger` | ja |   |   | `#e0d0a0` |
@@ -334,7 +334,7 @@ Ladestufen der Kugeln ab 0 s, 0,6 s, 1,3 s Halten. Mondfaktoren gelten nur nacht
 | Verwundbar | `vulnerable` | ja |   |   | `#ff4060` |
 | Verstummt | `silence` | ja |   |   | `#9090a0` |
 | Eile | `haste` |   |   |   | `#ffd060` |
-| Heilung | `regen` |   | 1 s |   | `#7fe07f` |
+| Heilung | `regen` |   | 0,5 s |   | `#7fe07f` |
 | Bannschutz | `ward` |   |   |   | `#8fdcff` |
 | Steinhaut | `stoneskin` |   |   |   | `#b08a55` |
 | Entzug | `drain` |   |   |   | `#8a5ad6` |

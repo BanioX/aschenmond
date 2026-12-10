@@ -3,14 +3,14 @@
  * Wechselwirkungen der Elemente. Feste Schrittweite 1/60 s, keine Darstellung. Visuelle Ereignisse
  * gehen in einen Ringpuffer (fx), spielrelevante (Tod, Erfahrung) in events.
  */
-import { Actor, SI, STATUS_IDS, T_BEAST, T_BOSS, T_COUNTER, T_ETHEREAL, T_FLY, T_GUARD, T_PARRYONLY, T_UNDEAD, TRAIT_BITS, NST } from './actor';
+import { Actor, SI, STATUS_IDS, T_BEAST, T_BOSS, T_COUNTER, T_ETHEREAL, T_FLY, T_GUARD, T_PARRYONLY, T_UNDEAD, T_HEAVY, T_SWARM, TRAIT_BITS, NST } from './actor';
 import { computeDamage, DIFF, guardCheck, ngScale } from './combat';
 import type { GameMap } from './map';
-import { foeMoonMul, moonElemMul, type Clock } from './moon';
+import { foeMoonMul, isNight, moonElemMul, type Clock } from './moon';
 import { Rng } from './rng';
 import type { ActionDef, Difficulty, Elem, FoeAttack, FoeDef, ProjSpec, StatusApply, StatusId } from './types';
 import { angDiff, wrap } from './math';
-import { LIGHT_VS_UNDEAD, REACTIONS, SILVER_VS_BEAST, STATUSES, type ZoneSpec } from '../data/elements';
+import { BLIND_MISS, HEAVY_VULN, LIGHT_VS_UNDEAD, REACTIONS, SILVER_VS_BEAST, STATUSES, SWARM_BONUS, SWARM_R, type ZoneSpec } from '../data/elements';
 
 // ------------------------------------------------------------------------------------------------
 export type FxType = 'hit' | 'crit' | 'block' | 'parry' | 'die' | 'shoot' | 'cast' | 'blast' | 'heal' | 'text' | 'shake' | 'flash' | 'sfx'
@@ -551,7 +551,7 @@ export class World {
     if (a.kind === 'hero' && a.has('ward') && STATUSES[s.id].bad && s.id !== 'stagger') dur *= 0.5;
     const fresh = a.st[i] <= 0;
     a.st[i] = Math.max(a.st[i], dur);
-    a.stPow[i] = Math.max(fresh ? 0 : a.stPow[i], s.pow ?? 0.3);
+    a.stPow[i] = Math.max(fresh ? 0 : a.stPow[i], s.pow ?? STATUSES[s.id].slow ?? 0.3);
     if (s.id === 'freeze' || s.id === 'stagger') { a.act = null; a.atk = null; }
     if (fresh) this.fx.push('status', a.x, a.y, 1.6, 0, 0, STATUSES[s.id].color, s.id, a.id);
   }
@@ -590,7 +590,8 @@ export class World {
       m *= moonElemMul(elem, this.clock);
       if (elem === 'light' && (t.traits & T_UNDEAD)) m *= LIGHT_VS_UNDEAD;
     }
-    if (silver && ((t.traits & T_BEAST) || (t.traits & T_UNDEAD))) m *= SILVER_VS_BEAST;
+    if (silver && (t.traits & T_BEAST)) m *= isNight(this.clock) ? SILVER_VS_BEAST : 1 + (SILVER_VS_BEAST - 1) / 2;
+    else if (silver && (t.traits & T_UNDEAD)) m *= 1 + (SILVER_VS_BEAST - 1) / 2;
     return m;
   }
 
@@ -640,6 +641,8 @@ export class World {
       t.kx -= Math.cos(fromA) * 0.6; t.ky -= Math.sin(fromA) * 0.6;
       return 'block';
     }
+    // Geblendet: Angriffe gehen oft daneben
+    if (src.has('blind') && src !== t && !o.proj && this.rng.next() < BLIND_MISS) { if (!o.quiet) this.fx.push('dodge', t.x, t.y, 1.5, 0, 0, '#fff1b0', 'miss', t.id); return 'miss'; }
     // Nur nach Parade verwundbar
     let extra = 1;
     if ((t.traits & T_PARRYONLY) && t.stagger <= 0 && !t.has('freeze')) {
@@ -651,6 +654,8 @@ export class World {
     if (t.has('vulnerable')) extra *= 1.3;
     if (t.has('curse')) extra *= 1 + t.pow('curse');
     if (src.has('weaken')) extra *= 0.7;
+    // Schwarm: jeder weitere Schwarm-Gegner in der Nähe macht stärker
+    if (src.traits & T_SWARM) { let n = 0; for (const o2 of this.actors) if (o2 !== src && o2.alive && (o2.traits & T_SWARM) && Math.abs(o2.x - src.x) < SWARM_R && Math.abs(o2.y - src.y) < SWARM_R && ++n >= 3) break; extra *= 1 + SWARM_BONUS * n; }
     if (t.kind === 'hero' && t.has('stoneskin')) extra *= 1 - t.pow('stoneskin');
     if (t.kind === 'hero' && t.has('ward')) {
       // Eisschild schluckt Schaden
@@ -677,9 +682,9 @@ export class World {
     const drain = (o.drain ?? 0) + (src.has('drain') ? src.pow('drain') : 0);
     if (drain > 0 && src.alive) { const h = dmg * drain; src.hp = Math.min(src.hpMax, src.hp + h); }
     // Rückstoß, Taumeln
-    const kb = (o.knock ?? 0) * (t.traits & T_BOSS ? 0.15 : 1) / Math.max(0.6, t.mass * 0.6);
+    const kb = (o.knock ?? 0) * (t.traits & T_BOSS ? 0.15 : t.traits & T_HEAVY ? 0.3 : 1) / Math.max(0.6, t.mass * 0.6);
     if (kb > 0) { const ka = o.ka ?? fromA + Math.PI; t.kx += Math.cos(ka) * kb * 6; t.ky += Math.sin(ka) * kb * 6; }
-    if (o.stagger && !(t.traits & T_BOSS && o.stagger < 1)) { t.stagger = Math.max(t.stagger, o.stagger * (t.traits & T_BOSS ? 0.4 : 1)); if (t.stagger > 0.2) { t.atk = null; t.act = null; t.state = 'stagger'; } }
+    if (o.stagger && !(t.traits & T_BOSS && o.stagger < 1)) { t.stagger = Math.max(t.stagger, o.stagger * (t.traits & T_BOSS ? 0.4 : t.traits & T_HEAVY ? 0.5 : 1)); if (t.stagger > 0.2) { t.atk = null; t.act = null; t.state = 'stagger'; } }
     else if (t.kind !== 'hero' && !(t.traits & T_BOSS) && dmg > t.hpMax * 0.12) { t.stagger = Math.max(t.stagger, 0.25); t.atk = null; t.state = 'stagger'; }
     if (t.kind === 'hero') { t.stagger = Math.max(t.stagger, o.heavy || dmg > t.hpMax * 0.2 ? 0.45 : 0.18); t.act = null; t.blockT = -1; }
     this.fx.push(crit ? 'crit' : 'hit', t.x, t.y, 1.2, fromA + Math.PI, dmg, o.elem || (o.magic ? 'magic' : ''), t.kind === 'hero' ? 'hero' : src.kind === 'hero' ? 'by' : '', t.id, src.id);
@@ -687,6 +692,8 @@ export class World {
     // Wechselwirkungen
     if (o.elem && !o.noReact) this.react(src, t, o.elem, o.base);
     if (o.status) this.applyStatus(t, o.status);
+    // Schwere Treffer brechen die Deckung: kurz verwundbar
+    if (o.heavy && t.alive && t.kind !== 'hero') this.applyStatus(t, { id: 'vulnerable', dur: HEAVY_VULN });
     if (o.elem === 'storm' && o.proj && o.proj.chain > 0) this.chain(src, t, o.proj);
     // Held-Rückruf (Meisterschaft, Verbundangriff)
     if (src.kind === 'hero') this.heroCtl?.onHit?.(o, dmg, t);

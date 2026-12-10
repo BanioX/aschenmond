@@ -18,14 +18,14 @@ Elemental hits leave states. When a second element hits a matching state, a **re
 | <img src="../img/st_shock.png" alt="Shocked" width="24"> | <a id="shocked"></a>**Shocked** | Damage over time: every 0.5 s 1.2% of max life × (1 + power) + 1 | Lightning, Thunder arrow | 2 |
 | <img src="../img/st_root.png" alt="Rooted" width="24"> | <a id="rooted"></a>**Rooted** | Cannot move. Bosses only 35% of the duration | Net arrow | 3 |
 | <img src="../img/st_bleed.png" alt="Bleeding" width="24"> | <a id="bleeding"></a>**Bleeding** | Damage over time: every 0.5 s 1.2% of max life × (1 + power) + 1 | Bite | – |
-| <img src="../img/st_poison.png" alt="Poisoned" width="24"> | <a id="poisoned"></a>**Poisoned** | Damage over time: 80% of bleeding | Poison, Venom arrow | 4 |
-| <img src="../img/st_blind.png" alt="Blinded" width="24"> | <a id="blinded"></a>**Blinded** | Trigger for the Eclipse reaction, otherwise currently no effect of its own | Light, Peck | 4 |
+| <img src="../img/st_poison.png" alt="Poisoned" width="24"> | <a id="poisoned"></a>**Poisoned** | Damage over time: every 0.5 s 80% of bleeding | Poison, Venom arrow | 4 |
+| <img src="../img/st_blind.png" alt="Blinded" width="24"> | <a id="blinded"></a>**Blinded** | 40% of melee attacks miss; trigger for the Eclipse reaction | Light, Peck | 4 |
 | <img src="../img/st_curse.png" alt="Cursed" width="24"> | <a id="cursed"></a>**Cursed** | Damage taken rises by the power | Shadow | 3 |
 | <img src="../img/st_stagger.png" alt="Staggered" width="24"> | <a id="staggered"></a>**Staggered** | Interrupts and holds in place. Bosses only 35% of the duration | Earth | 9 |
 | <img src="../img/st_slow.png" alt="Slowed" width="24"> | <a id="slowed"></a>**Slowed** | Movement slowed (by the power), shorter steps | Wind | 3 |
 | <img src="../img/st_weaken.png" alt="Weakened" width="24"> | <a id="weakened"></a>**Weakened** | Damage dealt −30% | Poison, Shadow, Howl | 2 |
-| <img src="../img/st_vulnerable.png" alt="Vulnerable" width="24"> | <a id="vulnerable"></a>**Vulnerable** | Damage taken +30% | – | – |
-| <img src="../img/st_silence.png" alt="Silenced" width="24"> | <a id="silenced"></a>**Silenced** | Currently has no effect of its own in combat | – | 2 |
+| <img src="../img/st_vulnerable.png" alt="Vulnerable" width="24"> | <a id="vulnerable"></a>**Vulnerable** | Damage taken +30%; every heavy hit makes foes vulnerable for 2.5 s | – | – |
+| <img src="../img/st_silence.png" alt="Silenced" width="24"> | <a id="silenced"></a>**Silenced** | No actions that cost mana; foes cannot cast, heal or summon | – | 2 |
 
 ### Helpful
 
@@ -54,7 +54,7 @@ Bosses, Hunters and the final boss stay frozen, rooted or staggered for only 35%
 ## Special hits
 
 - **Light against undead:** ×2 on top of weaknesses.
-- **Silver arrows** against beasts and undead: ×1.8.
+- **Silver arrows** against beasts at night: ×1.8; by day and against undead half the bonus.
 - **Ethereal** foes take only 35% damage from plain steel.
 
 ## Moon and time of day

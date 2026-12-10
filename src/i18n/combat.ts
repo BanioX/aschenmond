@@ -8,6 +8,7 @@ export const COMBAT: Table = {
   'fx.cancel': ['Abgebrochen', 'Cancelled'],
   'fx.noammo': ['Keine Pfeile', 'No arrows'],
   'fx.nomana': ['Kein Mana', 'No mana'],
+  'fx.silenced': ['Verstummt', 'Silenced'],
   'fx.nostamina': ['Erschöpft', 'Exhausted'],
   'fx.net': ['Gefangen', 'Netted'],
   'fx.parry': ['Pariert!', 'Parried!'],

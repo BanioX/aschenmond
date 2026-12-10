@@ -329,6 +329,7 @@ export class HeroCtl {
       if (n < need) { this.warn('noammo', '#ff8060'); return; }
       this.load.ammoCount[this.load.ammo] = n - need;
     }
+    if (mp > 0 && a.has('silence')) { this.warn('silenced', '#9090a0'); return; }
     if (a.mp < mp) { this.warn('nomana', '#6090ff'); return; }
     if (sta > 0 && a.sta < sta * 0.5) { this.warn('nostamina', '#ffd060'); return; }
     a.mp -= mp; a.sta = Math.max(0, a.sta - sta);

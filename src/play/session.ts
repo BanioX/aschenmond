@@ -561,7 +561,7 @@ export class Session implements ViewHost, StoryHost {
     if (u.hp) h.hp = Math.min(h.hpMax, h.hp + (u.hp <= 1 ? h.hpMax * u.hp : u.hp));
     if (u.mp) h.mp = Math.min(h.mpMax, h.mp + (u.mp <= 1 ? h.mpMax * u.mp : u.mp));
     if (u.sta) h.sta = Math.min(h.staMax, h.sta + (u.sta <= 1 ? h.staMax * u.sta : u.sta));
-    if (u.cure) for (const k of ['burn', 'poison', 'bleed', 'curse', 'chill', 'blind', 'weaken'] as const) h.st[SI[k]] = 0;
+    if (u.cure) for (const k of u.cure) h.st[SI[k]] = 0;
     w.fx.push('heal', h.x, h.y, 1.5, 0, 0, '#9fef8f');
     audio.sfx('potion');
     this.ui.changed();

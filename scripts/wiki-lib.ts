@@ -104,13 +104,15 @@ export const TRAIT_NAMES: Record<string, Txt> = {
   counterspell: ['Zauberbann', 'Counterspell'], flying: ['Fliegt', 'Flying'], ethereal: ['Geisterhaft', 'Ethereal'], swarm: ['Schwarm', 'Swarm'], beast: ['Bestie', 'Beast'], heavy: ['Schwer', 'Heavy'],
 };
 export const TRAIT_DESC: Record<string, Txt> = {
-  undead: ['Licht trifft doppelt, Silber ×1,8', 'light hits twice as hard, silver ×1.8'],
+  undead: ['Licht trifft doppelt, Silber ×1,4', 'light hits twice as hard, silver ×1.4'],
   guardFront: ['von vorn nur mit schweren Hieben, Schildstößen oder Zaubern zu treffen', 'from the front only heavy blows, bashes or spells get through'],
   parryOnly: ['nur nach einer Parade verwundbar', 'only vulnerable after a parry'],
   counterspell: ['wirft Zauber des Helden in der Nähe zurück', 'throws the hero’s spells back when close'],
   flying: ['fliegt über Hindernisse', 'flies over obstacles'],
   ethereal: ['Stahl ohne Element macht nur 35 % Schaden', 'plain steel only does 35% damage'],
-  beast: ['Silber ×1,8', 'silver ×1.8'],
+  beast: ['Silber ×1,8 bei Nacht, ×1,4 am Tag', 'silver ×1.8 at night, ×1.4 by day'],
+  heavy: ['Rückstoß nur 30 %, Taumeln halb so lang', 'knockback only 30%, stagger half as long'],
+  swarm: ['+10 % Schaden je weiterem Schwarm-Gegner in der Nähe (bis +30 %)', '+10% damage per other swarm foe nearby (up to +30%)'],
 };
 export const MOON_BIND: Record<'full' | 'new', Txt> = { full: ['stärker bei Vollmond', 'stronger at full moon'], new: ['stärker bei Neumond', 'stronger at new moon'] };
 
@@ -122,14 +124,14 @@ export const STATUS_DESC: Record<string, Txt> = {
   shock: ['Schaden über Zeit: alle 0,5 s 1,2 % des Lebens × (1 + Stärke) + 1', 'Damage over time: every 0.5 s 1.2% of max life × (1 + power) + 1'],
   root: ['Kann sich nicht bewegen. Bosse nur 35 % der Dauer', 'Cannot move. Bosses only 35% of the duration'],
   bleed: ['Schaden über Zeit: alle 0,5 s 1,2 % des Lebens × (1 + Stärke) + 1', 'Damage over time: every 0.5 s 1.2% of max life × (1 + power) + 1'],
-  poison: ['Schaden über Zeit: 80 % des Werts von Blutung', 'Damage over time: 80% of bleeding'],
-  blind: ['Auslöser für die Reaktion Finsternis, sonst derzeit ohne eigene Wirkung', 'Trigger for the Eclipse reaction, otherwise currently no effect of its own'],
+  poison: ['Schaden über Zeit: alle 0,5 s 80 % des Werts von Blutung', 'Damage over time: every 0.5 s 80% of bleeding'],
+  blind: ['40 % der Nahkampf-Angriffe gehen daneben; Auslöser für die Reaktion Finsternis', '40% of melee attacks miss; trigger for the Eclipse reaction'],
   curse: ['Erlittener Schaden steigt um die Stärke', 'Damage taken rises by the power'],
   stagger: ['Unterbricht und hält fest. Bosse nur 35 % der Dauer', 'Interrupts and holds in place. Bosses only 35% of the duration'],
   slow: ['Bewegung langsamer (um die Stärke), Schritte kürzer', 'Movement slowed (by the power), shorter steps'],
   weaken: ['Verursachter Schaden −30 %', 'Damage dealt −30%'],
-  vulnerable: ['Erlittener Schaden +30 %', 'Damage taken +30%'],
-  silence: ['Hat im Kampf derzeit keine eigene Wirkung', 'Currently has no effect of its own in combat'],
+  vulnerable: ['Erlittener Schaden +30 %; jeder schwere Treffer macht Gegner 2,5 s verwundbar', 'Damage taken +30%; every heavy hit makes foes vulnerable for 2.5 s'],
+  silence: ['Keine Aktionen, die Mana kosten; Gegner zaubern, heilen und rufen nicht', 'No actions that cost mana; foes cannot cast, heal or summon'],
   haste: ['Schneller in Bewegung und Aktionen (um die Stärke)', 'Faster movement and actions (by the power)'],
   regen: ['Heilt alle 0,5 s die halbe Stärke als Anteil vom Leben', 'Heals half the power as a share of max life every 0.5 s'],
   ward: ['Fängt Schaden bis Stärke × Leben ab, schädliche Zustände halten halb so lang', 'Absorbs damage up to power × max life; harmful states last half as long'],

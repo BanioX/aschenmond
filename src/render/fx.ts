@@ -184,7 +184,7 @@ export class FxLayer {
       }
       case 'react': this.burst('spark', f.x, f.y, 1, 30, 7, { c: ci, life: 0.6, up: 3 }); this.emit('ring', f.x, f.y, 0.2, { life: 0.4, s0: 0.2, s1: f.v, c: ci }); this.light(f.x, f.y, 8, c, 0.6, 1.6); this.text(f.x, f.y, 2.6, t('react.' + f.s), c); sfx('reaction'); break;
       case 'heal': this.burst('glow', f.x, f.y, 0.4, 10, 0.8, { c: 0x9fef8f, life: 0.8, up: 2, s0: 0.25, g: -1 }); if (this.numbersOn && f.v) this.number(f.x, f.y, f.z + 0.5, Math.round(f.v), '#8fef7f', false, 0.9, '+'); sfx('heal', { vol: 0.6 }); break;
-      case 'text': this.text(f.x, f.y, f.z, this.textOf(f.s), c); if (f.s.startsWith('combo.')) sfx('reaction', { pitch: 1.3 }); if (f.s === 'nomana') sfx('no_mana'); if (f.s === 'nostamina') sfx('no_stamina'); break;
+      case 'text': this.text(f.x, f.y, f.z, this.textOf(f.s), c); if (f.s.startsWith('combo.')) sfx('reaction', { pitch: 1.3 }); if (f.s === 'nomana' || f.s === 'silenced') sfx('no_mana'); if (f.s === 'nostamina') sfx('no_stamina'); break;
       case 'shake': this.kick(f.v); break;
       case 'flash': if (!this.reduceFlash) { this.flash = Math.max(this.flash, f.v); this.flashColor = ci; } break;
       case 'tell': sfx(f.c === '#ff3030' ? 'foe_tell_red' : 'foe_tell', { vol: 0.7 }); break;

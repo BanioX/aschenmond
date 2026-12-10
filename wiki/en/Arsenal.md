@@ -320,7 +320,7 @@ Special arrows for the art Ammunition. The factor applies to bow damage. Shops s
 | <img src="../img/ammo_fire.png" alt="Fire" width="24"> | **Fire** | ×1.1 | Fire, blast 1.6 m, [Burning](States-and-Reactions.md#burning) (3 s, power 0.3) | 4 | 1× [Ember Core](Items.md#materials) | from the start |
 | <img src="../img/ammo_net.png" alt="Net" width="24"> | **Net** | ×0.4 | net, [Rooted](States-and-Reactions.md#rooted) (2.5 s) | 3 | 1× [Hide](Items.md#materials) | quest “The Silent Catch” |
 | <img src="../img/ammo_splinter.png" alt="Splinter" width="24"> | **Splinter** | ×0.7 | – | 3 | 1× [Bone Shards](Items.md#materials) | quest “Star Ore” |
-| <img src="../img/ammo_silver.png" alt="Silver" width="24"> | **Silver** | ×1.4 | ×1.8 against beasts and undead | 7 | 1× [Silver Ingot](Items.md#materials) | quest “Ash over Grauhafen” |
+| <img src="../img/ammo_silver.png" alt="Silver" width="24"> | **Silver** | ×1.4 | ×1.8 against beasts at night, otherwise half the bonus | 7 | 1× [Silver Ingot](Items.md#materials) | quest “Ash over Grauhafen” |
 | <img src="../img/ammo_frost.png" alt="Frost" width="24"> | **Frost** | ×1 | Ice, [Chilled](States-and-Reactions.md#chilled) (3 s, power 0.4) | 4 | 1× [Frost Salt](Items.md#materials) | quest “The Frozen Patrol” |
 | <img src="../img/ammo_venom.png" alt="Venom" width="24"> | **Venom** | ×0.9 | Poison, [Poisoned](States-and-Reactions.md#poisoned) (5 s, power 0.3) | 4 | 1× [Venom Sac](Items.md#materials) | quest “Bread for the Refugees” |
 | <img src="../img/ammo_thunder.png" alt="Thunder" width="24"> | **Thunder** | ×1 | Lightning, [Shocked](States-and-Reactions.md#shocked) (2 s, power 0.3) | 5 | 1× [Storm Glass](Items.md#materials) | quest “Ash in the Blood” |

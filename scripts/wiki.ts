@@ -184,7 +184,8 @@ function elemFactors(d: FoeDef, c: Ctx): { weak: string; strong: string } {
     else if (v < 1) strong.push(`${elemName(e, c.lang)} ×${c.n(v)}`);
   }
   if (d.traits?.includes('undead')) weak.push(c.x(`Licht zusätzlich ×${c.n(LIGHT_VS_UNDEAD)}`, `light additionally ×${c.n(LIGHT_VS_UNDEAD)}`));
-  if (d.traits?.includes('undead') || d.traits?.includes('beast')) weak.push(c.x(`Silberpfeile ×${c.n(SILVER_VS_BEAST)}`, `silver arrows ×${c.n(SILVER_VS_BEAST)}`));
+  if (d.traits?.includes('beast')) weak.push(c.x(`Silberpfeile ×${c.n(SILVER_VS_BEAST)} bei Nacht`, `silver arrows ×${c.n(SILVER_VS_BEAST)} at night`));
+  else if (d.traits?.includes('undead')) weak.push(c.x(`Silberpfeile ×${c.n(1 + (SILVER_VS_BEAST - 1) / 2)}`, `silver arrows ×${c.n(1 + (SILVER_VS_BEAST - 1) / 2)}`));
   if (d.traits?.includes('ethereal')) strong.push(c.x('Stahl ohne Element ×0,35', 'plain steel ×0.35'));
   return { weak: weak.join(', ') || '–', strong: strong.join(', ') || '–' };
 }
@@ -511,7 +512,7 @@ const PAGES: Page[] = [
         ...mdTable(['', c.x('Pfeil', 'Arrow'), c.x('Schaden', 'Damage'), c.x('Wirkung', 'Effect'), c.x('Preis je Pfeil', 'Price per arrow'), c.x('Herstellen aus', 'Crafted from'), c.x('Freischaltung', 'Unlock')],
           Object.values(AMMO).map((a) => {
             const fx = [a.elem ? elemName(a.elem, c.lang) : '', a.proj.blast ? c.x(`Explosion ${c.n(a.proj.blast)} m`, `blast ${c.n(a.proj.blast)} m`) : '', a.proj.net ? c.x('Netz', 'net') : '',
-              a.status ? statusStr(a.status, c) : '', a.id === 'silver' ? c.x(`×${c.n(SILVER_VS_BEAST)} gegen Bestien und Untote`, `×${c.n(SILVER_VS_BEAST)} against beasts and undead`) : ''].filter(Boolean).join(', ');
+              a.status ? statusStr(a.status, c) : '', a.id === 'silver' ? c.x(`×${c.n(SILVER_VS_BEAST)} gegen Bestien bei Nacht, sonst halb so viel Bonus`, `×${c.n(SILVER_VS_BEAST)} against beasts at night, otherwise half the bonus`) : ''].filter(Boolean).join(', ');
             return [c.img('ammo_' + a.id, ammoName(a.id, c.lang), 24), `**${ammoName(a.id, c.lang)}**`, `×${c.n(a.mult)}`, fx || '–', String(a.price), (a.craft ?? []).map(([m, n]) => `${n}× ${c.link('items', itemName(m, c), anchor(c.x('Materialien', 'Materials')))}`).join(', ') || '–', unlockText('ammo', a.id, START.ammo)];
           }), 'llr'), '');
       // Schildarten
@@ -817,7 +818,7 @@ const PAGES: Page[] = [
           REACTIONS.map((r) => [`**${c.t('react.' + r.id).replace(/!$/, '')}**`, r.on.map((s) => statusName(s, c)).join(c.x(' oder ', ' or ')), r.hit.map((e) => elemName(e, c.lang)).join(c.x(' oder ', ' or ')), `×${c.n(r.mult)} (${elemName(r.elem, c.lang)})`, `${c.n(r.radius)} m`, r.consume ? c.x('verbraucht', 'consumed') : c.x('bleibt', 'remains'), r.spawn ? c.x('Fläche: ', 'area: ') + zoneStr(r.spawn, c) : '–']), 'lllrrll'), '',
         c.x('## Besondere Treffer', '## Special hits'), '',
         `- ${c.x(`**Licht gegen Untote:** ×${c.n(LIGHT_VS_UNDEAD)} zusätzlich zu den Schwächen.`, `**Light against undead:** ×${c.n(LIGHT_VS_UNDEAD)} on top of weaknesses.`)}`,
-        `- ${c.x(`**Silberpfeile** gegen Bestien und Untote: ×${c.n(SILVER_VS_BEAST)}.`, `**Silver arrows** against beasts and undead: ×${c.n(SILVER_VS_BEAST)}.`)}`,
+        `- ${c.x(`**Silberpfeile** gegen Bestien bei Nacht: ×${c.n(SILVER_VS_BEAST)}; am Tag und gegen Untote die Hälfte des Bonus.`, `**Silver arrows** against beasts at night: ×${c.n(SILVER_VS_BEAST)}; by day and against undead half the bonus.`)}`,
         `- ${c.x('**Geisterhafte** Gegner nehmen von Stahl ohne Element nur 35 % Schaden.', '**Ethereal** foes take only 35% damage from plain steel.')}`, '');
       // Mond
       out.push(c.x('## Mond und Tageszeit', '## Moon and time of day'), '',

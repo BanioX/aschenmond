@@ -18,14 +18,14 @@ Treffer mit Elementen hinterlassen Zustände. Trifft ein zweites Element auf ein
 | <img src="img/st_shock.png" alt="Geschockt" width="24"> | <a id="geschockt"></a>**Geschockt** | Schaden über Zeit: alle 0,5 s 1,2 % des Lebens × (1 + Stärke) + 1 | Blitz, Pfeil Donner | 2 |
 | <img src="img/st_root.png" alt="Gefesselt" width="24"> | <a id="gefesselt"></a>**Gefesselt** | Kann sich nicht bewegen. Bosse nur 35 % der Dauer | Pfeil Netz | 3 |
 | <img src="img/st_bleed.png" alt="Blutet" width="24"> | <a id="blutet"></a>**Blutet** | Schaden über Zeit: alle 0,5 s 1,2 % des Lebens × (1 + Stärke) + 1 | Biss | – |
-| <img src="img/st_poison.png" alt="Vergiftet" width="24"> | <a id="vergiftet"></a>**Vergiftet** | Schaden über Zeit: 80 % des Werts von Blutung | Gift, Pfeil Gift | 4 |
-| <img src="img/st_blind.png" alt="Geblendet" width="24"> | <a id="geblendet"></a>**Geblendet** | Auslöser für die Reaktion Finsternis, sonst derzeit ohne eigene Wirkung | Licht, Hacken | 4 |
+| <img src="img/st_poison.png" alt="Vergiftet" width="24"> | <a id="vergiftet"></a>**Vergiftet** | Schaden über Zeit: alle 0,5 s 80 % des Werts von Blutung | Gift, Pfeil Gift | 4 |
+| <img src="img/st_blind.png" alt="Geblendet" width="24"> | <a id="geblendet"></a>**Geblendet** | 40 % der Nahkampf-Angriffe gehen daneben; Auslöser für die Reaktion Finsternis | Licht, Hacken | 4 |
 | <img src="img/st_curse.png" alt="Verflucht" width="24"> | <a id="verflucht"></a>**Verflucht** | Erlittener Schaden steigt um die Stärke | Schatten | 3 |
 | <img src="img/st_stagger.png" alt="Taumelt" width="24"> | <a id="taumelt"></a>**Taumelt** | Unterbricht und hält fest. Bosse nur 35 % der Dauer | Erde | 9 |
 | <img src="img/st_slow.png" alt="Verlangsamt" width="24"> | <a id="verlangsamt"></a>**Verlangsamt** | Bewegung langsamer (um die Stärke), Schritte kürzer | Wind | 3 |
 | <img src="img/st_weaken.png" alt="Geschwächt" width="24"> | <a id="geschwächt"></a>**Geschwächt** | Verursachter Schaden −30 % | Gift, Schatten, Heulen | 2 |
-| <img src="img/st_vulnerable.png" alt="Verwundbar" width="24"> | <a id="verwundbar"></a>**Verwundbar** | Erlittener Schaden +30 % | – | – |
-| <img src="img/st_silence.png" alt="Verstummt" width="24"> | <a id="verstummt"></a>**Verstummt** | Hat im Kampf derzeit keine eigene Wirkung | – | 2 |
+| <img src="img/st_vulnerable.png" alt="Verwundbar" width="24"> | <a id="verwundbar"></a>**Verwundbar** | Erlittener Schaden +30 %; jeder schwere Treffer macht Gegner 2,5 s verwundbar | – | – |
+| <img src="img/st_silence.png" alt="Verstummt" width="24"> | <a id="verstummt"></a>**Verstummt** | Keine Aktionen, die Mana kosten; Gegner zaubern, heilen und rufen nicht | – | 2 |
 
 ### Nützlich
 
@@ -54,7 +54,7 @@ Bosse, Häscher und der Endgegner werden nur 35 % der Dauer eingefroren, gefesse
 ## Besondere Treffer
 
 - **Licht gegen Untote:** ×2 zusätzlich zu den Schwächen.
-- **Silberpfeile** gegen Bestien und Untote: ×1,8.
+- **Silberpfeile** gegen Bestien bei Nacht: ×1,8; am Tag und gegen Untote die Hälfte des Bonus.
 - **Geisterhafte** Gegner nehmen von Stahl ohne Element nur 35 % Schaden.
 
 ## Mond und Tageszeit

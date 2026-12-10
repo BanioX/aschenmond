@@ -145,10 +145,10 @@ export const STATUSES: Record<StatusId, StatusDef> = {
   burn: { id: 'burn', bad: true, color: '#ff7a2a', tick: 0.5 },
   chill: { id: 'chill', bad: true, color: '#8fdcff', slow: 0.35 },
   freeze: { id: 'freeze', bad: true, color: '#c8f0ff' },
-  shock: { id: 'shock', bad: true, color: '#d9d2ff', tick: 0.7 },
+  shock: { id: 'shock', bad: true, color: '#d9d2ff', tick: 0.5 },
   root: { id: 'root', bad: true, color: '#7a9a3a' },
   bleed: { id: 'bleed', bad: true, color: '#b01e2a', tick: 0.5 },
-  poison: { id: 'poison', bad: true, color: '#8ccf3a', tick: 1 },
+  poison: { id: 'poison', bad: true, color: '#8ccf3a', tick: 0.5 },
   blind: { id: 'blind', bad: true, color: '#fff1b0' },
   curse: { id: 'curse', bad: true, color: '#8a5ad6' },
   stagger: { id: 'stagger', bad: true, color: '#e0d0a0' },
@@ -157,7 +157,7 @@ export const STATUSES: Record<StatusId, StatusDef> = {
   vulnerable: { id: 'vulnerable', bad: true, color: '#ff4060' },
   silence: { id: 'silence', bad: true, color: '#9090a0' },
   haste: { id: 'haste', bad: false, color: '#ffd060' },
-  regen: { id: 'regen', bad: false, color: '#7fe07f', tick: 1 },
+  regen: { id: 'regen', bad: false, color: '#7fe07f', tick: 0.5 },
   ward: { id: 'ward', bad: false, color: '#8fdcff' },
   stoneskin: { id: 'stoneskin', bad: false, color: '#b08a55' },
   drain: { id: 'drain', bad: false, color: '#8a5ad6' },
@@ -175,6 +175,13 @@ export const REACTIONS: Reaction[] = [
   { id: 'petrify', on: ['root'], hit: ['earth', 'ice'], mult: 1.4, radius: 1.2, consume: false, elem: 'earth', color: '#b08a55' },
 ];
 
-/** Licht gegen Untote, Silber gegen Bestien bei Nacht */
+/** Geblendet: Anteil der Nahkampf-Angriffe, die danebengehen */
+export const BLIND_MISS = 0.4;
+/** Schwarm: je weiterem Schwarm-Gegner im Umkreis (bis 3) mehr Schaden */
+export const SWARM_R = 3;
+export const SWARM_BONUS = 0.1;
+/** Schwere Treffer machen Gegner so lange verwundbar (Sekunden) */
+export const HEAVY_VULN = 2.5;
+/** Licht gegen Untote; Silber gegen Bestien (bei Nacht voll, am Tag und gegen Untote halb) */
 export const LIGHT_VS_UNDEAD = 2;
 export const SILVER_VS_BEAST = 1.8;
