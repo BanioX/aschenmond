@@ -23,7 +23,7 @@ import { CATS } from '../core/types';
 import { FOES } from '../data/foes';
 import { ITEMS, STARTER } from '../data/items';
 import { lootTableFor } from '../data/loot';
-import { COMPANIONS, DIALOGS, MAPS, NPCS, QUESTS, SCENES } from '../data/story';
+import { COMPANIONS, DIALOGS, MAPS, MERCY, NPCS, QUESTS, SCENES, isEventTag } from '../data/story';
 import { input } from '../input/input';
 import { audio } from '../audio/audio';
 import type { Track, Ambience } from '../audio/api';
@@ -139,6 +139,9 @@ export class Session implements ViewHost, StoryHost {
     for (const [gi, g] of (def.foes ?? []).entries()) {
       const tag = g.once ?? '';
       if (tag && this.save.done.includes(def.id + ':' + tag)) continue;
+      // Ereignis- und Bossgruppen erscheinen erst, wenn die Geschichte sie ruft ({ fight: tag })
+      const armed = !isEventTag(tag) || (this.st.flags['fight_' + tag] ?? 0) !== 0;
+      if (!armed) continue;
       if (!FOES[g.id]) continue;
       const n = g.n ?? 1, r = g.r ?? 1.5;
       for (let i = 0; i < n; i++) {
@@ -148,7 +151,7 @@ export class Session implements ViewHost, StoryHost {
         const a = w.spawn(g.id, fx, fy);
         a.tag = tag;
         if (g.elite) this.makeElite(a);
-        if (a.def?.rank === 'boss' || a.def?.rank === 'final') a.aggro = false;
+        if (a.def?.rank === 'boss' || a.def?.rank === 'final') a.aggro = isEventTag(tag);
       }
     }
     // Truhen-Zustand
@@ -180,6 +183,13 @@ export class Session implements ViewHost, StoryHost {
     audio.ambience((def.ambient as Ambience) ?? 'none');
     this.ui.areaTitle(tx(def.name), def.desc ? tx(def.desc) : '');
     this.storyEvent({ reach: def.id, x, y });
+    for (const en of def.enter ?? []) {
+      const key = def.id + ':enter:' + en.once;
+      if (this.save.done.includes(key) || !checkAll(en.if, this)) continue;
+      this.save.done.push(key);
+      this.applyFx(en.fx);
+      this.storyEvent(null);
+    }
     this.autosave();
     this.ui.changed();
   }
@@ -357,11 +367,60 @@ export class Session implements ViewHost, StoryHost {
       this.save.party.orders[a.name] = ord;
     }
   }
+  /**
+   * Kampf aus der Geschichte: `tag` ruft die Gruppe mit diesem once-Merker herbei,
+   * `yield:<foe>` lässt den Gegner aufgeben (zählt als besiegt), `resume` setzt den Kampf nach einem Gnade-Gespräch fort.
+   */
   private fight(tag: string): void {
-    const w = this.world; if (!w) return;
-    for (const a of w.actors) if (a.tag === tag && a.team === 1) { a.aggro = true; }
+    const w = this.world, def = this.def;
+    if (tag === 'resume') { if (w) for (const a of w.actors) if (a.team === 1 && a.alive && a.tag) a.aggro = true; return; }
+    if (tag.startsWith('yield:')) { this.yieldFoe(tag.slice(6)); return; }
+    this.st.flags['fight_' + tag] = 1;
+    if (!w || !def) return;
     const npcA = w.actors.find((q) => q.npc === tag);
-    if (npcA) { w.remove(npcA); }
+    if (npcA) w.remove(npcA);
+    if (!w.actors.some((a) => a.tag === tag)) {
+      if (this.save.done.includes(def.id + ':' + tag)) return;
+      const reqs: LookReq[] = [];
+      for (const g of def.foes ?? []) {
+        if (g.once !== tag || !FOES[g.id]) continue;
+        const n = g.n ?? 1, r = g.r ?? 1.5;
+        for (let i = 0; i < n; i++) {
+          const a0 = (i / n) * Math.PI * 2, rr = n > 1 ? r * 0.7 : 0;
+          let fx = g.x + Math.cos(a0) * rr, fy = g.y + Math.sin(a0) * rr;
+          if (!w.map.free(fx, fy, FOES[g.id].r)) { fx = g.x; fy = g.y; }
+          const a = w.spawn(g.id, fx, fy);
+          a.tag = tag; a.aggro = true;
+          if (g.elite) this.makeElite(a);
+          w.fx.push('summon', fx, fy, 0);
+        }
+        const rq = this.lookFor(g.id); if (rq) reqs.push(rq);
+      }
+      if (reqs.length) void this.scene.bakeAll(reqs);
+    }
+    for (const a of w.actors) if (a.tag === tag && a.team === 1) a.aggro = true;
+  }
+  /** Gegner gibt auf: verschwindet ohne Tod, zählt aber für Quests und Kodex */
+  private yieldFoe(id: string): void {
+    const w = this.world; if (!w) return;
+    const a = w.actors.find((q) => q.alive && q.def?.id === id);
+    if (!a) return;
+    w.fx.push('summon', a.x, a.y, 0);
+    w.remove(a);
+    this.events([{ type: 'kill', id, n: a.def?.xp ?? 0, x: a.x, y: a.y, a }]);
+  }
+  /** Gnade-Gespräch mitten im Bosskampf, wenn der Boss wankt */
+  private mercyCheck(): void {
+    const w = this.world; if (!w || this.mode !== 'play') return;
+    for (const m of MERCY) {
+      if ((this.st.flags[m.flag] ?? 0) === 0 || (this.st.flags['mercy_' + m.foe] ?? 0) !== 0) continue;
+      const a = w.actors.find((q) => q.alive && q.def?.id === m.foe);
+      if (!a || a.hp > a.hpMax * m.hp) continue;
+      this.st.flags['mercy_' + m.foe] = 1;
+      for (const q of w.actors) if (q.team === 1) { q.aggro = false; q.state = 'idle'; }
+      this.ui.talk(m.foe, m.dialog);
+      return;
+    }
   }
 
   // ================================================================= Erfahrung, Beute
@@ -400,9 +459,23 @@ export class Session implements ViewHost, StoryHost {
 
   // ================================================================= Geschichte
   storyEvent(ev: { kill?: string; talk?: string; reach?: string; x?: number; y?: number } | null): void {
-    if (storyProgress(this, QUESTS, ev)) this.ui.changed();
+    if (storyProgress(this, QUESTS, ev)) { this.ui.changed(); this.refreshNpcs(); }
   }
-  applyFx(fx: Effect[] | undefined): void { apply(fx, this, QUESTS); }
+  applyFx(fx: Effect[] | undefined): void { apply(fx, this, QUESTS); if (fx?.length) this.refreshNpcs(); }
+  /** Personen mit Bedingung (`if`) kommen und gehen, sobald sich die Geschichte ändert */
+  refreshNpcs(): void {
+    const w = this.world, def = this.def;
+    if (!w || !def) return;
+    const bake: LookReq[] = [];
+    for (const n of def.npcs ?? []) {
+      const nd = NPCS[n.id]; if (!nd?.if) continue;
+      const ok = checkAll(nd.if, this) && !this.st.hidden.includes(n.id);
+      const a = w.actors.find((q) => q.npc === n.id);
+      if (ok && !a) { this.spawnNpc(w, n.id, n.x, n.y); const r = this.lookFor('npc|' + n.id); if (r) bake.push(r); }
+      else if (!ok && a && this.mode === 'play') w.remove(a);
+    }
+    if (bake.length) void this.scene.bakeAll(bake);
+  }
 
   // ================================================================= Bild für Bild
   tick(dt: number): void {
@@ -543,6 +616,7 @@ export class Session implements ViewHost, StoryHost {
     }
     // Nebel/Entdecken
     if (Math.random() < 0.05) this.storyEvent({ reach: def.id, x: h.x, y: h.y });
+    this.mercyCheck();
     // Interaktion in der Nähe
     this.near = this.findNear();
     // Boss-Erkennung

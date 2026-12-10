@@ -7,6 +7,7 @@
 import { GameMap, Ter, type PropInst } from './map';
 import { Rng, hashStr } from './rng';
 import type { Txt } from '../i18n';
+import type { Cond, Effect } from './story';
 
 export type Layout = 'yard' | 'town' | 'forest' | 'marsh' | 'mountain' | 'cave' | 'crypt' | 'ruins' | 'crater' | 'arena' | 'interior';
 export interface MapDef {
@@ -39,6 +40,8 @@ export interface MapDef {
   /** Wegpunkte, die per Weg verbunden werden */
   paths?: [number, number][][];
   boss?: string;
+  /** Einmal beim Betreten (Kapitel-Titel, Szenen): once = Merker, if = Bedingungen */
+  enter?: { once: string; if?: Cond[]; fx: Effect[] }[];
   /** Dichte der Füllung 0..1 */
   density?: number;
   /** Rand: was die Karte umschließt */
