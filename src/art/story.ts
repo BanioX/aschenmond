@@ -1739,7 +1739,7 @@ export function paintStory(id: string, c: HTMLCanvasElement): void {
 
 interface TitleCache { key: string; bg: HTMLCanvasElement; fog: HTMLCanvasElement; fg: HTMLCanvasElement; mx: number; my: number; mr: number; k: number; flakes: Float32Array; }
 let titleCache: TitleCache | null = null;
-const T_MX = 0.66, T_MY = 0.36, T_MR = 0.26;
+const T_MX = 0.78, T_MY = 0.5, T_MR = 0.22;
 
 function titleBg(s: S): void {
   const { w, h } = s;

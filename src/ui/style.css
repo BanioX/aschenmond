@@ -91,7 +91,7 @@ button { font: inherit; color: inherit; }
 .title .logo { margin-top: 4vh; text-align: center; }
 .title .logo h1 { margin: 0; font-weight: normal; font-size: clamp(42px, 9vw, 96px); letter-spacing: 0.16em; color: var(--silver-hi); text-shadow: 0 0 18px rgba(168, 200, 255, 0.25), 0 3px 0 #000; }
 .title .logo img { width: min(70vw, 520px); image-rendering: pixelated; }
-.title .logo p { margin: 4px 0 0; color: var(--dim); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8em; }
+.title .logo p { margin: 4px 0 0; color: #b9b2a8; text-shadow: 0 1px 2px #000, 0 0 8px #000, 0 0 14px #000; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8em; }
 .title .foot { color: #5a5357; font-size: 0.75em; }
 .moonbg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 

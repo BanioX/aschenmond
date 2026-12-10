@@ -11,6 +11,7 @@ import type { Actor } from '../core/actor';
 import { CATS, ELEMS, type Cat, type Elem } from '../core/types';
 import { writeSlot, writeSettings, loadAllSlots } from '../platform/storage';
 import { input } from '../input/input';
+import { FOES } from '../data/foes';
 import { audio } from '../audio/audio';
 import { nav } from './nav';
 import { h, toast } from './dom';
@@ -97,7 +98,29 @@ export class App implements SessionUi {
 
   // ================================================================= Ablauf
   async boot(): Promise<void> {
+    if (new URLSearchParams(location.search).has('stress')) { await this.stress(); return; }
     await Menus.title(this);
+  }
+
+  /** Stresstest (?stress): 80 Gegner um den Helden, Debug-Anzeige an, ohne Spielstand zu schreiben */
+  private async stress(): Promise<void> {
+    const n = Number(new URLSearchParams(location.search).get('stress')) || 80;
+    const s = fresh('normal');
+    Session.newSave(s);
+    s.map = 'sturmklippen';
+    await this.start(s, -1, false, true);
+    const sess = this.session!, w = sess.world!;
+    const h = w.hero;
+    h.hpMax = h.hp = 1e6;
+    const pool = Object.keys(FOES).filter((k) => FOES[k].rank === 'minion' && FOES[k].ch === 1).slice(0, 6);
+    for (let i = 0; i < n; i++) {
+      const a0 = i * 2.39996, rr = 3 + (i % 10) * 0.9;
+      let x = h.x + Math.cos(a0) * rr, y = h.y + Math.sin(a0) * rr;
+      if (!w.map.free(x, y, 0.4)) { x = h.x; y = h.y; }
+      w.spawn(pool[i % pool.length], x, y).aggro = true;
+    }
+    await this.scene.bakeAll(pool.map((id) => sess.lookFor(id)).filter((r): r is NonNullable<typeof r> => !!r));
+    this.dbgOn = true; sess.debug = true;
   }
 
   async newGame(slot: number, diff: SaveData['diff']): Promise<void> {
@@ -117,10 +140,10 @@ export class App implements SessionUi {
     await this.start(migrate(s), slot, false);
   }
 
-  private async start(s: SaveData, slot: number, isNew: boolean): Promise<void> {
+  private async start(s: SaveData, slot: number, isNew: boolean, temp = false): Promise<void> {
     Menus.closeAll();
     this.showLoading(0, '');
-    const sess = new Session(s, slot, this.settings, this.scene, this, (d) => writeSlot(slot, d));
+    const sess = new Session(s, slot, this.settings, this.scene, this, temp ? () => {} : (d) => writeSlot(slot, d));
     sess.ringReq = (c) => this.openRing(c, null);
     sess.uiReq = (w) => { if (w === 'debug') { this.dbgOn = !this.dbgOn; sess.debug = this.dbgOn; } else this.openMenu(w === 'pause' ? 'pause' : w); };
     this.session = sess;
