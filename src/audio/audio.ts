@@ -1,5 +1,5 @@
 /**
- * Audio-Schicht von Aschenmond: reine WebAudio-API, alles prozedural (keine Samples).
+ * Audio-Schicht von Moonsworn: reine WebAudio-API, alles prozedural (keine Samples).
  *
  * Mischpult:
  *   Musik-Tracks ─→ music ─→ duck ─┐

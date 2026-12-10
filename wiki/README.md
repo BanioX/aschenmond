@@ -1,14 +1,14 @@
 <!-- Automatisch erzeugt mit npm run wiki – nicht von Hand bearbeiten -->
 
-# Aschenmond – Wiki
+# Moonsworn – Wiki
 
-<img src="img/logo.png" alt="Aschenmond" width="192">
+<img src="img/logo.png" alt="Moonsworn" width="192">
 
-<img src="img/story_ch1_moon.png" alt="Aschenmond" width="640">
+<img src="img/story_ch1_moon.png" alt="Selume" width="640">
 
 *Ein Mond stirbt. Ein Schwur bleibt.*
 
-**Aschenmond** ist ein Dark-Fantasy-Action-RPG in Iso-Ansicht. Du spielst Taren, einen Rekruten der Silbernen Wacht, unter einem sterbenden Mond. Gekämpft wird mit Gesten: Tippen, Wischen und Halten in einem Kreis. Es gibt keine Klassen. Acht Kampfkünste stehen dir offen, und jede wird stärker, je öfter du sie benutzt. Waffen, Zauber und Gestalten wählst du über ein Ringmenü.
+**Moonsworn** ist ein Dark-Fantasy-Action-RPG in Iso-Ansicht. Du spielst Taren, einen Rekruten der Silbernen Wacht, unter einem sterbenden Mond. Gekämpft wird mit Gesten: Tippen, Wischen und Halten in einem Kreis. Es gibt keine Klassen. Acht Kampfkünste stehen dir offen, und jede wird stärker, je öfter du sie benutzt. Waffen, Zauber und Gestalten wählst du über ein Ringmenü.
 
 <img src="img/hero.png" alt="Taren" width="96">
 

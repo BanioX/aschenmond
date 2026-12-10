@@ -1,11 +1,11 @@
 /**
- * Schriftzug „ASCHENMOND“ (eigene, kantige Lettern ohne Schrift-Import) vor einem gesprungenen Aschenmond,
+ * Schriftzug „MOONSWORN“ (eigene, kantige Lettern ohne Schrift-Import) vor einem gesprungenen Aschenmond,
  * dazu das App-Zeichen: grauer Mond mit Riss, davor ein Schwert im Nachtboden.
  */
 import { Pix, artRng, type Reg } from './pix';
 import { C } from './palette';
 
-// Lettern 7×10 (M 9×10), # = gefüllt. Kantig, unten leicht gespornt.
+// Lettern 7×10 (M und W 9×10), # = gefüllt. Kantig, unten leicht gespornt.
 const GLYPHS: Record<string, string[]> = {
   A: ['..###..', '.##.##.', '##...##', '##...##', '##...##', '#######', '##...##', '##...##', '##...##', '##...##'],
   S: ['.######', '##.....', '##.....', '##.....', '.#####.', '.....##', '.....##', '.....##', '.....##', '######.'],
@@ -16,6 +16,8 @@ const GLYPHS: Record<string, string[]> = {
   M: ['##.....##', '###...###', '####.####', '##.###.##', '##..#..##', '##.....##', '##.....##', '##.....##', '##.....##', '##.....##'],
   O: ['.#####.', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'],
   D: ['#####..', '##..##.', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##..##.', '#####..'],
+  W: ['##.....##', '##.....##', '##.....##', '##.....##', '##.....##', '##..#..##', '##.###.##', '####.####', '###...###', '##.....##'],
+  R: ['######.', '##...##', '##...##', '##...##', '######.', '##.##..', '##..##.', '##...##', '##...##', '##...##'],
 };
 const K = 3; // Maßstab der Lettern
 
@@ -128,7 +130,7 @@ function ash(g: Pix, n: number, seed: number, avoid?: (x: number, y: number) => 
 }
 
 function logo(g: Pix): void {
-  const word = 'ASCHENMOND', gap = 3;
+  const word = 'MOONSWORN', gap = 3;
   const masks = [...word].map(glyphMask);
   const totalW = masks.reduce((a, m) => a + m.w, 0) + gap * (word.length - 1);
   const x0 = Math.round((g.w - totalW) / 2), y0 = 34;

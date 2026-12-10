@@ -1,8 +1,11 @@
-# Aschenmond
+# Moonsworn
+
+*Ein Mond stirbt. Ein Schwur bleibt.*
 
 Ein Dark-Fantasy-Action-RPG mit Gesten-Kampf in Iso-Ansicht. Du spielst Taren, einen Fährmannssohn aus Grauhafen, unter einem Mond, der zu Asche zerfällt. Es gibt keine Klassen: Taren beherrscht acht Kampfkünste und wird in jeder besser, je öfter er sie nutzt. Statt einem Inventar-Raster gibt es ein Ringmenü.
 
-- Spielen im Browser: https://aschenmond.hyseni-alban.workers.dev (offline-fähige PWA, lässt sich installieren)
+- Spielen im Browser: https://moonsworn.hyseni-alban.workers.dev (nach dem ersten `npm run deploy`, bis dahin https://aschenmond.hyseni-alban.workers.dev; offline-fähige PWA, lässt sich installieren)
+- Arbeitstitel war „Aschenmond“: So heisst das Repo, und das Kürzel `aschenmond` bleibt im Code (Spielstand-Schlüssel, `window.aschenmond`, Worker-Name).
 - Werte und Inhalte: [`docs/DESIGN.md`](docs/DESIGN.md) (aus den Daten erzeugt)
 - Wiki: [`wiki/`](wiki/README.md) auf Deutsch, [`wiki/en/`](wiki/en/README.md) auf Englisch
 - Welt und Personen: [`docs/STORY.md`](docs/STORY.md)
@@ -99,7 +102,7 @@ Im Spiel: F3 zeigt die Debug-Anzeige (Bildrate, Figuren, Geschosse). `?stress` a
 npm run deploy
 ```
 
-Das baut, packt `dist/` mit `scripts/cf-embed.mjs` in einen einzigen Worker (`.cf/`) und lädt ihn mit Wrangler hoch. Wrangler braucht einen Cloudflare-Zugang (`npx wrangler login` oder `CLOUDFLARE_API_TOKEN`).
+Das baut, packt `dist/` mit `scripts/cf-embed.mjs` in einen einzigen Worker `moonsworn` (`.cf/`) und lädt ihn mit Wrangler hoch. `npm run deploy:aschenmond` bedient den alten Worker `aschenmond` unter der bisherigen Adresse. Wrangler braucht einen Cloudflare-Zugang (`npx wrangler login` oder `CLOUDFLARE_API_TOKEN`).
 
 **Desktop (Electron).**
 
@@ -134,4 +137,4 @@ Grafik, Musik und Geräusche entstehen vollständig im Code, es fallen also kein
 
 ## Lizenz und Herkunft
 
-Alles in diesem Repo ist eigens für Aschenmond geschrieben. Das Vorbild „Silver“ (Infogrames, 1999) diente nur als Anregung für Genre und Steuerungsidee. Namen, Welt, Figuren, Grafik und Musik sind eigenständig.
+Alles in diesem Repo ist eigens für Moonsworn geschrieben. Das Vorbild „Silver“ (Infogrames, 1999) diente nur als Anregung für Genre und Steuerungsidee. Namen, Welt, Figuren, Grafik und Musik sind eigenständig.

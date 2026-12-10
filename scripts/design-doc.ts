@@ -39,7 +39,7 @@ const TBL = (head: string[], rows: string[][], align?: string): void => { out.pu
 
 // ================================================================================================
 out.push('<!-- Automatisch erzeugt mit npm run docs (scripts/design-doc.ts) – nicht von Hand bearbeiten -->', '');
-H(1, 'Aschenmond – Design-Dokument');
+H(1, 'Moonsworn – Design-Dokument');
 P('Alle Zahlen stammen aus `src/data` und `src/core`. Wer Werte ändern will, ändert die Daten und erzeugt dieses Dokument neu.',
   'Schaden von Aktionen ist ein Faktor auf den Waffenschaden (Klinge, Runenwaffe, Bogen) bzw. auf den Zauberschaden (Kugeln, Beschwörungen). Zeiten in Sekunden, Strecken in Metern.');
 P('**Inhalt:** [Kampfkünste](#kampfkünste) · [Kombos](#kombos) · [Meisterschaft](#meisterschaft) · [Arsenal](#arsenal) · [Elemente](#elemente) · [Zustände und Reaktionen](#zustände-und-reaktionen) · [Held](#held) · [Schwierigkeit und Neues Spiel+](#schwierigkeit-und-neues-spiel) · [Gegner](#gegner) · [Gegenstände](#gegenstände) · [Beute](#beute) · [Läden](#läden) · [Schmied](#schmied) · [Mond](#mond)');

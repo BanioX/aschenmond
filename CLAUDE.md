@@ -1,4 +1,6 @@
-# Aschenmond: Regeln für die Arbeit an diesem Repo
+# Moonsworn: Regeln für die Arbeit an diesem Repo
+
+Arbeitstitel war Aschenmond: So heisst das Repo, und das Kürzel `aschenmond` bleibt im Code (Spielstand-Schlüssel `aschenmond-slot-N`, `window.aschenmond`, Worker-Name). Das Spiel heisst „Moonsworn“, auf Deutsch und Englisch gleich.
 
 Dark-Fantasy-Action-RPG mit Gesten-Kampf in Iso-Ansicht: Phaser 3, TypeScript strict, Vite, PWA, Electron, Capacitor. Ein Held (Taren), acht Kampfkünste ohne Klassen, Meisterschaft durch Gebrauch, Ringmenü statt Inventar-Raster. Überblick, Aufbau und Veröffentlichung stehen in `README.md`, alle Werte in `docs/DESIGN.md`, Welt und Personen in `docs/STORY.md`, getroffene Entscheidungen in `docs/DECISIONS.md`.
 
@@ -39,6 +41,6 @@ Dark-Fantasy-Action-RPG mit Gesten-Kampf in Iso-Ansicht: Phaser 3, TypeScript st
 
 ## Veröffentlichen
 
-- Web: `npm run deploy` (Cloudflare Worker `aschenmond`, https://aschenmond.hyseni-alban.workers.dev). Vorher die Cache-Version in `public/sw.js` hochzählen.
+- Web: `npm run deploy` (Cloudflare Worker `moonsworn`, https://moonsworn.hyseni-alban.workers.dev), `npm run deploy:aschenmond` für den alten Worker `aschenmond` (https://aschenmond.hyseni-alban.workers.dev). Vorher die Cache-Version in `public/sw.js` hochzählen.
 - Desktop: `npm run dist:linux`, `npm run dist:win`, `npm run dist:mac` (Ausgabe in `release/`, nicht im Repo).
 - Mobil: `npm run cap:android`, `npm run cap:ios` (braucht Android Studio bzw. Xcode).

@@ -1,12 +1,12 @@
 {
   "name": "aschenmond",
-  "productName": "Aschenmond",
+  "productName": "Moonsworn",
   "private": true,
   "version": "0.1.0",
-  "description": "Aschenmond – ein Dark-Fantasy-Action-RPG mit Gesten-Kampf unter einem sterbenden Mond",
+  "description": "Moonsworn – ein Dark-Fantasy-Action-RPG mit Gesten-Kampf unter einem sterbenden Mond",
   "type": "module",
   "main": "electron/main.cjs",
-  "author": "Aschenmond-Team",
+  "author": "Moonsworn-Team",
   "license": "UNLICENSED",
   "engines": { "node": ">=22.0.0" },
   "scripts": {
@@ -29,7 +29,8 @@
     "cap:sync": "npm run build && cap sync",
     "cap:android": "npm run cap:sync && cap open android",
     "cap:ios": "npm run cap:sync && cap open ios",
-    "deploy": "npm run build && node scripts/cf-embed.mjs .cf dist aschenmond && cd .cf && npx -y wrangler@4 deploy"
+    "deploy": "npm run build && node scripts/cf-embed.mjs .cf dist moonsworn && cd .cf && npx -y wrangler@4 deploy",
+    "deploy:aschenmond": "npm run build && node scripts/cf-embed.mjs .cf dist aschenmond && cd .cf && npx -y wrangler@4 deploy"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
@@ -51,9 +52,9 @@
     "phaser": "3.90.0"
   },
   "build": {
-    "appId": "de.aschenmond.game",
-    "productName": "Aschenmond",
-    "copyright": "Aschenmond",
+    "appId": "de.moonsworn.game",
+    "productName": "Moonsworn",
+    "copyright": "Moonsworn",
     "directories": { "output": "release", "buildResources": "build" },
     "files": ["dist/**/*", "electron/**/*", "package.json", "!dist/**/*.map"],
     "asar": true,

@@ -1,4 +1,4 @@
-# Aschenmond – Welt und Geschichte (Bibel)
+# Moonsworn – Welt und Geschichte (Bibel)
 
 Verbindliche Grundlage für Karten, Personen, Dialoge, Quests und Kodex. Ernst, düster, ohne Splatter; Hoffnung bleibt sichtbar.
 

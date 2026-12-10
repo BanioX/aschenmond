@@ -1,5 +1,5 @@
 /**
- * Klangeffekte von Aschenmond, alle prozedural (keine Samples).
+ * Klangeffekte von Moonsworn, alle prozedural (keine Samples).
  * Klangwelt: Metall, Holz, Stein, Glas, Glocken, Wind. Jeder Effekt hat eine Mindestpause,
  * ein Limit gleichzeitiger Instanzen und (außer wichtigen Signalen und Oberfläche) einen Platz
  * im globalen Stimmen-Pool. Drosselung wird geprüft, bevor Knoten entstehen, damit 80 Gegner

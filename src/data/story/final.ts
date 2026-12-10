@@ -119,7 +119,7 @@ const SCENES4: SceneDef[] = [
   {
     id: 'sc4_credits', steps: [
       { music: 'ending' },
-      { title: T('Aschenmond', 'Aschenmond'), sub: T('Ein Mond stirbt. Ein Schwur bleibt.', 'A moon is dying. An oath remains.') },
+      { title: T('Moonsworn', 'Moonsworn'), sub: T('Ein Mond stirbt. Ein Schwur bleibt.', 'A moon dies. An oath remains.') },
       { image: 'credits', text: T('Ein Spiel über Asche, Licht und die Frage, was man schuldet. Danke fürs Spielen.', 'A game about ash, light and the question of what we owe. Thank you for playing.') },
     ],
   },

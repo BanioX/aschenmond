@@ -1,5 +1,5 @@
 /**
- * Feste Palette von Aschenmond (48 Farben + transparent). Alle Atlas-Sprites zeichnen nur mit diesen Indizes.
+ * Feste Palette von Moonsworn (48 Farben + transparent). Alle Atlas-Sprites zeichnen nur mit diesen Indizes.
  * Stil: schwarzbraune Konturen, geschwärztes Silber, warmes Gold und Leder, kaltes Mondblau, Asche.
  * Rampen laufen dunkel → hell; shade() in pix.ts nutzt sie für Licht von oben links.
  */

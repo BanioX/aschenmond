@@ -34,6 +34,8 @@ import { heroGear, heroLook, heroLookKey, formLook } from './look';
 import { ELEMENTS } from '../data/elements';
 import { tx, type Txt } from '../i18n';
 import { FORMS, SUMMONS } from '../data/arsenal';
+import { GuideCtl } from './guide';
+import type { GuideView } from '../core/route';
 
 export type Mode = 'none' | 'loading' | 'play' | 'dialog' | 'scene' | 'menu' | 'dead' | 'ring';
 
@@ -280,16 +282,24 @@ export class Session implements ViewHost, StoryHost {
   unlockedCat(c: Cat): boolean { return c !== 'form' || this.save.unlocked.forms.length > 0; }
   /** Ziel der verfolgten Quest auf der Karte */
   questMarker(): { map: string; x: number; y: number } | null {
+    const t = this.questTarget();
+    return t ? { map: t.map, x: t.x, y: t.y } : null;
+  }
+  /** Wie questMarker, dazu Quest, Stufe und Gesprächspartner (für den Wegweiser) */
+  questTarget(): { map: string; x: number; y: number; quest: string; stage: number; talk?: string } | null {
     const qs = this.save.story.quests;
     let best: string | null = null;
     for (const id in qs) { if (qs[id].st !== 'active' || !QUESTS[id]) continue; if (!best || (QUESTS[id].main && !QUESTS[best].main)) best = id; }
     if (!best) return null;
-    const q = QUESTS[best], st = q.stages[Math.min(qs[best].stage, q.stages.length - 1)];
-    if (st?.map && st.x !== undefined && st.y !== undefined) return { map: st.map, x: st.x, y: st.y };
+    const q = QUESTS[best], stage = qs[best].stage, st = q.stages[Math.min(stage, q.stages.length - 1)];
     const g = st?.goal;
-    if (g?.reach && g.x !== undefined && g.y !== undefined) return { map: g.reach, x: g.x, y: g.y };
+    if (st?.map && st.x !== undefined && st.y !== undefined) return { map: st.map, x: st.x, y: st.y, quest: best, stage, talk: g?.talk };
+    if (g?.reach && g.x !== undefined && g.y !== undefined) return { map: g.reach, x: g.x, y: g.y, quest: best, stage };
     return null;
   }
+  private guideCtl = new GuideCtl(this);
+  /** Wegweiser für die Szene (jedes Bild) */
+  guide(dt: number): GuideView | null { return this.guideCtl.frame(dt); }
   debug = false;
   addMasteryXp(c: Cat, n: number): void { const hc = this.hero; if (hc) hc.xp[c] = (hc.xp[c] ?? 0) + n; }
   gold(): number { return this.save.gold; }

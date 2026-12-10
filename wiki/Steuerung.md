@@ -4,7 +4,7 @@
 
 [Wiki-Start](README.md) · **Steuerung** · [Kampfkünste](Kampfkuenste.md) · [Arsenal](Arsenal.md) · [Gegner](Gegner.md) · [Gegenstände](Gegenstaende.md) · [Welt und Geschichte](Welt-und-Geschichte.md) · [Zustände und Reaktionen](Zustaende-und-Reaktionen.md)
 
-Aschenmond lässt sich mit Touch, Maus und Tastatur oder Gamepad spielen. Alle drei füttern dieselben Gesten: Was auf dem Handy ein Wischen im Kreis ist, ist am PC ein Ziehen mit der rechten Maustaste und am Gamepad ein Schnippen des rechten Sticks. Das Spiel erkennt selbst, womit du gerade spielst.
+Moonsworn lässt sich mit Touch, Maus und Tastatur oder Gamepad spielen. Alle drei füttern dieselben Gesten: Was auf dem Handy ein Wischen im Kreis ist, ist am PC ein Ziehen mit der rechten Maustaste und am Gamepad ein Schnippen des rechten Sticks. Das Spiel erkennt selbst, womit du gerade spielst.
 
 ## Gesten-Kreis (Touch)
 

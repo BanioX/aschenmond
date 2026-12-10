@@ -4,7 +4,7 @@
 
 [Wiki home](README.md) · **Controls** · [Combat Arts](Combat-Arts.md) · [Arsenal](Arsenal.md) · [Foes](Foes.md) · [Items](Items.md) · [World and Story](World-and-Story.md) · [States and Reactions](States-and-Reactions.md)
 
-Aschenmond plays with touch, mouse and keyboard, or a gamepad. All three feed the same gestures: what is a swipe inside the circle on a phone is a right-mouse drag on PC and a flick of the right stick on a gamepad. The game detects which device you are using.
+Moonsworn plays with touch, mouse and keyboard, or a gamepad. All three feed the same gestures: what is a swipe inside the circle on a phone is a right-mouse drag on PC and a flick of the right stick on a gamepad. The game detects which device you are using.
 
 ## Gesture circle (touch)
 

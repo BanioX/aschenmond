@@ -11,6 +11,8 @@ import { isoX, isoY, PPU } from '../core/math';
 import { Baker, type Look, type SheetSet } from './bake';
 import { ActorLayer, type Gear } from './actors';
 import { FxLayer } from './fx';
+import { GuideLayer } from './guide';
+import type { GuideView } from '../core/route';
 import { FONT_CHARS, makeDigitFont, makeTextures } from './textures';
 import { paintGround } from './paint/ground';
 import { paintProp } from './paint/props';
@@ -33,6 +35,8 @@ export interface ViewHost {
   labels(): { id: number; text: string }[];
   /** Laternenlicht des Helden */
   heroLight: number;
+  /** Wegweiser zum Quest-Ziel (Weg, Ziel, Deckkraft) */
+  guide?(dt: number): GuideView | null;
 }
 
 const CH = 512;
@@ -46,6 +50,7 @@ export class WorldScene extends Phaser.Scene {
   private setScale = new Map<string, number>();
   actors!: ActorLayer;
   fx!: FxLayer;
+  guide!: GuideLayer;
   private chunks = new Map<string, { img: Phaser.GameObjects.Image; key: string; used: number }>();
   private chunkQueue: string[] = [];
   private props: { p: PropInst; img: Phaser.GameObjects.Image; occl: boolean; depth: number; alpha: number; hx: number; hy: number; vis: boolean }[] = [];
@@ -82,6 +87,7 @@ export class WorldScene extends Phaser.Scene {
     );
     this.actors = new ActorLayer(this, (k) => { const kk = this.aliases.get(k) ?? k; const s = this.baker.sets.get(kk); return s ? { set: s, scale: this.setScale.get(kk) ?? 1 } : null; });
     this.fx = new FxLayer(this);
+    this.guide = new GuideLayer(this);
     // Lichtkarte (niedrige Auflösung, weich), multiplikativ über allem
     const W = this.scale.width, H = this.scale.height;
     this.lightRT = this.add.renderTexture(0, 0, Math.ceil(W / 4), Math.ceil(H / 4)).setOrigin(0).setDepth(8000).setBlendMode(Phaser.BlendModes.MULTIPLY);
@@ -167,6 +173,7 @@ export class WorldScene extends Phaser.Scene {
     this.props = [];
     this.actors.clear();
     this.fx.clear();
+    this.guide.clear();
     this.map = map;
     this.theme = themeOf(def.theme);
     this.staticLights = [];
@@ -191,7 +198,7 @@ export class WorldScene extends Phaser.Scene {
     this.chunks.clear(); this.chunkQueue.length = 0;
     for (const p of this.props) p.img.destroy();
     this.props = [];
-    this.actors.clear(); this.fx.clear();
+    this.actors.clear(); this.fx.clear(); this.guide.clear();
     this.map = null; this.staticLights = [];
     for (const w of this.weather) w.img.setVisible(false);
     for (const f of this.fog) f.img.setVisible(false);
@@ -262,7 +269,7 @@ export class WorldScene extends Phaser.Scene {
     this.host?.tick(dt);
     const host = this.host;
     const w = host?.world;
-    if (!host || !w || !this.map || !w.hero) { this.lightRT.setVisible(false); return; }
+    if (!host || !w || !this.map || !w.hero) { this.lightRT.setVisible(false); this.guide.clear(); return; }
     this.lightRT.setVisible(true);
     // Effekte der Welt abholen
     const heroId = w.hero.id;
@@ -287,6 +294,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.frameN % 6 === 0) this.cullProps();
     this.occlusion(w);
     this.placeOverlays();
+    this.guide.update(host.guide?.(dt) ?? null, time, cam, w.hero.x, w.hero.y);
     this.drawLight(w, time);
     this.drawWeather(dt);
     this.flashRect.setFillStyle(this.fx.flashColor, Math.min(0.6, this.fx.flash));
@@ -345,6 +353,8 @@ export class WorldScene extends Phaser.Scene {
       put(l.x, l.y, 0.6, l.r * fl, l.c, 0.9);
     }
     for (const l of this.fx.lights) put(l.x, l.y, 0.8, l.r, l.c, Math.min(1, (l.life / l.max) * l.i));
+    // Wegweiser glimmt nachts
+    for (const l of this.guide.lights) put(l.x, l.y, 0.1, 1.3, 0xffd98a, l.a);
     // Leuchtende Gegner (Irrlichter, Geister)
     for (const a of w.actors) if (a.alive && a.def?.color && (a.ghost || a.def.rank === 'boss' || a.def.rank === 'final')) put(a.x, a.y, 1, 3 + a.r * 2, Phaser.Display.Color.HexStringToColor(a.def.color).color, 0.5);
     rt.endDraw();

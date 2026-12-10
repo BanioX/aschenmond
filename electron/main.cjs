@@ -6,6 +6,9 @@ const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
 
 const DIST = path.join(__dirname, '..', 'dist');
+// Datenordner bleibt beim Arbeitstitel: Electron würde sonst nach dem Produktnamen (Moonsworn) einen neuen anlegen,
+// und Spielstand und Fenster-Zustand der bisherigen Installation wären weg.
+app.setPath('userData', path.join(app.getPath('appData'), 'Aschenmond'));
 const statePath = () => path.join(app.getPath('userData'), 'window.json');
 const readState = () => { try { return JSON.parse(fs.readFileSync(statePath(), 'utf8')); } catch { return { fullscreen: false, width: 1280, height: 720 }; } };
 const writeState = (s) => { try { fs.writeFileSync(statePath(), JSON.stringify(s)); } catch { /* egal */ } };
@@ -19,7 +22,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: st.width || 1280, height: st.height || 720, minWidth: 640, minHeight: 400,
     fullscreen: !!st.fullscreen, backgroundColor: '#0a0809', autoHideMenuBar: true, show: false,
-    title: 'Aschenmond', icon: path.join(__dirname, '..', 'build', 'icon.png'),
+    title: 'Moonsworn', icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false },
   });
   Menu.setApplicationMenu(null);

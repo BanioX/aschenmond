@@ -236,19 +236,19 @@ const chapterTitle = (ch: number, c: Ctx): string =>
 const PAGES: Page[] = [
   // ----------------------------------------------------------------------------------------------
   {
-    id: 'home', file: ['README', 'README'], title: ['Aschenmond – Wiki', 'Aschenmond – Wiki'],
+    id: 'home', file: ['README', 'README'], title: ['Moonsworn – Wiki', 'Moonsworn – Wiki'],
     build: (c) => {
       const foes = Object.values(FOES).filter((d) => !isAlly(d) && d.ch !== 0);
       const gear = Object.values(ITEMS).filter((b) => !['potion', 'material', 'rune', 'key', 'ammo'].includes(b.slot));
       return [
-        c.img('logo', 'Aschenmond', 192),
+        c.img('logo', 'Moonsworn', 192),
         '',
-        c.img('story_ch1_moon', 'Aschenmond', 640),
+        c.img('story_ch1_moon', 'Selume', 640),
         '',
         `*${c.t('game.tagline')}*`,
         '',
-        c.x('**Aschenmond** ist ein Dark-Fantasy-Action-RPG in Iso-Ansicht. Du spielst Taren, einen Rekruten der Silbernen Wacht, unter einem sterbenden Mond. Gekämpft wird mit Gesten: Tippen, Wischen und Halten in einem Kreis. Es gibt keine Klassen. Acht Kampfkünste stehen dir offen, und jede wird stärker, je öfter du sie benutzt. Waffen, Zauber und Gestalten wählst du über ein Ringmenü.',
-          '**Aschenmond** is a dark fantasy action RPG in isometric view. You play Taren, a recruit of the Silver Watch, beneath a dying moon. Combat is driven by gestures: tap, swipe and hold inside a circle. There are no classes. Eight combat arts are open to you, and each grows stronger the more you use it. Weapons, spells and shapes are chosen from a ring menu.'),
+        c.x('**Moonsworn** ist ein Dark-Fantasy-Action-RPG in Iso-Ansicht. Du spielst Taren, einen Rekruten der Silbernen Wacht, unter einem sterbenden Mond. Gekämpft wird mit Gesten: Tippen, Wischen und Halten in einem Kreis. Es gibt keine Klassen. Acht Kampfkünste stehen dir offen, und jede wird stärker, je öfter du sie benutzt. Waffen, Zauber und Gestalten wählst du über ein Ringmenü.',
+          '**Moonsworn** is a dark fantasy action RPG in isometric view. You play Taren, a recruit of the Silver Watch, beneath a dying moon. Combat is driven by gestures: tap, swipe and hold inside a circle. There are no classes. Eight combat arts are open to you, and each grows stronger the more you use it. Weapons, spells and shapes are chosen from a ring menu.'),
         '',
         c.img('hero', 'Taren', 96),
         '',
@@ -289,8 +289,8 @@ const PAGES: Page[] = [
     build: (c) => {
       const G = DEFAULT_GESTURE;
       const out: string[] = [
-        c.x('Aschenmond lässt sich mit Touch, Maus und Tastatur oder Gamepad spielen. Alle drei füttern dieselben Gesten: Was auf dem Handy ein Wischen im Kreis ist, ist am PC ein Ziehen mit der rechten Maustaste und am Gamepad ein Schnippen des rechten Sticks. Das Spiel erkennt selbst, womit du gerade spielst.',
-          'Aschenmond plays with touch, mouse and keyboard, or a gamepad. All three feed the same gestures: what is a swipe inside the circle on a phone is a right-mouse drag on PC and a flick of the right stick on a gamepad. The game detects which device you are using.'),
+        c.x('Moonsworn lässt sich mit Touch, Maus und Tastatur oder Gamepad spielen. Alle drei füttern dieselben Gesten: Was auf dem Handy ein Wischen im Kreis ist, ist am PC ein Ziehen mit der rechten Maustaste und am Gamepad ein Schnippen des rechten Sticks. Das Spiel erkennt selbst, womit du gerade spielst.',
+          'Moonsworn plays with touch, mouse and keyboard, or a gamepad. All three feed the same gestures: what is a swipe inside the circle on a phone is a right-mouse drag on PC and a flick of the right stick on a gamepad. The game detects which device you are using.'),
         '',
         c.x('## Gesten-Kreis (Touch)', '## Gesture circle (touch)'),
         '',

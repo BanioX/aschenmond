@@ -71,8 +71,8 @@ export async function title(app: App): Promise<void> {
   const last = slots[app.settings.lastSlot] ? app.settings.lastSlot : slots.findIndex(Boolean);
   const bg = document.createElement('canvas');
   bg.className = 'moonbg';
-  const logo = h('img', { src: 'assets/logo.png', alt: 'Aschenmond' });
-  logo.onerror = () => logo.replaceWith(h('h1', 'Aschenmond'));
+  const logo = h('img', { src: 'assets/logo.png', alt: t('game.name') });
+  logo.onerror = () => logo.replaceWith(h('h1', t('game.name')));
   const menu = h('div.menu-list',
     any ? btn(h('span', L('Weiter', 'Continue'), h('small', { style: 'color:var(--dim);margin-left:10px;font-size:.8em' }, slots[last] ? `${mapName(slots[last]!.map)} · ${L('Stufe', 'Level')} ${slots[last]!.hero.lvl}` : '')), () => void app.loadGame(last), 'primary') : null,
     btn(L('Neues Spiel', 'New Game'), () => slotsScreen(app, 'new'), any ? '' : 'primary'),
@@ -149,7 +149,7 @@ function confirm(text: string, yes: () => void): void {
 
 function credits(app: App): void {
   let close = (): void => undefined;
-  const panel = h('div.panel.frame', { style: 'text-align:center' }, h('h2', 'Aschenmond'), h('div.rune-line'),
+  const panel = h('div.panel.frame', { style: 'text-align:center' }, h('h2', t('game.name')), h('div.rune-line'),
     h('div.scroll', { style: 'line-height:1.7' },
       h('p', L('Ein Dark-Fantasy-Action-Rollenspiel mit Gesten-Kampf.', 'A dark fantasy action RPG of gesture combat.')),
       h('p', L('Spielidee, Welt und Gestaltung: BanioX', 'Concept, world and design: BanioX')),
@@ -213,6 +213,7 @@ export function settings(app: App, onDone?: () => void): void {
       seg(L('Sprache', 'Language'), '', [['auto', 'Auto'], ['de', 'Deutsch'], ['en', 'English']], () => S.lang, (v) => { S.lang = v; save(); app.hud.changed(); render(); }),
       slider(L('Textgröße', 'Text size'), '', () => S.textSize, (v) => (S.textSize = v), 0.85, 1.35, 0.05),
       onoff(L('Schadenszahlen', 'Damage numbers'), '', () => S.dmgNumbers, (v) => (S.dmgNumbers = v)),
+      seg(L('Wegweiser', 'Waypoints'), L('Pfeile zum Quest-Ziel. Auto: nur, wenn du nicht weiterzuwissen scheinst', 'Arrows to the quest goal. Auto: only when you seem lost'), [['auto', 'Auto'], ['always', L('Immer', 'Always')], ['off', L('Aus', 'Off')]], () => S.guide, (v) => (S.guide = v)),
       slider(L('Wackeln', 'Screen shake'), '', () => S.shake, (v) => (S.shake = v), 0, 1.5, 0.1),
       onoff(L('Weniger Blitze', 'Reduce flashes'), L('dämpft Lichtblitze und Aufleuchten', 'dims flashes and bright bursts'), () => S.reduceFlash, (v) => (S.reduceFlash = v)),
       onoff(L('Farbenblind-Farben', 'Colour-blind colours'), L('Elemente, Seltenheiten und Edelsteine mit eigenen Farben und Zeichen', 'Elements, rarities and gems with distinct colours and marks'), () => S.cbElem, (v) => (S.cbElem = v)),

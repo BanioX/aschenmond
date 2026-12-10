@@ -34,7 +34,7 @@ jobs:
       - run: npm run ${{ matrix.cmd }}
       - uses: actions/upload-artifact@v4
         with:
-          name: aschenmond-${{ matrix.os }}
+          name: moonsworn-${{ matrix.os }}
           path: |
             release/*.AppImage
             release/*.tar.gz

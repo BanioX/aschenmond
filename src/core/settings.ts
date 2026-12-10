@@ -4,6 +4,7 @@
  */
 import type { Difficulty } from './types';
 import { DEFAULT_GESTURE, type GestureCfg } from './gesture';
+import type { GuideMode } from './route';
 
 export type Action =
   | 'up' | 'down' | 'left' | 'right' | 'confirm' | 'back' | 'pause' | 'ring' | 'interact' | 'dodge' | 'map' | 'quests' | 'debug'
@@ -29,6 +30,8 @@ export interface Settings {
   /** Farbenblind-Farben für Elemente */
   cbElem: boolean;
   textSize: number;
+  /** Wegweiser zum Quest-Ziel: Auto (nur wenn man nicht weiterweiß), Immer, Aus */
+  guide: GuideMode;
   diff: Difficulty;
   keys: Record<Action, string[]>;
   /** Gamepad: Tastenbelegung (Index → Aktion) */
@@ -46,7 +49,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ringPause: 'slow',
   gesture: { ...DEFAULT_GESTURE },
   ctlSize: 1, ctlAlpha: 0.75, ctlGap: 1, leftHand: false,
-  vibration: true, shake: 1, dmgNumbers: true, reduceFlash: false, cbElem: false, textSize: 1,
+  vibration: true, shake: 1, dmgNumbers: true, reduceFlash: false, cbElem: false, textSize: 1, guide: 'auto',
   diff: 'normal',
   keys: DEFAULT_KEYS,
   pad: DEFAULT_PAD,
@@ -61,6 +64,7 @@ export function fixSettings(raw: unknown): Settings {
   out.gesture = { ...d.gesture, ...(r.gesture ?? {}) };
   out.keys = { ...d.keys, ...(r.keys ?? {}) };
   out.pad = { ...d.pad, ...(r.pad ?? {}) };
+  if (out.guide !== 'auto' && out.guide !== 'always' && out.guide !== 'off') out.guide = 'auto';
   out.v = 1;
   return out;
 }
