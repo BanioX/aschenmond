@@ -3,6 +3,7 @@
  *   preview-story.html                 alle Bilder im Raster (480×270) mit Zeit je Bild, dazu Ersatzbild und Titel
  *   preview-story.html?id=ch1_moon&w=960   nur ein Bild in anderer Größe
  *   preview-story.html?title=1         nur der animierte Titelhintergrund (960×540) mit Zeit je Bild
+ *   preview-story.html?warm=1          jedes Bild vorher einmal unsichtbar malen (Zeit ohne Aufwärmen)
  * Ergebnis für Skripte: window.__story = { done, times: { id: ms }, titleMs }
  */
 import { STORY_IMAGE_IDS, paintStory, paintTitle } from '../art/story';
@@ -44,6 +45,7 @@ async function run(): Promise<void> {
   let total = 0, worst = 0;
   for (const id of ids) {
     const { c, cap } = cell(id, W, H);
+    if (q.get('warm')) { const t = document.createElement('canvas'); t.width = W; t.height = H; paintStory(id, t); }
     const a = performance.now();
     paintStory(id, c);
     const d = performance.now() - a;
