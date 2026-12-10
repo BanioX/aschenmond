@@ -34,10 +34,10 @@ export function computeDamage(d: DamageIn): number {
 export const DIFF: Record<Difficulty, { foeDmg: number; foeHp: number; heroDmg: number; parry: number }> = {
   story: { foeDmg: 0.55, foeHp: 0.75, heroDmg: 1.15, parry: 1.5 },
   normal: { foeDmg: 1, foeHp: 1, heroDmg: 1, parry: 1 },
-  nightmare: { foeDmg: 1.5, foeHp: 1.4, heroDmg: 0.95, parry: 0.8 },
+  nightmare: { foeDmg: 2.4, foeHp: 1.7, heroDmg: 0.95, parry: 0.7 },
 };
 /** Neues Spiel+: je Durchgang stärkere Gegner */
-export const ngScale = (ng: number): { hp: number; dmg: number } => ({ hp: 1 + ng * 0.6, dmg: 1 + ng * 0.35 });
+export const ngScale = (ng: number): { hp: number; dmg: number } => ({ hp: 1 + ng * 1, dmg: 1 + ng * 0.6 });
 
 /**
  * Block oder Parade? blockAge = Sekunden seit Blockbeginn (oder < 0 = kein Block).

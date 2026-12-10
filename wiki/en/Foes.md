@@ -4,7 +4,7 @@
 
 [Wiki home](README.md) · [Controls](Controls.md) · [Combat Arts](Combat-Arts.md) · [Arsenal](Arsenal.md) · **Foes** · [Items](Items.md) · [World and Story](World-and-Story.md) · [States and Reactions](States-and-Reactions.md)
 
-Every attack is telegraphed. **Yellow** attacks can be parried or blocked, **red** ones only dodged. Heavy attacks leave a window to strike back. Damage is the value on normal; difficulty changes life and damage (story ×0.75/×0.55, nightmare ×1.4/×1.5), New Game+ multiplies life by 1.6 and damage by 1.35 per cycle.
+Every attack is telegraphed. **Yellow** attacks can be parried or blocked, **red** ones only dodged. Heavy attacks leave a window to strike back. Damage is the value on normal; difficulty changes life and damage (story ×0.75/×0.55, nightmare ×1.7/×2.4), New Game+ multiplies life by 2 and damage by 1.6 per cycle.
 
 Weaknesses and resistances are factors on that element’s damage (×0 = immune). **Hunters** are mid-bosses, **Moon Blights** the chapter bosses.
 
@@ -35,7 +35,7 @@ He ferries the dead across the willow moor – only to the wrong shore. His lant
 |  |  |
 |---|---|
 | Rank | Hunter · Boss |
-| Life | 720 |
+| Life | 4200 |
 | Damage | 14 |
 | Armour | 8 |
 | Speed | 2.2 |
@@ -72,7 +72,7 @@ Once a healer, now lime-white and many-armed. Her mist burns in the lungs; her d
 |  |  |
 |---|---|
 | Rank | Hunter · Boss |
-| Life | 660 |
+| Life | 4000 |
 | Damage | 13 |
 | Armour | 6 |
 | Speed | 2.4 |
@@ -108,7 +108,7 @@ The last abbess of the Sunken Abbey. She became one with her bell, and every tol
 |  |  |
 |---|---|
 | Rank | Moon Blight · Boss |
-| Life | 1900 |
+| Life | 7600 |
 | Damage | 17 |
 | Armour | 15 |
 | Speed | 1.7 |
@@ -147,7 +147,7 @@ Lord of the Raven Heights, more bird than man. Pressed hard, he bursts into a fl
 |  |  |
 |---|---|
 | Rank | Hunter · Boss |
-| Life | 1500 |
+| Life | 12000 |
 | Damage | 22 |
 | Armour | 18 |
 | Speed | 3.2 |
@@ -185,7 +185,7 @@ She wept until her tears became salt, and the salt became servants. In the mines
 |  |  |
 |---|---|
 | Rank | Hunter · Boss |
-| Life | 1700 |
+| Life | 11000 |
 | Damage | 21 |
 | Armour | 20 |
 | Speed | 2 |
@@ -221,7 +221,7 @@ Once a captain of the Silver Watch and Brannoc’s friend. Now he drives the iro
 |  |  |
 |---|---|
 | Rank | Moon Blight · Boss |
-| Life | 3900 |
+| Life | 34000 |
 | Damage | 28 |
 | Armour | 42 |
 | Speed | 1.9 |
@@ -260,7 +260,7 @@ In the ruins of the Circle he forges weapons from fallen stardust. Every hammer 
 |  |  |
 |---|---|
 | Rank | Hunter · Boss |
-| Life | 2900 |
+| Life | 15000 |
 | Damage | 34 |
 | Armour | 38 |
 | Speed | 2 |
@@ -296,7 +296,7 @@ He rides a cloud of embers across the desert, dragging a trail of fire behind hi
 |  |  |
 |---|---|
 | Rank | Hunter · Boss |
-| Life | 2700 |
+| Life | 19000 |
 | Damage | 36 |
 | Armour | 26 |
 | Speed | 3.6 |
@@ -332,7 +332,7 @@ Ilyra, Morvath’s sister, wed to the moon to hold the gate in the tower open. L
 |  |  |
 |---|---|
 | Rank | Moon Blight · Boss |
-| Life | 6200 |
+| Life | 30000 |
 | Damage | 38 |
 | Armour | 25 |
 | Speed | 2.4 |
@@ -371,7 +371,7 @@ Last heir of the Silver Circle. He would devour the demon in the moon and become
 |  |  |
 |---|---|
 | Rank | Final boss · Boss |
-| Life | 10500 |
+| Life | 52000 |
 | Damage | 42 |
 | Armour | 30 |
 | Speed | 2.6 |

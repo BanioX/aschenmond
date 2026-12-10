@@ -4,7 +4,7 @@
 
 [Wiki-Start](README.md) · [Steuerung](Steuerung.md) · [Kampfkünste](Kampfkuenste.md) · [Arsenal](Arsenal.md) · **Gegner** · [Gegenstände](Gegenstaende.md) · [Welt und Geschichte](Welt-und-Geschichte.md) · [Zustände und Reaktionen](Zustaende-und-Reaktionen.md)
 
-Jeder Angriff wird angekündigt. **Gelbe** Angriffe kannst du parieren oder blocken, **rote** nur ausweichen. Nach schweren Angriffen bleibt ein Fenster zum Zurückschlagen. Schaden ist der Wert auf Normal; die Schwierigkeit ändert Leben und Schaden (Geschichte ×0,75/×0,55, Albtraum ×1,4/×1,5), Neues Spiel+ je Durchgang Leben ×1,6 und Schaden ×1,35.
+Jeder Angriff wird angekündigt. **Gelbe** Angriffe kannst du parieren oder blocken, **rote** nur ausweichen. Nach schweren Angriffen bleibt ein Fenster zum Zurückschlagen. Schaden ist der Wert auf Normal; die Schwierigkeit ändert Leben und Schaden (Geschichte ×0,75/×0,55, Albtraum ×1,7/×2,4), Neues Spiel+ je Durchgang Leben ×2 und Schaden ×1,6.
 
 Schwächen und Resistenzen sind Faktoren auf den Schaden des Elements (×0 = immun). **Häscher** sind Zwischenbosse, **Mondverderber** die Bosse der Kapitel.
 
@@ -35,7 +35,7 @@ Er setzt die Toten über das Weidenmoor – nur ans falsche Ufer. Seine Laterne 
 |  |  |
 |---|---|
 | Rang | Häscher · Boss |
-| Leben | 720 |
+| Leben | 4200 |
 | Schaden | 14 |
 | Rüstung | 8 |
 | Tempo | 2,2 |
@@ -72,7 +72,7 @@ Einst Heilerin, jetzt kalkweiß und vielarmig. Ihr Nebel brennt in der Lunge, ih
 |  |  |
 |---|---|
 | Rang | Häscher · Boss |
-| Leben | 660 |
+| Leben | 4000 |
 | Schaden | 13 |
 | Rüstung | 6 |
 | Tempo | 2,4 |
@@ -108,7 +108,7 @@ Die letzte Äbtissin der Versunkenen Abtei. Sie wurde eins mit ihrer Glocke, und
 |  |  |
 |---|---|
 | Rang | Mondverderber · Boss |
-| Leben | 1900 |
+| Leben | 7600 |
 | Schaden | 17 |
 | Rüstung | 15 |
 | Tempo | 1,7 |
@@ -147,7 +147,7 @@ Herr der Rabenhöhen, mehr Vogel als Mensch. Wird er bedrängt, zerfällt er in 
 |  |  |
 |---|---|
 | Rang | Häscher · Boss |
-| Leben | 1500 |
+| Leben | 12000 |
 | Schaden | 22 |
 | Rüstung | 18 |
 | Tempo | 3,2 |
@@ -185,7 +185,7 @@ Sie weinte, bis aus ihren Tränen Salz wurde, und aus dem Salz Diener. In den Mi
 |  |  |
 |---|---|
 | Rang | Häscher · Boss |
-| Leben | 1700 |
+| Leben | 11000 |
 | Schaden | 21 |
 | Rüstung | 20 |
 | Tempo | 2 |
@@ -221,7 +221,7 @@ Einst Hauptmann der Silbernen Wacht und Brannocs Freund. Jetzt treibt er die Eis
 |  |  |
 |---|---|
 | Rang | Mondverderber · Boss |
-| Leben | 3900 |
+| Leben | 34000 |
 | Schaden | 28 |
 | Rüstung | 42 |
 | Tempo | 1,9 |
@@ -260,7 +260,7 @@ Er schmiedet in den Ruinen des Zirkels Waffen aus gefallenem Sternenstaub. Jeder
 |  |  |
 |---|---|
 | Rang | Häscher · Boss |
-| Leben | 2900 |
+| Leben | 15000 |
 | Schaden | 34 |
 | Rüstung | 38 |
 | Tempo | 2 |
@@ -296,7 +296,7 @@ Er reitet auf einer Wolke aus Glut über die Wüste und zieht eine Feuerspur hin
 |  |  |
 |---|---|
 | Rang | Häscher · Boss |
-| Leben | 2700 |
+| Leben | 19000 |
 | Schaden | 36 |
 | Rüstung | 26 |
 | Tempo | 3,6 |
@@ -332,7 +332,7 @@ Ilyra, Morvaths Schwester, mit dem Mond vermählt, um das Tor im Turm offen zu h
 |  |  |
 |---|---|
 | Rang | Mondverderber · Boss |
-| Leben | 6200 |
+| Leben | 30000 |
 | Schaden | 38 |
 | Rüstung | 25 |
 | Tempo | 2,4 |
@@ -371,7 +371,7 @@ Letzter Erbe des Silbernen Zirkels. Er will den Dämon im Mond verschlingen und 
 |  |  |
 |---|---|
 | Rang | Endgegner · Boss |
-| Leben | 10500 |
+| Leben | 52000 |
 | Schaden | 42 |
 | Rüstung | 30 |
 | Tempo | 2,6 |

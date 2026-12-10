@@ -32,12 +32,12 @@ Left half: Block · Parry, right half: Strike.
 
 | Half | Gesture | Action | Damage | Time | Cost | Reach | Notes |
 |---|---|---|---|---|---|---|---|
-| right: Strike | Tap | **Strike** | ×1 | 0.36 s | 4 stamina | 1.55 m · 110° |   |
-| right: Strike | Swipe ↑ | **Lunge** | ×1.3 | 0.48 s | 8 stamina | 2 m · 50° | step 1.1 m |
+| right: Strike | Tap | **Strike** | ×1.15 | 0.36 s | 3 stamina | 1.55 m · 110° |   |
+| right: Strike | Swipe ↑ | **Lunge** | ×1.5 | 0.48 s | 6 stamina | 2 m · 50° | step 1.1 m |
 | right: Strike | Swipe ↓ | **Spinning strike** | ×0.85 (2 hits) | 0.6 s | 9 stamina | 1.7 m · 200° |   |
-| right: Strike | Swipe ← | **Side strike left** | ×1.05 | 0.44 s | 6 stamina | 1.7 m · 130° | step 0.25 m |
-| right: Strike | Swipe → | **Side strike right** | ×1.05 | 0.44 s | 6 stamina | 1.7 m · 130° | step 0.25 m |
-| right: Strike | Hold (Charge), release | **Heavy strike** | ×2.3 | 0.7 s | 16 stamina | 2 m · 100° | step 0.5 m, staggers 0.8 s |
+| right: Strike | Swipe ← | **Side strike left** | ×1.2 | 0.44 s | 5 stamina | 1.7 m · 130° | step 0.25 m |
+| right: Strike | Swipe → | **Side strike right** | ×1.2 | 0.44 s | 5 stamina | 1.7 m · 130° | step 0.25 m |
+| right: Strike | Hold (Charge), release | **Heavy strike** | ×2.6 | 0.7 s | 13 stamina | 2 m · 100° | step 0.5 m, staggers 0.8 s |
 | left: Block · Parry | Tap | **Parry** | – | 0.32 s | 3 stamina | – | parry window of the shield |
 | left: Block · Parry | Swipe (any direction) | **Sidestep** | – | 0.36 s | 10 stamina | – | invulnerable 0.2 s, step 1.6 m |
 | left: Block · Parry | Hold (Block) | Block | – | – | – | – |   |
@@ -113,11 +113,11 @@ Left half: Enchant, right half: Rune weapon.
 | right: Rune weapon | Swipe ↓ | **Rune spin** | ×1 | 0.62 s | 9 stamina | 2.1 m · 220° |   |
 | right: Rune weapon | Swipe ← | **Rune sweep left** | ×1 | 0.46 s | 6 stamina | 2.1 m · 140° |   |
 | right: Rune weapon | Swipe → | **Rune sweep right** | ×1 | 0.46 s | 6 stamina | 2.1 m · 140° |   |
-| right: Rune weapon | Hold (Charge), release | **Rune bolt** | ×1.3 | 0.45 s | 6 Mana | projectile 11 m | pierces 1 |
+| right: Rune weapon | Hold (Charge), release | **Rune bolt** | ×1.1 | 0.45 s | 9 Mana | projectile 11 m | pierces 1 |
 | left: Enchant | Tap, Swipe (any direction) | **Enchant** | – | 0.5 s | 12 Mana | – | weapon takes the element of the direction |
 | left: Enchant | Hold (Charge), release | **Rune burst** | ×1.6 | 0.6 s | 8 Mana | 3.2 m · 360° |   |
 
-Enchant: each swipe direction on the left lays a different element on the weapon (at the start ↑ Fire, ← Ice, → Lightning, ↓ Light). A rune bolt right after a hit becomes a **Rune fusion** (damage ×2.2, area 2.6 m).
+Enchant: each swipe direction on the left lays a different element on the weapon (at the start ↑ Fire, ← Ice, → Lightning, ↓ Light). A rune bolt right after a hit becomes a **Rune fusion** (damage ×1.2, area 2.6 m).
 
 **Combos**
 

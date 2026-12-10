@@ -32,12 +32,12 @@ Linke Hälfte: Block · Parade, rechte Hälfte: Hieb.
 
 | Hälfte | Geste | Aktion | Schaden | Dauer | Kosten | Reichweite | Besonderes |
 |---|---|---|---|---|---|---|---|
-| rechts: Hieb | Tippen | **Hieb** | ×1 | 0,36 s | 4 Ausdauer | 1,55 m · 110° |   |
-| rechts: Hieb | Wischen ↑ | **Ausfall** | ×1,3 | 0,48 s | 8 Ausdauer | 2 m · 50° | Schritt 1,1 m |
+| rechts: Hieb | Tippen | **Hieb** | ×1,15 | 0,36 s | 3 Ausdauer | 1,55 m · 110° |   |
+| rechts: Hieb | Wischen ↑ | **Ausfall** | ×1,5 | 0,48 s | 6 Ausdauer | 2 m · 50° | Schritt 1,1 m |
 | rechts: Hieb | Wischen ↓ | **Drehschlag** | ×0,85 (2 Treffer) | 0,6 s | 9 Ausdauer | 1,7 m · 200° |   |
-| rechts: Hieb | Wischen ← | **Seitenhieb links** | ×1,05 | 0,44 s | 6 Ausdauer | 1,7 m · 130° | Schritt 0,25 m |
-| rechts: Hieb | Wischen → | **Seitenhieb rechts** | ×1,05 | 0,44 s | 6 Ausdauer | 1,7 m · 130° | Schritt 0,25 m |
-| rechts: Hieb | Halten (Aufladen), loslassen | **Schwerer Hieb** | ×2,3 | 0,7 s | 16 Ausdauer | 2 m · 100° | Schritt 0,5 m, lässt taumeln 0,8 s |
+| rechts: Hieb | Wischen ← | **Seitenhieb links** | ×1,2 | 0,44 s | 5 Ausdauer | 1,7 m · 130° | Schritt 0,25 m |
+| rechts: Hieb | Wischen → | **Seitenhieb rechts** | ×1,2 | 0,44 s | 5 Ausdauer | 1,7 m · 130° | Schritt 0,25 m |
+| rechts: Hieb | Halten (Aufladen), loslassen | **Schwerer Hieb** | ×2,6 | 0,7 s | 13 Ausdauer | 2 m · 100° | Schritt 0,5 m, lässt taumeln 0,8 s |
 | links: Block · Parade | Tippen | **Parade** | – | 0,32 s | 3 Ausdauer | – | Parade-Fenster des Schilds |
 | links: Block · Parade | Wischen (alle Richtungen) | **Ausweichschritt** | – | 0,36 s | 10 Ausdauer | – | unverwundbar 0,2 s, Schritt 1,6 m |
 | links: Block · Parade | Halten (Blocken) | Blocken | – | – | – | – |   |
@@ -113,11 +113,11 @@ Linke Hälfte: Verzaubern, rechte Hälfte: Runenwaffe.
 | rechts: Runenwaffe | Wischen ↓ | **Runendrehung** | ×1 | 0,62 s | 9 Ausdauer | 2,1 m · 220° |   |
 | rechts: Runenwaffe | Wischen ← | **Runenschwung links** | ×1 | 0,46 s | 6 Ausdauer | 2,1 m · 140° |   |
 | rechts: Runenwaffe | Wischen → | **Runenschwung rechts** | ×1 | 0,46 s | 6 Ausdauer | 2,1 m · 140° |   |
-| rechts: Runenwaffe | Halten (Aufladen), loslassen | **Runenblitz** | ×1,3 | 0,45 s | 6 Mana | Geschoss 11 m | durchschlägt 1 |
+| rechts: Runenwaffe | Halten (Aufladen), loslassen | **Runenblitz** | ×1,1 | 0,45 s | 9 Mana | Geschoss 11 m | durchschlägt 1 |
 | links: Verzaubern | Tippen, Wischen (alle Richtungen) | **Verzaubern** | – | 0,5 s | 12 Mana | – | Waffe nimmt das Element der Richtung an |
 | links: Verzaubern | Halten (Aufladen), loslassen | **Runenstoß** | ×1,6 | 0,6 s | 8 Mana | 3,2 m · 360° |   |
 
-Verzaubern: Jede Wischrichtung links legt ein anderes Element auf die Waffe (zu Beginn ↑ Feuer, ← Eis, → Blitz, ↓ Licht). Ein Runenblitz direkt nach einem Treffer wird zum **Runenverbund** (Schaden ×2,2, Fläche 2,6 m).
+Verzaubern: Jede Wischrichtung links legt ein anderes Element auf die Waffe (zu Beginn ↑ Feuer, ← Eis, → Blitz, ↓ Licht). Ein Runenblitz direkt nach einem Treffer wird zum **Runenverbund** (Schaden ×1,2, Fläche 2,6 m).
 
 **Kombos**
 

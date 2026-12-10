@@ -1,6 +1,6 @@
 <!-- Automatisch erzeugt mit npm run docs (scripts/design-doc.ts) – nicht von Hand bearbeiten -->
 
-# Aschenmond – Design-Dokument
+# Moonsworn – Design-Dokument
 
 Alle Zahlen stammen aus `src/data` und `src/core`. Wer Werte ändern will, ändert die Daten und erzeugt dieses Dokument neu.
 Schaden von Aktionen ist ein Faktor auf den Waffenschaden (Klinge, Runenwaffe, Bogen) bzw. auf den Zauberschaden (Kugeln, Beschwörungen). Zeiten in Sekunden, Strecken in Metern.
@@ -20,12 +20,12 @@ Inneres Feld. Linke Hälfte: Block · Parade, rechte Hälfte: Hieb.
 | Parade | `b_parry` |   |   | 0,32 |   | 0,9 | 3 |   |   |   |   |   |   |   |   |   | parry |
 | Ausweichschritt | `b_step` |   |   | 0,36 |   | 0,7 | 10 |   |   |   | 1,6 |   |   |   | 0,05–0,6 |   | dodge |
 | Konter | `b_counter` | 1,9 | 1 | 0,5 | 0,45 | 0,75 | 6 |   | 2 | 70° | 0,7 | 0,5 | 1 | 0,1 |   |   | counter |
-| Hieb | `b_tap` | 1 | 1 | 0,36 | 0,5 | 0,62 | 4 |   | 1,55 | 110° |   |   | 0,3 | 0,05 |   |   |   |
-| Ausfall | `b_thrust` | 1,3 | 1 | 0,48 | 0,55 | 0,7 | 8 |   | 2 | 50° | 1,1 |   | 0,6 | 0,06 |   |   |   |
+| Hieb | `b_tap` | 1,15 | 1 | 0,36 | 0,5 | 0,62 | 3 |   | 1,55 | 110° |   |   | 0,3 | 0,05 |   |   |   |
+| Ausfall | `b_thrust` | 1,5 | 1 | 0,48 | 0,55 | 0,7 | 6 |   | 2 | 50° | 1,1 |   | 0,6 | 0,06 |   |   |   |
 | Drehschlag | `b_spin` | 0,85 | 2 | 0,6 | 0,55/0,78 | 0,8 | 9 |   | 1,7 | 200° |   |   | 0,5 | 0,05 |   |   |   |
-| Seitenhieb links | `b_side_l` | 1,05 | 1 | 0,44 | 0,58 | 0,72 | 6 |   | 1,7 | 130° | 0,25 |   | 0,5 | 0,05 |   |   |   |
-| Seitenhieb rechts | `b_side_r` | 1,05 | 1 | 0,44 | 0,58 | 0,72 | 6 |   | 1,7 | 130° | 0,25 |   | 0,5 | 0,05 |   |   |   |
-| Schwerer Hieb | `b_heavy` | 2,3 | 1 | 0,7 | 0,62 | 0,85 | 16 |   | 2 | 100° | 0,5 | 0,8 | 1,4 | 0,12 |   |   | heavy |
+| Seitenhieb links | `b_side_l` | 1,2 | 1 | 0,44 | 0,58 | 0,72 | 5 |   | 1,7 | 130° | 0,25 |   | 0,5 | 0,05 |   |   |   |
+| Seitenhieb rechts | `b_side_r` | 1,2 | 1 | 0,44 | 0,58 | 0,72 | 5 |   | 1,7 | 130° | 0,25 |   | 0,5 | 0,05 |   |   |   |
+| Schwerer Hieb | `b_heavy` | 2,6 | 1 | 0,7 | 0,62 | 0,85 | 13 |   | 2 | 100° | 0,5 | 0,8 | 1,4 | 0,12 |   |   | heavy |
 | Kreuzschnitt | `b_cross` | 1,6 | 2 | 0,55 | 0,45/0,65 | 0,8 | 10 |   | 2 | 140° | 0,4 | 0,6 | 1 | 0,1 |   |   | combo |
 | Wirbelklinge | `b_whirl` | 0,8 | 4 | 0,8 | 0,3/0,5/0,7/0,9 | 0,9 | 14 |   | 2,1 | 360° |   |   | 0,8 | 0,04 |   |   | combo |
 | Sturmlauf | `b_rush` | 1,4 | 2 | 0,5 | 0,4/0,6 | 0,75 | 12 |   | 2,2 | 60° | 3,2 |   | 1,2 | 0,08 | 0–0,5 |   | combo |
@@ -60,7 +60,7 @@ Inneres Feld. Linke Hälfte: Verzaubern, rechte Hälfte: Runenwaffe.
 | Runendrehung | `r_spin` | 1 | 1 | 0,62 | 0,6 | 0,8 | 9 |   | 2,1 | 220° |   |   | 0,7 |   |   |   | rune |
 | Runenschwung links | `r_side_l` | 1 | 1 | 0,46 | 0,58 | 0,72 | 6 |   | 2,1 | 140° |   |   | 0,6 |   |   |   | rune |
 | Runenschwung rechts | `r_side_r` | 1 | 1 | 0,46 | 0,58 | 0,72 | 6 |   | 2,1 | 140° |   |   | 0,6 |   |   |   | rune |
-| Runenblitz | `r_bolt` | 1,3 |   | 0,45 | 0,5 | 0,7 |   | 6 |   |   |   |   |   |   |   | 1× 13 m/s, 11 m, durchschlägt 1 | rune spell |
+| Runenblitz | `r_bolt` | 1,1 |   | 0,45 | 0,5 | 0,7 |   | 9 |   |   |   |   |   |   |   | 1× 13 m/s, 11 m, durchschlägt 1 | rune spell |
 | Runenlanze | `r_lance` | 1,4 |   | 0,55 | 0,5 | 0,75 |   | 14 |   |   |   |   |   |   |   | 3× 16 m/s, 13 m, durchschlägt alle, Streuung 18° | rune spell combo |
 
 ### Verwandlungen (`form`)
@@ -142,7 +142,7 @@ Inneres Feld. Linke Hälfte: Werfen, rechte Hälfte: Auf dich.
 
 | Aktion | id | Schaden | Treffer | Dauer | Treffer bei | Abbruch ab | Ausdauer | Mana | Reichweite | Bogen | Schritt | Taumeln | Rückstoß | Trefferstopp | unverwundbar | Geschoss | Besonderes |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Runenverbund | `r_fusion` | 2,2 | 1 | 0,6 | 0,55 | 0,85 |   | 10 | 2,6 | 360° |   | 0,8 | 1,8 | 0,14 |   |   | Fläche 2,6 m, rune fusion |
+| Runenverbund | `r_fusion` | 1,2 | 1 | 0,6 | 0,55 | 0,85 |   | 10 | 2,6 | 360° |   | 0,8 | 1,8 | 0,14 |   |   | Fläche 2,6 m, rune fusion |
 | Ausweichen | `dodge` |   |   | 0,42 |   | 0,75 | 14 |   |   |   | 2,2 |   |   |   | 0,05–0,65 |   | dodge |
 | Trank | `potion` |   |   | 0,5 |   | 0,8 |   |   |   |   |   |   |   |   |   |   |   |
 | Verwandeln | `transform` |   |   | 0,55 |   | 0,95 |   |   |   |   |   |   |   |   | 0–1 |   | transform |
@@ -212,12 +212,12 @@ Stufen 0–10, Erfahrung je Stufe `round(60 · l^1,55)`. Je Stufe +4 % Schaden u
 
 | Beschwörung | id | Mana | Dauer | stark × | Verbündeter | Leben | Schaden | Rüstung | Fläche | Meisterschaft |
 |---|---|---:|---:|---:|---|---:|---:|---:|---|---:|
-| Knochenwächter | `boneguard` | 20 | 20 s | 1,7 | `sum_boneguard` | 90 | 9 | 15 |   | 1 |
+| Knochenwächter | `boneguard` | 20 | 20 s | 2 | `sum_boneguard` | 90 | 15 | 15 |   | 1 |
 | Irrlicht | `wisp` | 16 | 18 s | 1,6 | `sum_wisp` | 35 | 7 | 0 |   | 1 |
 | Bannkreis | `ward` | 18 | 10 s | 1,5 |   |   |   |   | r 2,8 m, 10 s, 0,3/s, langsam 40 %, Heilung 1,5 %/s | 2 |
-| Dornenranke | `thorns` | 16 | 8 s | 1,6 |   |   |   |   | r 2,4 m, 8 s, 0,5/s, Gefesselt | 3 |
+| Dornenranke | `thorns` | 16 | 8 s | 1,6 |   |   |   |   | r 2,4 m, 8 s, 0,8/s, Gefesselt | 3 |
 | Spiegelbild | `mirror` | 14 | 10 s | 1,6 | `sum_mirror` | 70 | 0 | 0 |   | 5 |
-| Grabeshand | `gravehand` | 22 | 3 s | 1,7 |   |   |   |   | r 1,6 m, 3 s, 1,4/s, Zug 2, Gefesselt | 7 |
+| Grabeshand | `gravehand` | 22 | 3 s | 1,7 |   |   |   |   | r 1,6 m, 3 s, 1,8/s, Zug 2, Gefesselt | 7 |
 
 ### Pfeilsorten
 
@@ -408,15 +408,15 @@ Grenzen: Krit höchstens 60 %, Lebensentzug höchstens 25 %, Widerstand höchste
 |---|---:|---:|---:|---:|
 | Geschichte | ×0,75 | ×0,55 | ×1,15 | ×1,5 |
 | Normal | ×1 | ×1 | ×1 | ×1 |
-| Albtraum | ×1,4 | ×1,5 | ×0,95 | ×0,8 |
+| Albtraum | ×1,7 | ×2,4 | ×0,95 | ×0,7 |
 
 | Durchgang | Leben der Gegner | Schaden der Gegner | Gegenstandsstufe | Gold |
 |---|---:|---:|---:|---:|
 | erstes Spiel | ×1 | ×1 | ±0 | ×1 |
-| NG+1 | ×1,6 | ×1,35 | +3 | ×1,5 |
-| NG+2 | ×2,2 | ×1,7 | +6 | ×2 |
-| NG+3 | ×2,8 | ×2,05 | +9 | ×2,5 |
-| NG+4 | ×3,4 | ×2,4 | +12 | ×3 |
+| NG+1 | ×2 | ×1,6 | +3 | ×1,5 |
+| NG+2 | ×3 | ×2,2 | +6 | ×2 |
+| NG+3 | ×4 | ×2,8 | +9 | ×2,5 |
+| NG+4 | ×5 | ×3,4 | +12 | ×3 |
 
 Rüstung zieht `Rüstung / (Rüstung + 60)` vom Schaden ab, höchstens 75 %:
 
@@ -435,7 +435,7 @@ Schaden der Angriffe = Grundschaden × Faktor (auf Normal). Gold kommt aus der B
 | Schildpuppe | `dummy_shield` | 0 | Fußvolk | Puppe | 9999 | 0 | 0 | 0 | 0,45 | 0 | `ch1_minion` |   | guardFront |   |
 | Schützenpuppe | `dummy_archer` | 0 | Fußvolk | Standgeschütz | 9999 | 5 | 0 | 0 | 0,42 | 0 | `ch1_minion` |   |   |   |
 | Zauberpuppe | `dummy_mage` | 0 | Fußvolk | Standgeschütz | 9999 | 4 | 0 | 0 | 0,42 | 0 | `ch1_minion` |   | counterspell |   |
-| Knochenwächter | `sum_boneguard` | Verb. | Fußvolk | Nahkämpfer | 90 | 9 | 15 | 2,8 | 0,4 | 0 |   |   | undead |   |
+| Knochenwächter | `sum_boneguard` | Verb. | Fußvolk | Nahkämpfer | 90 | 15 | 15 | 2,8 | 0,4 | 0 |   |   | undead |   |
 | Irrlicht | `sum_wisp` | Verb. | Fußvolk | Zauberer | 35 | 7 | 0 | 3,6 | 0,3 | 0 |   |   | flying |   |
 | Spiegelbild | `sum_mirror` | Verb. | Fußvolk | Standgeschütz | 70 | 0 | 0 | 0 | 0,42 | 0 |   |   |   |   |
 | Mirela | `comp_mirela` | Verb. | Fußvolk | Zauberer | 120 | 11 | 6 | 3,1 | 0,4 | 0 |   |   |   |   |
@@ -472,16 +472,16 @@ Schaden der Angriffe = Grundschaden × Faktor (auf Normal). Gold kommt aus der B
 | Schemen | `shade` | 3 | Fußvolk | Nahkämpfer | 180 | 28 | 0 | 3 | 0,4 | 60 | `ch3_minion` | Licht 2, Schatten 0,1 | ethereal, flying | new |
 | Klinge des Hofes | `court_blade` | 3 | Elite | Plänkler | 380 | 36 | 18 | 3,4 | 0,42 | 140 | `ch3_elite` | Blitz 1,2, Gift 1,3 |   |   |
 | Narbenschlange | `scar_serpent` | 3 | Fußvolk | Nahkämpfer | 300 | 32 | 24 | 2,8 | 0,6 | 80 | `ch3_minion` | Wind 1,5, Eis 1,3, Erde 0,3 | beast |   |
-| Der Fährmann ohne Gesicht | `ferryman` | 1 | Häscher | Boss | 720 | 14 | 8 | 2,2 | 0,7 | 320 | `ch1_mini` | Feuer 1,25, Gift 0,4, Schatten 0,6, Licht 1,4, Eis 0,6 | undead |   |
-| Schwester Kalk | `sister_lime` | 1 | Häscher | Boss | 660 | 13 | 6 | 2,4 | 0,6 | 300 | `ch1_mini` | Feuer 1,5, Gift 0,1, Wind 1,3 |   |   |
-| Die Glockenmutter | `bell_mother` | 1 | Mondverderber | Boss | 1900 | 17 | 15 | 1,7 | 1,1 | 650 | `ch1_boss` | Feuer 1,25, Gift 0,4, Schatten 0,6, Licht 1,3, Blitz 1,2 | undead, heavy |   |
-| Rabenfürst Vael | `raven_lord` | 2 | Häscher | Boss | 1500 | 22 | 18 | 3,2 | 0,7 | 800 | `ch2_mini` | Blitz 1,5, Feuer 1,2, Wind 0,5 | flying, beast |   |
-| Die Salzwitwe | `salt_widow` | 2 | Häscher | Boss | 1700 | 21 | 20 | 2 | 0,65 | 820 | `ch2_mini` | Blitz 1,4, Eis 1,2, Erde 0,4, Gift 0,5 |   |   |
-| Der Eisenhirte | `iron_shepherd` | 2 | Mondverderber | Boss | 3900 | 28 | 42 | 1,9 | 1,15 | 1600 | `ch2_boss` | Blitz 1,5, Feuer 0,8, Gift 0,4 | heavy |   |
-| Der Sternenschmied | `star_smith` | 3 | Häscher | Boss | 2900 | 34 | 38 | 2 | 0,85 | 1700 | `ch3_mini` | Eis 1,4, Gift 1,2, Blitz 0,3, Feuer 0,6 | heavy |   |
-| Der Aschenreiter | `ash_rider` | 3 | Häscher | Boss | 2700 | 36 | 26 | 3,6 | 0,8 | 1700 | `ch3_mini` | Eis 1,6, Feuer 0,1, Wind 1,2 | flying |   |
-| Die Mondbraut | `moon_bride` | 3 | Mondverderber | Boss | 6200 | 38 | 25 | 2,4 | 1 | 3200 | `ch3_boss` | Gift 1,3, Erde 1,2, Licht 0,4, Schatten 0,4 | flying |   |
-| Morvath, der Mondfresser | `morvath` | 4 | Endgegner | Boss | 10500 | 42 | 30 | 2,6 | 0,9 | 6000 | `final` | Licht 1,2, Schatten 0,6, Gift 0,7 | counterspell |   |
+| Der Fährmann ohne Gesicht | `ferryman` | 1 | Häscher | Boss | 4200 | 14 | 8 | 2,2 | 0,7 | 320 | `ch1_mini` | Feuer 1,25, Gift 0,4, Schatten 0,6, Licht 1,4, Eis 0,6 | undead |   |
+| Schwester Kalk | `sister_lime` | 1 | Häscher | Boss | 4000 | 13 | 6 | 2,4 | 0,6 | 300 | `ch1_mini` | Feuer 1,5, Gift 0,1, Wind 1,3 |   |   |
+| Die Glockenmutter | `bell_mother` | 1 | Mondverderber | Boss | 7600 | 17 | 15 | 1,7 | 1,1 | 650 | `ch1_boss` | Feuer 1,25, Gift 0,4, Schatten 0,6, Licht 1,3, Blitz 1,2 | undead, heavy |   |
+| Rabenfürst Vael | `raven_lord` | 2 | Häscher | Boss | 12000 | 22 | 18 | 3,2 | 0,7 | 800 | `ch2_mini` | Blitz 1,5, Feuer 1,2, Wind 0,5 | flying, beast |   |
+| Die Salzwitwe | `salt_widow` | 2 | Häscher | Boss | 11000 | 21 | 20 | 2 | 0,65 | 820 | `ch2_mini` | Blitz 1,4, Eis 1,2, Erde 0,4, Gift 0,5 |   |   |
+| Der Eisenhirte | `iron_shepherd` | 2 | Mondverderber | Boss | 34000 | 28 | 42 | 1,9 | 1,15 | 1600 | `ch2_boss` | Blitz 1,5, Feuer 0,8, Gift 0,4 | heavy |   |
+| Der Sternenschmied | `star_smith` | 3 | Häscher | Boss | 15000 | 34 | 38 | 2 | 0,85 | 1700 | `ch3_mini` | Eis 1,4, Gift 1,2, Blitz 0,3, Feuer 0,6 | heavy |   |
+| Der Aschenreiter | `ash_rider` | 3 | Häscher | Boss | 19000 | 36 | 26 | 3,6 | 0,8 | 1700 | `ch3_mini` | Eis 1,6, Feuer 0,1, Wind 1,2 | flying |   |
+| Die Mondbraut | `moon_bride` | 3 | Mondverderber | Boss | 30000 | 38 | 25 | 2,4 | 1 | 3200 | `ch3_boss` | Gift 1,3, Erde 1,2, Licht 0,4, Schatten 0,4 | flying |   |
+| Morvath, der Mondfresser | `morvath` | 4 | Endgegner | Boss | 52000 | 42 | 30 | 2,6 | 0,9 | 6000 | `final` | Licht 1,2, Schatten 0,6, Gift 0,7 | counterspell |   |
 
 ### Angriffe
 
@@ -491,8 +491,8 @@ Schaden der Angriffe = Grundschaden × Faktor (auf Normal). Gold kommt aus der B
 | Schützenpuppe | `bolt` | Schuss | 1 | 5 | 1 | 0,1 | 1,2 | 3 |   |   |   | 0–12 |   |   |   | 1× 7 m/s, 14 m |   |
 | Zauberpuppe | `ward` | Bannhaltung |   |   | 0,3 | 2 | 0,5 | 4 |   |   |   | 0–∞ |   |   |   |   |   |
 |   | `spark` | Zauber | 1 | 4 | 1 | 0,1 | 0,7 | 5 |   |   |   | 0–∞ |   | Schatten |   | 1× 5 m/s, 11 m |   |
-| Knochenwächter | `cut` | Nahkampf | 1 | 9 | 0,3 | 0,15 | 0,35 | 1,1 | 1,7 | 90° |   |   |   |   |   |   |   |
-|   | `bash` | Nahkampf | 0,6 | 5 | 0,3 | 0,15 | 0,55 | 4 | 1,4 | 90° |   |   |   |   | Taumelt 0,5 s |   |   |
+| Knochenwächter | `cut` | Nahkampf | 1 | 15 | 0,3 | 0,15 | 0,35 | 0,9 | 1,7 | 90° |   |   |   |   |   |   |   |
+|   | `bash` | Nahkampf | 0,6 | 9 | 0,3 | 0,15 | 0,55 | 4 | 1,4 | 90° |   |   |   |   | Taumelt 0,5 s |   |   |
 | Irrlicht | `mote` | Zauber | 1 | 7 | 0,3 | 0,1 | 0,4 | 1,2 |   |   |   | 0–9 |   | Licht |   | 1× 11 m/s, 11 m, zielsuchend |   |
 | Mirela | `frost` | Zauber | 1 | 11 | 0,35 | 0,1 | 0,5 | 1,6 |   |   |   | 0–10 |   | Eis | Unterkühlt 2 s ×0,3 | 1× 10 m/s, 11 m |   |
 |   | `light` | Zauber | 1,3 | 14 | 0,5 | 0,1 | 0,6 | 4 |   |   |   | 0–10 |   | Licht |   | 1× 12 m/s, 11 m |   |

@@ -13,7 +13,7 @@ export const BOSSES: Def[] = [
     id: 'ferryman', name: ['Der Fährmann ohne Gesicht', 'The Faceless Ferryman'],
     desc: ['Er setzt die Toten über das Weidenmoor – nur ans falsche Ufer. Seine Laterne zieht Seelen an wie Motten.', 'He ferries the dead across the willow moor – only to the wrong shore. His lantern draws souls like moths.'],
     look: { t: 'human', h: 2.45, skin: '#6a7a7a', torso: '#1c1e22', legs: '#16181c', boots: '#121316', robe: '#1c1e22', robeLen: 1.05, head: 'mask', headC: '#d8d4c8', cape: '#121316', eyes: '#0a0a0a', weaponR: { kind: 'spear', len: 1.8, c: '#6a7a7a', c2: '#4a3a2a' }, weaponL: { kind: 'lantern', glow: '#9fe8ff' } },
-    hp: 720, dmg: 14, armor: 8, speed: 2.2, r: 0.7, rank: 'mini', ai: 'boss',
+    hp: 4200, dmg: 14, armor: 8, speed: 2.2, r: 0.7, rank: 'mini', ai: 'boss',
     attacks: [
       atk('pole', 'melee', 1.1, { anim: 'thrust', reach: 3, arc: 40, tell: 0.6, rec: 0.7, cd: 2 }),
       red(atk('sweep', 'cone', 1.3, { anim: 'spin', reach: 3, arc: 220, tell: 0.95, rec: 1, cd: 6 })),
@@ -32,7 +32,7 @@ export const BOSSES: Def[] = [
     id: 'sister_lime', name: ['Schwester Kalk', 'Sister Lime'],
     desc: ['Einst Heilerin, jetzt kalkweiß und vielarmig. Ihr Nebel brennt in der Lunge, ihre Jünger schirmen sie ab.', 'Once a healer, now lime-white and many-armed. Her mist burns in the lungs; her disciples shield her.'],
     look: { t: 'human', h: 2.15, skin: '#e8e4d8', torso: '#cfc8b4', legs: '#b8b0a0', boots: '#8a8270', robe: '#d8d2c0', robeLen: 1, head: 'cowl', headC: '#c8c0a8', extraArms: '#e0dccb', eyes: '#a8ff8a', eyeGlow: true, weaponR: { kind: 'wand', glow: '#c8ff9a' }, weaponL: { kind: 'claw', c: '#e8e4d8' } },
-    hp: 660, dmg: 13, armor: 6, speed: 2.4, r: 0.6, rank: 'mini', ai: 'boss',
+    hp: 4000, dmg: 13, armor: 6, speed: 2.4, r: 0.6, rank: 'mini', ai: 'boss',
     attacks: [
       atk('lash', 'melee', 1, { anim: 'side_l', reach: 2.2, arc: 140, tell: 0.5, cd: 2 }),
       atk('mist', 'rain', 0.8, { anim: 'cast', proj: P.spit({ color: '#c8ff9a', elem: 'poison', blast: 1.8, count: 4 }), status: { id: 'poison', dur: 4, pow: 0.35 }, cd: 6 }),
@@ -51,7 +51,7 @@ export const BOSSES: Def[] = [
     id: 'bell_mother', name: ['Die Glockenmutter', 'The Bell Mother'],
     desc: ['Die letzte Äbtissin der Versunkenen Abtei. Sie wurde eins mit ihrer Glocke, und jeder Schlag ruft die Ertrunkenen. Schall bricht Schilde.', 'The last abbess of the Sunken Abbey. She became one with her bell, and every toll calls the drowned. Sound breaks shields.'],
     look: { t: 'human', h: 3.4, bulk: 1.4, skin: '#b8b0a8', torso: '#3a3438', legs: '#2c2a30', boots: '#221f24', robe: '#6a5430', robeLen: 1.15, head: 'crown', headC: '#8a7040', trim: '#c0a060', pauldrons: '#8a6a3a', spikes: '#6a5a3a', cape: '#2c2a30', eyes: '#d8f0ff', eyeGlow: true, weaponR: { kind: 'mace', len: 1.6, c: '#9a7a3a', c2: '#3a2a1a' }, weaponL: { kind: 'lantern', glow: '#c8e8ff' } },
-    hp: 1900, dmg: 17, armor: 15, speed: 1.7, r: 1.1, rank: 'boss', ai: 'boss',
+    hp: 7600, dmg: 17, armor: 15, speed: 1.7, r: 1.1, rank: 'boss', ai: 'boss',
     attacks: [
       atk('toll', 'melee', 1.2, { anim: 'heavy', reach: 3, arc: 120, tell: 0.85, rec: 0.9, cd: 2.2 }),
       atk('chime', 'shot', 1, { anim: 'cast', proj: P.wave({ color: '#c8e8ff', elem: 'shadow', count: 3, spread: 50 }), tell: 0.8, cd: 5, min: 0 }),
@@ -74,7 +74,7 @@ export const BOSSES: Def[] = [
     id: 'raven_lord', name: ['Rabenfürst Vael', 'Raven Lord Vael'],
     desc: ['Herr der Rabenhöhen, mehr Vogel als Mensch. Wird er bedrängt, zerfällt er in einen Krähenschwarm und setzt sich neu zusammen.', 'Lord of the Raven Heights, more bird than man. Pressed hard, he bursts into a flock of crows and gathers himself anew.'],
     look: { t: 'human', h: 2.3, skin: '#a89890', torso: '#1e1e24', legs: '#18181e', boots: '#121216', pauldrons: '#2a2a34', head: 'crown', headC: '#2a2a30', cape: '#0e0e12', wings: '#16161c', eyes: '#ff4a3a', eyeGlow: true, weaponR: { kind: 'runeblade', c: '#3a3a44', glow: '#ff4a3a' } },
-    hp: 1500, dmg: 22, armor: 18, speed: 3.2, r: 0.7, rank: 'mini', ai: 'boss',
+    hp: 12000, dmg: 22, armor: 18, speed: 3.2, r: 0.7, rank: 'mini', ai: 'boss',
     attacks: [
       atk('slash', 'melee', 1.1, { anim: 'side_r', reach: 2.2, tell: 0.5, cd: 1.8 }),
       atk('slash2', 'melee', 1.1, { anim: 'side_l', reach: 2.2, tell: 0.45, cd: 2.4 }),
@@ -94,7 +94,7 @@ export const BOSSES: Def[] = [
     id: 'salt_widow', name: ['Die Salzwitwe', 'The Salt Widow'],
     desc: ['Sie weinte, bis aus ihren Tränen Salz wurde, und aus dem Salz Diener. In den Minen gräbt sie nach etwas, das der Zirkel vergrub.', 'She wept until her tears became salt, and the salt became servants. In the mines she digs for something the Circle buried.'],
     look: { t: 'human', h: 2.4, skin: '#d0c8bc', torso: '#e0dacb', legs: '#c8c0b0', boots: '#8a8270', robe: '#e0dacb', robeLen: 1.1, head: 'cowl', headC: '#c8c0b0', spikes: '#f0e8d8', eyes: '#fff2c8', eyeGlow: true, weaponR: { kind: 'staff', glow: '#fff2c8', c2: '#6a5a4a' } },
-    hp: 1700, dmg: 21, armor: 20, speed: 2, r: 0.65, rank: 'mini', ai: 'boss',
+    hp: 11000, dmg: 21, armor: 20, speed: 2, r: 0.65, rank: 'mini', ai: 'boss',
     attacks: [
       atk('shards', 'cast', 1, { anim: 'cast', proj: P.shard({ color: '#f0ebe0', count: 3, spread: 30 }), cd: 3 }),
       atk('staff', 'melee', 1, { anim: 'heavy', reach: 2.2, tell: 0.6, cd: 2.5 }),
@@ -113,7 +113,7 @@ export const BOSSES: Def[] = [
     id: 'iron_shepherd', name: ['Der Eisenhirte', 'The Iron Shepherd'],
     desc: ['Einst Hauptmann der Silbernen Wacht und Brannocs Freund. Jetzt treibt er die Eisenknechte wie eine Herde, mit Kette und Hirtenhaken.', 'Once a captain of the Silver Watch and Brannoc’s friend. Now he drives the iron thralls like a flock, with chain and crook.'],
     look: { t: 'human', h: 3.5, bulk: 1.8, skin: '#8a7a6a', torso: '#5a5a62', legs: '#44444c', boots: '#2a2a30', arms: '#5a5a62', gloves: '#3a3a40', pauldrons: '#7a7a84', head: 'horned', headC: '#3a3a40', horns: '#5a5a60', cape: '#3a2a22', trim: '#8a6a3a', spikes: '#2e2e34', eyes: '#ffa040', eyeGlow: true, weaponR: { kind: 'scythe', len: 1.5, c: '#a8a8b4', c2: '#3a2a1e' } },
-    hp: 3900, dmg: 28, armor: 42, speed: 1.9, r: 1.15, rank: 'boss', ai: 'boss',
+    hp: 34000, dmg: 28, armor: 42, speed: 1.9, r: 1.15, rank: 'boss', ai: 'boss',
     attacks: [
       atk('crook', 'melee', 1.2, { anim: 'side_r', reach: 3.2, arc: 130, tell: 0.75, rec: 0.8, cd: 2.2 }),
       red(atk('reap', 'cone', 1.5, { anim: 'spin', reach: 3.4, arc: 240, tell: 1.05, rec: 1.3, cd: 7 })),
@@ -136,7 +136,7 @@ export const BOSSES: Def[] = [
     id: 'star_smith', name: ['Der Sternenschmied', 'The Star Smith'],
     desc: ['Er schmiedet in den Ruinen des Zirkels Waffen aus gefallenem Sternenstaub. Jeder Hammerschlag lässt Funken regnen.', 'In the ruins of the Circle he forges weapons from fallen stardust. Every hammer blow rains sparks.'],
     look: { t: 'human', h: 2.6, bulk: 1.5, skin: '#9a8a80', torso: '#2a2a3a', legs: '#22222e', boots: '#1a1a24', gloves: '#4a4a5a', belt: '#5a4a3a', head: 'mask', headC: '#3a3a4a', spikes: '#8aa0ff', eyes: '#c8d8ff', eyeGlow: true, weaponR: { kind: 'hammer', len: 1.4, c: '#4a4a5a', glow: '#c8d8ff' } },
-    hp: 2900, dmg: 34, armor: 38, speed: 2, r: 0.85, rank: 'mini', ai: 'boss',
+    hp: 15000, dmg: 34, armor: 38, speed: 2, r: 0.85, rank: 'mini', ai: 'boss',
     attacks: [
       atk('hammer', 'melee', 1.2, { anim: 'heavy', reach: 2.6, tell: 0.8, rec: 0.9, cd: 2 }),
       atk('sparks', 'shot', 0.6, { anim: 'side_r', proj: P.shard({ color: '#c8d8ff', elem: 'storm', count: 5, spread: 70 }), cd: 4 }),
@@ -154,7 +154,7 @@ export const BOSSES: Def[] = [
     id: 'ash_rider', name: ['Der Aschenreiter', 'The Ash Rider'],
     desc: ['Er reitet auf einer Wolke aus Glut über die Wüste und zieht eine Feuerspur hinter sich her. Wer ihm im Weg steht, verbrennt.', 'He rides a cloud of embers across the desert, dragging a trail of fire behind him. Whoever stands in his way burns.'],
     look: { t: 'human', h: 2.6, bulk: 1.2, skin: '#7a5a4a', torso: '#3a2418', legs: '#3a2418', boots: '#3a2418', floating: '#a8441a', pauldrons: '#5a3a26', cape: '#5a1a10', trim: '#ff7a2a', head: 'horned', headC: '#2a2220', horns: '#d8c8a8', spikes: '#ff9a4a', eyes: '#ff8a3a', eyeGlow: true, weaponR: { kind: 'spear', len: 1.7, c: '#ffb060', c2: '#2a1a12', glow: '#ffb060' } },
-    hp: 2700, dmg: 36, armor: 26, speed: 3.6, r: 0.8, rank: 'mini', ai: 'boss',
+    hp: 19000, dmg: 36, armor: 26, speed: 3.6, r: 0.8, rank: 'mini', ai: 'boss',
     attacks: [
       atk('lance', 'melee', 1.2, { anim: 'thrust', reach: 3, arc: 40, tell: 0.6, cd: 2 }),
       red(atk('ride', 'charge', 1.5, { anim: 'thrust', tell: 0.85, act: 0.7, max: 12, rec: 1.2, elem: 'fire', status: { id: 'burn', dur: 3, pow: 0.4 }, cd: 6 })),
@@ -172,7 +172,7 @@ export const BOSSES: Def[] = [
     id: 'moon_bride', name: ['Die Mondbraut', 'The Moon Bride'],
     desc: ['Ilyra, Morvaths Schwester, mit dem Mond vermählt, um das Tor im Turm offen zu halten. Licht und Schatten wechseln in ihr wie Ebbe und Flut. Sie kämpft, aber sie hasst nicht.', 'Ilyra, Morvath’s sister, wed to the moon to hold the gate in the tower open. Light and shadow ebb and flow in her. She fights, but she does not hate.'],
     look: { t: 'human', h: 3.2, skin: '#e8e4f0', hair: '#f0f0ff', hairStyle: 'long', torso: '#e8eaf2', legs: '#c8cce0', boots: '#8a8ab0', robe: '#e8eaf2', robeLen: 1.15, head: 'crown', headC: '#c8d0e8', trim: '#8a8ab0', cape: '#2a2840', wings: '#c8d0f0', eyes: '#c8e0ff', eyeGlow: true, weaponR: { kind: 'staff', glow: '#e8f0ff', c2: '#8a8ab0' } },
-    hp: 6200, dmg: 38, armor: 25, speed: 2.4, r: 1, rank: 'boss', ai: 'boss',
+    hp: 30000, dmg: 38, armor: 25, speed: 2.4, r: 1, rank: 'boss', ai: 'boss',
     attacks: [
       atk('veil', 'melee', 1.1, { anim: 'side_r', reach: 2.8, arc: 140, tell: 0.6, cd: 2 }),
       atk('moonlight', 'cast', 1, { anim: 'cast', proj: P.orb({ color: '#e8f0ff', elem: 'light', count: 3, spread: 40, homing: 0.8 }), cd: 4 }),
@@ -195,7 +195,7 @@ export const BOSSES: Def[] = [
     id: 'morvath', name: ['Morvath, der Mondfresser', 'Morvath, the Moon-Eater'],
     desc: ['Letzter Erbe des Silbernen Zirkels. Er will den Dämon im Mond verschlingen und selbst zum Mond werden. Ruhig, höflich, überzeugt – und bereit, Velgrund dafür in Asche zu legen.', 'Last heir of the Silver Circle. He would devour the demon in the moon and become the moon himself. Calm, courteous, certain – and ready to lay Velgrund in ash for it.'],
     look: { t: 'human', h: 3.2, bulk: 0.85, skin: '#9a9490', torso: '#2a2628', legs: '#1a1618', boots: '#141012', arms: '#3a3436', robe: '#5a5458', robeLen: 1.15, cape: '#221e20', pauldrons: '#6a6468', head: 'mask', headC: '#c8d8f0', horns: '#c8d8f0', trim: '#c8d8f0', spikes: '#a8b8d0', extraArms: '#3a3436', eyes: '#e0f0ff', eyeGlow: true, weaponR: { kind: 'staff', glow: '#e0ecff', c2: '#2a2628', len: 1.25 } },
-    hp: 10500, dmg: 42, armor: 30, speed: 2.6, r: 0.9, rank: 'final', ai: 'boss',
+    hp: 52000, dmg: 42, armor: 30, speed: 2.6, r: 0.9, rank: 'final', ai: 'boss',
     attacks: [
       // Gelehrter
       atk('starbolt', 'cast', 1, { anim: 'cast', proj: P.rune({ color: '#c8d8ff', elem: 'storm', count: 3, spread: 30, speed: 12 }), cd: 3 }),

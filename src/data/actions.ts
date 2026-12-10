@@ -8,12 +8,12 @@ const A = (a: ActionDef): ActionDef => a;
 
 export const ACTIONS: Record<string, ActionDef> = Object.fromEntries([
   // ---------------- Klingen ----------------
-  A({ id: 'b_tap', anim: 'tap', dur: 0.36, hitAt: [0.5], cancel: 0.62, dmg: 1, reach: 1.55, arc: 110, angle: 0, sta: 4, hitstop: 0.05, knock: 0.3 }),
-  A({ id: 'b_thrust', anim: 'thrust', dur: 0.48, hitAt: [0.55], cancel: 0.7, dmg: 1.3, reach: 2.0, arc: 50, angle: 0, step: 1.1, sta: 8, hitstop: 0.06, knock: 0.6 }),
+  A({ id: 'b_tap', anim: 'tap', dur: 0.36, hitAt: [0.5], cancel: 0.62, dmg: 1.15, reach: 1.55, arc: 110, angle: 0, sta: 3, hitstop: 0.05, knock: 0.3 }),
+  A({ id: 'b_thrust', anim: 'thrust', dur: 0.48, hitAt: [0.55], cancel: 0.7, dmg: 1.5, reach: 2.0, arc: 50, angle: 0, step: 1.1, sta: 6, hitstop: 0.06, knock: 0.6 }),
   A({ id: 'b_spin', anim: 'spin', dur: 0.6, hitAt: [0.55, 0.78], cancel: 0.8, dmg: 0.85, reach: 1.7, arc: 200, angle: 180, sta: 9, hitstop: 0.05, knock: 0.5 }),
-  A({ id: 'b_side_l', anim: 'side_l', dur: 0.44, hitAt: [0.58], cancel: 0.72, dmg: 1.05, reach: 1.7, arc: 130, angle: -80, sta: 6, hitstop: 0.05, knock: 0.5, step: 0.25, stepAngle: -80 }),
-  A({ id: 'b_side_r', anim: 'side_r', dur: 0.44, hitAt: [0.58], cancel: 0.72, dmg: 1.05, reach: 1.7, arc: 130, angle: 80, sta: 6, hitstop: 0.05, knock: 0.5, step: 0.25, stepAngle: 80 }),
-  A({ id: 'b_heavy', anim: 'heavy', dur: 0.7, hitAt: [0.62], cancel: 0.85, dmg: 2.3, reach: 2.0, arc: 100, angle: 0, step: 0.5, sta: 16, hitstop: 0.12, knock: 1.4, stagger: 0.8, tags: ['heavy'] }),
+  A({ id: 'b_side_l', anim: 'side_l', dur: 0.44, hitAt: [0.58], cancel: 0.72, dmg: 1.2, reach: 1.7, arc: 130, angle: -80, sta: 5, hitstop: 0.05, knock: 0.5, step: 0.25, stepAngle: -80 }),
+  A({ id: 'b_side_r', anim: 'side_r', dur: 0.44, hitAt: [0.58], cancel: 0.72, dmg: 1.2, reach: 1.7, arc: 130, angle: 80, sta: 5, hitstop: 0.05, knock: 0.5, step: 0.25, stepAngle: 80 }),
+  A({ id: 'b_heavy', anim: 'heavy', dur: 0.7, hitAt: [0.62], cancel: 0.85, dmg: 2.6, reach: 2.0, arc: 100, angle: 0, step: 0.5, sta: 13, hitstop: 0.12, knock: 1.4, stagger: 0.8, tags: ['heavy'] }),
   A({ id: 'b_parry', anim: 'parry', dur: 0.32, cancel: 0.9, sta: 3, tags: ['parry'] }),
   A({ id: 'b_counter', anim: 'counter', dur: 0.5, hitAt: [0.45], cancel: 0.75, dmg: 1.9, reach: 2.0, arc: 70, angle: 0, step: 0.7, sta: 6, hitstop: 0.1, knock: 1, stagger: 0.5, tags: ['counter'] }),
   A({ id: 'b_step', anim: 'roll', dur: 0.36, cancel: 0.7, step: 1.6, sta: 10, iframes: [0.05, 0.6], tags: ['dodge'] }),
@@ -38,8 +38,8 @@ export const ACTIONS: Record<string, ActionDef> = Object.fromEntries([
   A({ id: 'r_spin', anim: 'spin', dur: 0.62, hitAt: [0.6], cancel: 0.8, dmg: 1.0, reach: 2.1, arc: 220, angle: 180, sta: 9, knock: 0.7, tags: ['rune'] }),
   A({ id: 'r_side_l', anim: 'side_l', dur: 0.46, hitAt: [0.58], cancel: 0.72, dmg: 1.0, reach: 2.1, arc: 140, angle: -80, sta: 6, knock: 0.6, tags: ['rune'] }),
   A({ id: 'r_side_r', anim: 'side_r', dur: 0.46, hitAt: [0.58], cancel: 0.72, dmg: 1.0, reach: 2.1, arc: 140, angle: 80, sta: 6, knock: 0.6, tags: ['rune'] }),
-  A({ id: 'r_bolt', anim: 'cast', dur: 0.45, shootAt: 0.5, cancel: 0.7, dmg: 1.3, mp: 6, proj: { kind: 'rune', speed: 13, r: 0.3, range: 11, pierce: 1 }, tags: ['rune', 'spell'] }),
-  A({ id: 'r_fusion', anim: 'heavy', dur: 0.6, hitAt: [0.55], shootAt: 0.6, cancel: 0.85, dmg: 2.2, reach: 2.6, arc: 360, angle: 0, aoe: 2.6, mp: 10, hitstop: 0.14, knock: 1.8, stagger: 0.8, tags: ['rune', 'fusion'] }),
+  A({ id: 'r_bolt', anim: 'cast', dur: 0.45, shootAt: 0.5, cancel: 0.7, dmg: 1.1, mp: 9, proj: { kind: 'rune', speed: 13, r: 0.3, range: 11, pierce: 1 }, tags: ['rune', 'spell'] }),
+  A({ id: 'r_fusion', anim: 'heavy', dur: 0.6, hitAt: [0.55], shootAt: 0.6, cancel: 0.85, dmg: 1.2, reach: 2.6, arc: 360, angle: 0, aoe: 2.6, mp: 10, hitstop: 0.14, knock: 1.8, stagger: 0.8, tags: ['rune', 'fusion'] }),
   A({ id: 'r_enchant', anim: 'selfcast', dur: 0.5, cancel: 0.8, mp: 12, tags: ['enchant'] }),
   A({ id: 'r_burst', anim: 'summon', dur: 0.6, hitAt: [0.68], cancel: 0.85, dmg: 1.6, reach: 3.2, arc: 360, angle: 0, mp: 8, knock: 1.6, tags: ['rune', 'burst'] }),
   A({ id: 'r_lance', anim: 'thrust', dur: 0.55, shootAt: 0.5, cancel: 0.75, dmg: 1.4, mp: 14, proj: { kind: 'rune', speed: 16, r: 0.35, range: 13, pierce: 99, count: 3, spread: 18 }, tags: ['rune', 'spell', 'combo'] }),

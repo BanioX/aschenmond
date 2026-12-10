@@ -108,12 +108,12 @@ Summons fight for you for a while or lay a sign on the ground. Hold and release 
 |---|---|
 | Mana | 20 |
 | Duration | 20 s |
-| Strong form | ×1.7 |
+| Strong form | ×2 |
 | Unlock | from the start or Summons mastery level 1 |
 | Life | 90 |
-| Damage | 9 |
+| Damage | 15 |
 | Armour | 15 |
-| Attacks | Melee 9, Melee 5 |
+| Attacks | Melee 15, Melee 9 |
 
 ### <img src="../img/sum_wisp.png" alt="Wisp" width="32"> Wisp
 
@@ -150,7 +150,7 @@ Summons fight for you for a while or lay a sign on the ground. Hold and release 
 | Duration | 8 s |
 | Strong form | ×1.6 |
 | Unlock | Summons mastery level 3 or quest “The Hollow Hounds” |
-| Area | radius 2.4 m, 8 s, damage ×0.5/s, [Rooted](States-and-Reactions.md#rooted) (1.2 s) |
+| Area | radius 2.4 m, 8 s, damage ×0.8/s, [Rooted](States-and-Reactions.md#rooted) (1.2 s) |
 
 ### <img src="../img/sum_mirror.png" alt="Mirror Image" width="32"> Mirror Image
 
@@ -177,7 +177,7 @@ Summons fight for you for a while or lay a sign on the ground. Hold and release 
 | Duration | 3 s |
 | Strong form | ×1.7 |
 | Unlock | Summons mastery level 7 or quest “The Deserter at the Gallows” |
-| Area | radius 1.6 m, 3 s, damage ×1.4/s, pulls in (2), [Rooted](States-and-Reactions.md#rooted) (3 s) |
+| Area | radius 1.6 m, 3 s, damage ×1.8/s, pulls in (2), [Rooted](States-and-Reactions.md#rooted) (3 s) |
 
 ## Orbs
 

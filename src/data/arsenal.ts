@@ -51,12 +51,12 @@ export interface SummonDef {
   unlock: number;
 }
 export const SUMMONS: Record<string, SummonDef> = {
-  boneguard: { id: 'boneguard', ally: 'sum_boneguard', mp: 20, dur: 20, strong: 1.7, color: '#d8d0bc', unlock: 1 },
+  boneguard: { id: 'boneguard', ally: 'sum_boneguard', mp: 20, dur: 20, strong: 2.0, color: '#d8d0bc', unlock: 1 },
   wisp: { id: 'wisp', ally: 'sum_wisp', mp: 16, dur: 18, strong: 1.6, color: '#bfe8ff', unlock: 1 },
   ward: { id: 'ward', zone: { kind: 'ward', r: 2.8, dur: 10, dps: 0.3, slow: 0.4, heal: 0.015, hits: 'all' }, mp: 18, dur: 10, strong: 1.5, color: '#e0d090', unlock: 2 },
-  thorns: { id: 'thorns', zone: { kind: 'thorns', r: 2.4, dur: 8, dps: 0.5, hits: 'foe', status: { id: 'root', dur: 1.2 } }, mp: 16, dur: 8, strong: 1.6, color: '#5a8a3a', unlock: 3 },
+  thorns: { id: 'thorns', zone: { kind: 'thorns', r: 2.4, dur: 8, dps: 0.8, hits: 'foe', status: { id: 'root', dur: 1.2 } }, mp: 16, dur: 8, strong: 1.6, color: '#5a8a3a', unlock: 3 },
   mirror: { id: 'mirror', ally: 'sum_mirror', mp: 14, dur: 10, strong: 1.6, color: '#c0c8e0', unlock: 5 },
-  gravehand: { id: 'gravehand', zone: { kind: 'void', r: 1.6, dur: 3, dps: 1.4, pull: 2, hits: 'foe', status: { id: 'root', dur: 3 } }, mp: 22, dur: 3, strong: 1.7, color: '#6a4a7a', unlock: 7 },
+  gravehand: { id: 'gravehand', zone: { kind: 'void', r: 1.6, dur: 3, dps: 1.8, pull: 2, hits: 'foe', status: { id: 'root', dur: 3 } }, mp: 22, dur: 3, strong: 1.7, color: '#6a4a7a', unlock: 7 },
 };
 
 export interface AmmoDef { id: string; elem?: Elem; mult: number; proj: Partial<ProjSpec>; status?: StatusApply; color: string; price: number; craft?: [string, number][]; }

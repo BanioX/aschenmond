@@ -108,12 +108,12 @@ Beschwörungen kämpfen eine Weile für dich oder legen ein Zeichen auf den Bode
 |---|---|
 | Mana | 20 |
 | Dauer | 20 s |
-| Starke Form | ×1,7 |
+| Starke Form | ×2 |
 | Freischaltung | von Anfang an oder Beschwörungen-Meisterschaft Stufe 1 |
 | Leben | 90 |
-| Schaden | 9 |
+| Schaden | 15 |
 | Rüstung | 15 |
-| Angriffe | Nahkampf 9, Nahkampf 5 |
+| Angriffe | Nahkampf 15, Nahkampf 9 |
 
 ### <img src="img/sum_wisp.png" alt="Irrlicht" width="32"> Irrlicht
 
@@ -150,7 +150,7 @@ Beschwörungen kämpfen eine Weile für dich oder legen ein Zeichen auf den Bode
 | Dauer | 8 s |
 | Starke Form | ×1,6 |
 | Freischaltung | Beschwörungen-Meisterschaft Stufe 3 oder Auftrag „Die Hohlhunde“ |
-| Fläche | Radius 2,4 m, 8 s, Schaden ×0,5/s, [Gefesselt](Zustaende-und-Reaktionen.md#gefesselt) (1,2 s) |
+| Fläche | Radius 2,4 m, 8 s, Schaden ×0,8/s, [Gefesselt](Zustaende-und-Reaktionen.md#gefesselt) (1,2 s) |
 
 ### <img src="img/sum_mirror.png" alt="Spiegelbild" width="32"> Spiegelbild
 
@@ -177,7 +177,7 @@ Beschwörungen kämpfen eine Weile für dich oder legen ein Zeichen auf den Bode
 | Dauer | 3 s |
 | Starke Form | ×1,7 |
 | Freischaltung | Beschwörungen-Meisterschaft Stufe 7 oder Auftrag „Der Deserteur am Galgen“ |
-| Fläche | Radius 1,6 m, 3 s, Schaden ×1,4/s, zieht an (2), [Gefesselt](Zustaende-und-Reaktionen.md#gefesselt) (3 s) |
+| Fläche | Radius 1,6 m, 3 s, Schaden ×1,8/s, zieht an (2), [Gefesselt](Zustaende-und-Reaktionen.md#gefesselt) (3 s) |
 
 ## Magiekugeln
 

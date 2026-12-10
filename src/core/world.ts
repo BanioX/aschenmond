@@ -10,7 +10,7 @@ import { foeMoonMul, isNight, moonElemMul, type Clock } from './moon';
 import { Rng } from './rng';
 import type { ActionDef, Difficulty, Elem, FoeAttack, FoeDef, ProjSpec, StatusApply, StatusId } from './types';
 import { angDiff, wrap } from './math';
-import { BLIND_MISS, HEAVY_VULN, LIGHT_VS_UNDEAD, REACTIONS, SILVER_VS_BEAST, STATUSES, SWARM_BONUS, SWARM_R, type ZoneSpec } from '../data/elements';
+import { BLIND_MISS, DOT_BOSS, DOT_SHARE, HEAVY_VULN, LIGHT_VS_UNDEAD, REACTIONS, SILVER_VS_BEAST, STATUSES, SWARM_BONUS, SWARM_R, type ZoneSpec } from '../data/elements';
 
 // ------------------------------------------------------------------------------------------------
 export type FxType = 'hit' | 'crit' | 'block' | 'parry' | 'die' | 'shoot' | 'cast' | 'blast' | 'heal' | 'text' | 'shake' | 'flash' | 'sfx'
@@ -566,7 +566,9 @@ export class World {
       const id = STATUS_IDS[i];
       const def = STATUSES[id];
       if (def.tick && def.bad) {
-        const d = Math.max(1, a.hpMax * 0.012 * (1 + a.stPow[i]) * (id === 'poison' ? 0.8 : 1) + (id === 'burn' ? 2 : 1));
+        // Bosse und Häscher: kleiner Anteil, sonst stirbt jeder Boss nach ~30 s Brand
+        const share = a.traits & T_BOSS ? DOT_BOSS : DOT_SHARE;
+        const d = Math.max(1, a.hpMax * share * (1 + a.stPow[i]) * (id === 'poison' ? 0.8 : 1) + (id === 'burn' ? 2 : 1));
         this.damageRaw(a, d, def.color, null);
       }
       if (id === 'regen') { const h = a.hpMax * a.stPow[i] * 0.5; a.hp = Math.min(a.hpMax, a.hp + h); }
@@ -669,7 +671,8 @@ export class World {
     const crit = o.crit ?? (src.riposte > 0 || this.rng.next() < (o.critChance ?? src.crit) || (back && src.kind === 'hero' && this.rng.next() < 0.3));
     if (src.riposte > 0 && src.kind === 'hero') src.riposte = 0;
     const em = this.elemMul(t, o.elem, !!o.silver);
-    const dmg = computeDamage({ base: o.base, mult: o.mult ?? 1, bonus: 0, crit, critMul: src.critMul, elemMul: em, armor: t.armor, diff: 1, extra });
+    const heroSide = src.team === 0 && t.team === 1;
+    const dmg = computeDamage({ base: o.base, mult: o.mult ?? 1, bonus: 0, crit, critMul: src.critMul, elemMul: em, armor: t.armor, diff: heroSide ? DIFF[this.diff].heroDmg : 1, extra });
     t.hp -= dmg;
     t.flash = 0.12;
     t.lastHitBy = src.id;

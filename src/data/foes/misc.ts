@@ -47,8 +47,8 @@ export const MISC: Def[] = [
   def({
     id: 'sum_boneguard', name: ['Knochenwächter', 'Bone Guard'], desc: ['Ein Krieger aus alten Knochen, der für eine Weile an deiner Seite kämpft und Schläge auf sich zieht.', 'A warrior of old bones who fights at your side for a while and draws blows to itself.'],
     look: { t: 'human', h: 1.8, skin: '#d8d0bc', torso: '#cfc6b0', legs: '#cfc6b0', boots: '#a89e88', arms: '#cfc6b0', bony: true, head: 'skull', headC: '#e0d8c4', eyes: '#80d0ff', eyeGlow: true, weaponR: { kind: 'sword', c: '#a8a090' }, shield: { kind: 'buckler', c: '#6a5a44', c2: '#a8a090' } },
-    hp: 90, dmg: 9, armor: 15, speed: 2.8, r: 0.4, rank: 'minion', ai: 'melee',
-    attacks: [atk('cut', 'melee', 1, { anim: 'side_r', tell: 0.3, rec: 0.35, reach: 1.7, cd: 1.1 }), atk('bash', 'melee', 0.6, { anim: 'bash', tell: 0.3, reach: 1.4, status: { id: 'stagger', dur: 0.5 }, cd: 4 })],
+    hp: 90, dmg: 15, armor: 15, speed: 2.8, r: 0.4, rank: 'minion', ai: 'melee',
+    attacks: [atk('cut', 'melee', 1, { anim: 'side_r', tell: 0.3, rec: 0.35, reach: 1.7, cd: 0.9 }), atk('bash', 'melee', 0.6, { anim: 'bash', tell: 0.3, reach: 1.4, status: { id: 'stagger', dur: 0.5 }, cd: 4 })],
     traits: ['undead'], xp: 0,
   }),
   def({

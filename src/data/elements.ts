@@ -182,6 +182,8 @@ export const SWARM_R = 3;
 export const SWARM_BONUS = 0.1;
 /** Schwere Treffer machen Gegner so lange verwundbar (Sekunden) */
 export const HEAVY_VULN = 2.5;
+/** Brand und Gift: Anteil am Höchstleben je halbe Sekunde (Bosse und Häscher viel weniger) */
+export const DOT_SHARE = 0.012, DOT_BOSS = 0.0025;
 /** Licht gegen Untote; Silber gegen Bestien (bei Nacht voll, am Tag und gegen Untote halb) */
 export const LIGHT_VS_UNDEAD = 2;
 export const SILVER_VS_BEAST = 1.8;
