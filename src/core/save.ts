@@ -104,3 +104,18 @@ export function slotInfo(slot: number, s: SaveData | null): SlotInfo {
   if (!s) return { slot, empty: true };
   return { slot, empty: false, lvl: s.hero.lvl, map: s.map, ch: s.story.ch, playTime: s.playTime, saved: s.saved, diff: s.diff, ng: s.ng };
 }
+
+/**
+ * Neues Spiel+: Held, Meisterschaft, Ausrüstung, Kodex und Freischaltungen bleiben,
+ * die Geschichte beginnt von vorn (ohne Übungshof), die Gegner werden stärker (`ng`).
+ */
+export function newGamePlusData(old: SaveData, map: string, x: number, y: number): SaveData {
+  const s = fresh(old.diff);
+  s.ng = old.ng + 1;
+  s.hero = { ...old.hero, hp: -1, mp: -1 };
+  s.mastery = old.mastery; s.bag = old.bag; s.equip = old.equip; s.nextUid = old.nextUid; s.gold = old.gold;
+  s.unlocked = old.unlocked; s.ammo = old.ammo; s.pick = old.pick; s.codex = old.codex; s.endings = old.endings; s.stats = old.stats; s.playTime = old.playTime;
+  s.map = map; s.x = x; s.y = y;
+  s.story.flags = { met_edda: 1, yard_done: 1, edda_done: 1, ng_plus: 1 };
+  return s;
+}

@@ -5,7 +5,7 @@
  */
 import type { App } from './app';
 import type { Session } from '../play/session';
-import { catName, ELEM_NAMES } from '../play/session';
+import { AMMO_NAMES, catName, ELEM_NAMES } from '../play/session';
 import { nav } from './nav';
 import { loadStoryArt } from './dialog';
 import { h, icon, iconFit, fmtTime } from './dom';
@@ -13,7 +13,7 @@ import { glyph } from './glyphs';
 import { input } from '../input/input';
 import { audio } from '../audio/audio';
 import { tx, t, getLang } from '../i18n';
-import { slotInfo, migrate, fresh, type SaveData } from '../core/save';
+import { slotInfo, migrate, newGamePlusData, type SaveData } from '../core/save';
 import { loadAllSlots, deleteSlot, exportSave, importSave, writeSlot, SLOTS, platformName } from '../platform/storage';
 import { DEFAULT_KEYS, DEFAULT_PAD, DEFAULT_SETTINGS, type Action } from '../core/settings';
 import { DEFAULT_GESTURE } from '../core/gesture';
@@ -533,7 +533,7 @@ export function shop(app: App, id: string): void {
     box.appendChild(list);
     if (tab === 'buy') for (const ln of shopList(id, s.save.story.ch)) {
       const b = ln.base;
-      const name = b ? tx(b.name ?? [ln.entry.id, ln.entry.id]) : ln.ammo ? tx(['Pfeile: ', 'Arrows: ']) + tx(ELEM_NAMES[(AMMO[ln.ammo]?.elem ?? 'fire') as Elem]) + ` (${ln.ammo})` : ln.entry.id;
+      const name = b ? tx(b.name ?? [ln.entry.id, ln.entry.id]) : ln.ammo ? tx(['Pfeile: ', 'Arrows: ']) + tx(AMMO_NAMES[ln.ammo] ?? [ln.ammo, ln.ammo]) : ln.entry.id;
       list.appendChild(h('button.item', { onclick: () => { const r = buy(s.save, id, ln.idx, rng); msg(r); if (r.ok) { audio.sfx('buy'); s.refreshStats(); s.storyEvent(null); } render(); }, disabled: s.save.gold < ln.price },
         iconFit(b?.icon ?? (ln.ammo ? 'ammo_' + ln.ammo : 'ic_relic'), 32), h('span.nm', name + (ln.n > 1 ? ` ×${ln.n}` : ''), b?.desc ? h('small', tx(b.desc)) : null), h('span.pr', ln.price + ' ◈')));
     }
@@ -550,7 +550,7 @@ export function shop(app: App, id: string): void {
       if (!a.craft) continue;
       const need = a.craft.map(([m, n]) => `${tx(ITEMS[m]?.name ?? [m, m])} ×${n} (${s.count(m)})`).join(', ');
       list.appendChild(h('button.item', { onclick: () => { const r = craftAmmo(s.save, aid, 1); msg(r); if (r.ok) { audio.sfx('smith_hammer'); if (!s.save.unlocked.ammo.includes(aid)) s.save.unlocked.ammo.push(aid); } render(); } },
-        iconFit('ammo_' + aid, 32), h('span.nm', `${aid} ×10`, h('small', need)), h('span.pr', `${s.save.ammo[aid] ?? 0}`)));
+        iconFit('ammo_' + aid, 32), h('span.nm', tx(['Pfeile: ', 'Arrows: ']) + tx(AMMO_NAMES[aid] ?? [aid, aid]) + ' ×10', h('small', need)), h('span.pr', `${s.save.ammo[aid] ?? 0}`)));
     }
     requestAnimationFrame(() => nav.focusFirst());
   };
@@ -654,16 +654,8 @@ function ngPlus(app: App): void {
 
 /** Neues Spiel+: Stufe, Werte, Ausrüstung, Meisterschaft, Kodex und Freischaltungen bleiben; Welt und Geschichte von vorn */
 export function newGamePlus(old: SaveData): SaveData {
-  const s = fresh(old.diff);
-  s.ng = old.ng + 1;
-  s.hero = { ...old.hero, hp: -1, mp: -1 };
-  s.mastery = old.mastery; s.bag = old.bag; s.equip = old.equip; s.nextUid = old.nextUid; s.gold = old.gold;
-  s.unlocked = old.unlocked; s.ammo = old.ammo; s.pick = old.pick; s.codex = old.codex; s.endings = old.endings; s.stats = old.stats; s.playTime = old.playTime;
-  s.map = 'grauhafen';
   const sp = MAPS.grauhafen?.spawns.start ?? [32, 29];
-  s.x = sp[0]; s.y = sp[1];
-  s.story.flags = { met_edda: 1, yard_done: 1, edda_done: 1, ng_plus: 1 };
-  return s;
+  return newGamePlusData(old, 'grauhafen', sp[0], sp[1]);
 }
 
 void QUESTS; void ELEMENTS; void sellPrice;
