@@ -349,7 +349,6 @@ export class WorldScene extends Phaser.Scene {
     for (const a of w.actors) if (a.alive && a.def?.color && (a.ghost || a.def.rank === 'boss' || a.def.rank === 'final')) put(a.x, a.y, 1, 3 + a.r * 2, Phaser.Display.Color.HexStringToColor(a.def.color).color, 0.5);
     rt.endDraw();
     rt.setAlpha(amb.dark > 0.02 ? 1 : 0);
-    rt.setPosition(0, 0);
   }
 
   private drawWeather(dt: number): void {
