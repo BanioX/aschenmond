@@ -56,7 +56,7 @@ class Nav {
   focusFirst(): void {
     const s = this.current();
     if (!s) return;
-    const pref = s.root.querySelector<HTMLElement>('[data-autofocus]');
+    const pref = s.root.querySelector<HTMLElement>('[data-autofocus]') ?? s.root.querySelector<HTMLElement>('.tabs .on');
     const list = this.focusables();
     const el = pref && pref.offsetParent !== null ? pref : list[0];
     el?.focus({ preventScroll: false });

@@ -456,15 +456,39 @@ function mapTab(s: Session, body: HTMLElement): void {
   if (mk && mk.map === m.id) mark(mk.x, mk.y, '#ffd36a', 1.4);
   mark(w.hero.x, w.hero.y, '#ffffff', 1.3);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  // Beschriftungen der Ausgänge
-  g.font = '11px Georgia, serif'; g.textAlign = 'center';
+  // Auf den erkundeten Teil zuschneiden und vergrößern, damit eine frische Karte nicht winzig wirkt
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    if (!m.fog[y * m.w + x]) continue;
+    const sx = (x - y) * k + m.h * k, sy = (x + y) * k / 2 + 4;
+    if (sx - k < x0) x0 = sx - k; if (sx + k > x1) x1 = sx + k; if (sy < y0) y0 = sy; if (sy + k > y1) y1 = sy + k;
+  }
+  let view = c, ox = 0, oy = 0, zz = 1;
+  if (x1 > x0) {
+    const pad = 24, minW = 260, minH = 150;
+    let cw = x1 - x0 + pad * 2, ch = y1 - y0 + pad * 2;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    cw = Math.max(cw, minW); ch = Math.max(ch, minH);
+    const z = Math.max(1, Math.min(3, Math.min(720 / cw, 360 / ch)));
+    view = document.createElement('canvas');
+    view.width = Math.round(cw * z); view.height = Math.round(ch * z);
+    const vg = view.getContext('2d')!;
+    vg.fillStyle = '#0b090a'; vg.fillRect(0, 0, view.width, view.height);
+    vg.imageSmoothingEnabled = false;
+    vg.drawImage(c, cx - cw / 2, cy - ch / 2, cw, ch, 0, 0, view.width, view.height);
+    ox = cx - cw / 2; oy = cy - ch / 2; zz = z;
+  }
+  // Beschriftungen der Ausgänge, scharf auf der fertigen Ansicht
+  const lg = view.getContext('2d')!;
+  lg.font = '12px Georgia, serif'; lg.textAlign = 'center';
   for (const ex of m.exits) {
     if (!m.fog[Math.floor(ex.y) * m.w + Math.floor(ex.x)]) continue;
-    const sx = (ex.x - ex.y) * k + m.h * k, sy = (ex.x + ex.y) * k / 2 + 4;
-    g.fillStyle = '#000'; g.fillText('→ ' + mapName(ex.to), sx + 1, sy - 5); g.fillStyle = '#e8e2d8'; g.fillText('→ ' + mapName(ex.to), sx, sy - 6);
+    const sx = ((ex.x - ex.y) * k + m.h * k - ox) * zz, sy = ((ex.x + ex.y) * k / 2 + 4 - oy) * zz;
+    const tx0 = Math.max(60, Math.min(view.width - 60, sx)), ty0 = Math.max(14, sy - 6);
+    lg.fillStyle = '#000'; lg.fillText('→ ' + mapName(ex.to), tx0 + 1, ty0 + 1); lg.fillStyle = '#e8e2d8'; lg.fillText('→ ' + mapName(ex.to), tx0, ty0);
   }
-  c.style.width = 'min(100%, ' + c.width + 'px)';
-  wrap.appendChild(c);
+  view.style.width = 'min(100%, ' + view.width + 'px)';
+  wrap.appendChild(view);
   const legend = h('div.row.center', { style: 'gap:14px;font-size:.85em;color:var(--dim);flex-wrap:wrap' },
     h('span', h('span', { style: 'color:#fff' }, '●'), ' Taren'), h('span', h('span', { style: 'color:#a8c8ff' }, '●'), ' ' + L('Mondaltar', 'Moon altar')),
     h('span', h('span', { style: 'color:#d8b25a' }, '●'), ' ' + L('Personen', 'People')), h('span', h('span', { style: 'color:#ffd36a' }, '◆'), ' ' + L('Ziel', 'Objective')), h('span', '■ ' + L('Ausgang', 'Exit')));
