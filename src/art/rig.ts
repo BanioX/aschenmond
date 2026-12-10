@@ -9,10 +9,12 @@ export type V3 = [number, number, number];
 
 /** Zeichen-Grundformen */
 export type Drawable =
-  | { k: 'cap'; a: V3; b: V3; ra: number; rb: number; c: string; glow?: boolean; z?: number }
+  | { k: 'cap'; a: V3; b: V3; ra: number; rb: number; c: string; glow?: boolean; z?: number; flat?: boolean }
   | { k: 'ball'; p: V3; r: number; c: string; glow?: boolean; z?: number; sy?: number }
   | { k: 'poly'; pts: V3[]; c: string; glow?: boolean; z?: number; two?: boolean }
-  | { k: 'dot'; p: V3; r: number; c: string; glow?: boolean; z?: number; face?: V3 };
+  | { k: 'dot'; p: V3; r: number; c: string; glow?: boolean; z?: number; face?: V3 }
+  /** Block: Mitte o, halbe Kantenvektoren ax, ay, az (für Voxel-Figuren) */
+  | { k: 'box'; o: V3; ax: V3; ay: V3; az: V3; c: string; glow?: boolean; z?: number };
 
 /** Was eine Hand trägt (bei Sprites mit Überlagerung: nur Position und Richtung) */
 export interface HeldInfo { hand: V3; dir: V3; }
@@ -134,6 +136,9 @@ export function samplePose(keys: PoseKey[], t: number, base: HPose = BASE_POSE):
 
 // ---------------------------------------------------------------------------------------------
 // Mensch bauen
+/** Block aus Mitte, Achsen (Einheitsvektoren) und halben Kantenlängen */
+const bx = (o: V3, X: V3, Y: V3, Z: V3, hx: number, hy: number, hz: number, c: string, glow?: boolean): Drawable => ({ k: 'box', o, ax: mul(X, hx), ay: mul(Y, hy), az: mul(Z, hz), c, glow });
+
 export function buildHuman(L: HumanLook, P: HPose, time = 0): FrameOut {
   const s = (L.h ?? 1.8) / 1.8, bk = L.bulk ?? 1;
   const parts: Drawable[] = [];
@@ -161,13 +166,17 @@ export function buildHuman(L: HumanLook, P: HPose, time = 0): FrameOut {
   const [knL, ftL] = ik(hpL, tgt(P.fl), th, sh, [1, -0.1, 0.2]);
   const T = L.torso, LG = L.legs, AR = L.arms ?? L.torso, GL = L.gloves ?? L.skin;
   const W = bk;
+  const armored = !!L.pauldrons || L.head === 'helm' || L.head === 'horned';
+  const fwdT = norm(cross(right, up));
 
   // Beine
   if (!L.floating) {
     for (const [hp, kn, ft] of [[hpR, knR, ftR], [hpL, knL, ftL]] as [V3, V3, V3][]) {
       parts.push({ k: 'cap', a: hp, b: kn, ra: 0.075 * s * W * bone, rb: 0.058 * s * W * bone, c: LG });
       parts.push({ k: 'cap', a: kn, b: add(ft, [0, 0, 0.05 * s]), ra: 0.058 * s * W * bone, rb: 0.048 * s * W * bone, c: L.boots });
-      parts.push({ k: 'cap', a: add(ft, [-0.03 * s, 0, 0.04 * s]), b: add(ft, add(mul(fwd, 0.11 * s), [0, 0, 0.03 * s])), ra: 0.048 * s * W, rb: 0.042 * s * W, c: L.boots });
+      const fF = norm([fwd[0], fwd[1], 0]), fR: V3 = [-fF[1], fF[0], 0];
+      parts.push(bx(add(ft, add(mul(fF, 0.035 * s), [0, 0, 0.04 * s])), fF, fR, [0, 0, 1], 0.085 * s * W, 0.05 * s * W, 0.042 * s, L.boots));
+      if (armored) parts.push(bx(add(kn, [0, 0, 0.0]), fF, fR, [0, 0, 1], 0.055 * s * W, 0.05 * s * W, 0.045 * s, shadeHex(L.boots, 1.2)));
     }
   } else {
     // Schleppe: Kette kleiner werdender Kugeln nach hinten unten
@@ -177,36 +186,57 @@ export function buildHuman(L: HumanLook, P: HPose, time = 0): FrameOut {
       parts.push({ k: 'ball', p, r: (0.16 - k * 0.11) * s * W, c: shadeHex(L.floating, 1 - k * 0.3), glow: k > 0.5 });
     }
   }
-  // Robe (Kegel aus Vierecken)
+  // Robe: Kegel mit flachen Enden, unten ein Saum
   if (L.robe) {
-    const n = 8, top = add(pelvis, [0, 0, 0.12 * s]), rl = L.robeLen ?? 0.85;
-    const bot = add(R, [0, P.side * 0.05, Math.max(0.06, hipZ - rl * s)]);
-    const r0 = 0.17 * s * W, r1 = (0.28 + rl * 0.12) * s * W;
-    for (let i = 0; i < n; i++) {
-      const a0 = (i / n) * 360 + P.twist, a1 = ((i + 1) / n) * 360 + P.twist;
-      const fl = (a: number) => [Math.cos(a * D), Math.sin(a * D)] as const;
-      const [c0, s0] = fl(a0), [c1, s1] = fl(a1);
-      const swb = P.sway * 0.06 * s;
-      parts.push({ k: 'poly', c: L.robe, pts: [
-        add(top, [c0 * r0, s0 * r0, 0]), add(top, [c1 * r0, s1 * r0, 0]),
-        add(bot, [c1 * r1 - swb, s1 * r1, 0]), add(bot, [c0 * r0 * 0 + c0 * r1 - swb, s0 * r1, 0]),
-      ] });
-    }
+    const top = add(pelvis, [0, 0, 0.12 * s]), rl = L.robeLen ?? 0.85;
+    const fF = norm([fwd[0], fwd[1], 0]);
+    const bot = add(add(R, [0, P.side * 0.05, Math.max(0.03, hipZ - rl * s)]), mul(fF, -P.sway * 0.05 * s));
+    const r0 = 0.17 * s * W, r1 = (0.27 + rl * 0.12) * s * W;
+    parts.push({ k: 'cap', a: top, b: bot, ra: r0, rb: r1, c: L.robe, flat: true });
+    parts.push({ k: 'cap', a: add(bot, [0, 0, 0.05 * s]), b: bot, ra: r1 * 1.04, rb: r1 * 1.06, c: L.trim ?? shadeHex(L.robe, 0.78), flat: true });
   }
   // Becken und Rumpf
-  parts.push({ k: 'ball', p: pelvis, r: 0.13 * s * W, c: L.robe ?? LG });
-  parts.push({ k: 'cap', a: add(pelvis, mul(up, 0.06 * s)), b: chest, ra: 0.15 * s * W, rb: 0.185 * s * W, c: T });
-  if (L.belt) parts.push({ k: 'ball', p: add(pelvis, mul(up, 0.1 * s)), r: 0.162 * s * W, sy: 0.32, c: L.belt, z: 0.02 });
-  if (L.trim) parts.push({ k: 'cap', a: add(chest, mul(up, -0.2 * s)), b: add(chest, mul(up, 0.02 * s)), ra: 0.05 * s, rb: 0.05 * s, c: L.trim, z: 0.12 * s });
+  const tw = Math.min(1.35, W);
+  parts.push(bx(add(pelvis, mul(up, 0.01 * s)), fwdT, right, up, 0.095 * s * tw, (hipW + 0.07 * s) * 1.0, 0.085 * s, L.robe ?? LG));
+  // Bauch und Brust als zwei Blöcke, die Brust breiter
+  parts.push(bx(add(pelvis, mul(up, 0.17 * s)), fwdT, right, up, 0.1 * s * tw, sw * 0.72, 0.1 * s, T));
+  parts.push(bx(add(pelvis, mul(up, 0.38 * s)), fwdT, right, up, 0.118 * s * tw, sw * 0.92, 0.135 * s, T));
+  if (armored) {
+    // Brustplatte vorn, heller, mit Grat in der Mitte
+    parts.push(bx(add(add(pelvis, mul(up, 0.37 * s)), mul(fwdT, 0.1 * s * tw)), fwdT, right, up, 0.03 * s, sw * 0.74, 0.12 * s, shadeHex(T, 1.22)));
+    parts.push(bx(add(add(pelvis, mul(up, 0.37 * s)), mul(fwdT, 0.128 * s * tw)), fwdT, right, up, 0.012 * s, 0.014 * s, 0.1 * s, shadeHex(T, 1.45)));
+  }
+  if (L.belt) {
+    parts.push(bx(add(pelvis, mul(up, 0.09 * s)), fwdT, right, up, 0.108 * s * tw, sw * 0.76, 0.03 * s, L.belt));
+    parts.push(bx(add(add(pelvis, mul(up, 0.09 * s)), mul(fwdT, 0.11 * s * tw)), fwdT, right, up, 0.012 * s, 0.032 * s, 0.026 * s, '#c8a24a'));
+  }
+  if (L.trim) {
+    if (armored || L.cape) {
+      // Wappenrock: Bahn vorn über Brust und Beine
+      const sb = P.sway * 0.03 * s;
+      parts.push(bx(add(add(pelvis, mul(up, 0.2 * s)), mul(fwdT, 0.122 * s * tw)), fwdT, right, up, 0.012 * s, 0.075 * s, 0.17 * s, L.trim));
+      parts.push(bx(add(add(add(pelvis, mul(up, -0.13 * s)), mul(fwdT, (0.11 + Math.abs(P.sway) * 0.02) * s * tw)), [sb, 0, 0]), fwdT, right, up, 0.01 * s, 0.07 * s, 0.13 * s, L.trim));
+    } else parts.push(bx(add(add(pelvis, mul(up, 0.3 * s)), mul(fwdT, 0.115 * s * tw)), fwdT, right, up, 0.012 * s, 0.03 * s, 0.17 * s, L.trim));
+  }
   parts.push({ k: 'cap', a: chest, b: neck, ra: 0.06 * s, rb: 0.055 * s, c: L.skin });
-  // Umhang: Fläche von den Schultern nach hinten unten
+  // Umhang: Kette flacher Blöcke von den Schultern nach hinten unten
   if (L.cape) {
     const back = mul(fwd, -1);
-    const topL = add(add(chest, mul(right, -sw * 0.85)), mul(back, 0.1 * s)), topR = add(add(chest, mul(right, sw * 0.85)), mul(back, 0.1 * s));
-    const sway = (0.25 + Math.abs(P.sway) * 0.35) * s;
-    const botL = add(add(R, mul(right, -0.3 * s)), add(mul(back, sway), [0, 0, 0.2 * s]));
-    const botR = add(add(R, mul(right, 0.3 * s)), add(mul(back, sway + P.sway * 0.08), [0, 0, 0.2 * s]));
-    parts.push({ k: 'poly', c: L.cape, pts: [topL, topR, botR, botL], two: true, z: -0.08 });
+    const topM = add(chest, mul(back, 0.13 * s));
+    const sway = (0.22 + Math.abs(P.sway) * 0.35) * s;
+    const botM = add(R, add(mul(back, sway), [0, P.sway * 0.04, 0.16 * s]));
+    const N = 5;
+    let prev = topM;
+    for (let i = 0; i < N; i++) {
+      const t = (i + 1) / N;
+      const bulge = Math.sin(t * Math.PI) * 0.04 * s;
+      const nxt = add(add(topM, mul(sub(botM, topM), t)), mul(back, bulge));
+      const dz = norm(sub(prev, nxt));
+      const half = (sw * 0.9 + (0.24 * s - sw * 0.9) * (t - 0.5 / N)) * Math.min(1.3, W);
+      const nrm = norm(cross(right, dz));
+      parts.push(bx(mul(add(prev, nxt), 0.5), nrm, right, dz, 0.018 * s, Math.max(half, 0.12 * s), len(sub(prev, nxt)) * 0.56, i === N - 1 ? shadeHex(L.cape, 0.85) : L.cape));
+      prev = nxt;
+    }
   }
   // Flügel
   if (L.wings) {
@@ -235,11 +265,22 @@ export function buildHuman(L: HumanLook, P: HPose, time = 0): FrameOut {
   // Arme
   const armR = 0.052 * s * Math.min(1.5, W) * bone;
   for (const [shp, el, ha, sd] of [[shR, elR, haR, 1], [shL, elL, haL, -1]] as [V3, V3, V3, number][]) {
-    parts.push({ k: 'ball', p: shp, r: 0.07 * s * Math.min(1.4, W), c: AR });
-    if (L.pauldrons) parts.push({ k: 'ball', p: add(shp, [0, sd * 0.02, 0.03 * s]), r: 0.095 * s * Math.min(1.4, W), c: L.pauldrons, sy: 0.75 });
+    parts.push({ k: 'ball', p: shp, r: 0.066 * s * Math.min(1.4, W), c: AR });
+    if (L.pauldrons) {
+      // zwei Platten übereinander, die untere weiter außen
+      const pw = Math.min(1.4, W);
+      parts.push(bx(add(shp, add(mul(right, sd * 0.03 * s), mul(up, 0.045 * s))), fwdT, right, up, 0.085 * s * pw, 0.07 * s * pw, 0.035 * s, L.pauldrons));
+      parts.push(bx(add(shp, add(mul(right, sd * 0.06 * s), mul(up, 0.0))), fwdT, right, up, 0.075 * s * pw, 0.05 * s * pw, 0.028 * s, shadeHex(L.pauldrons, 0.85)));
+      parts.push(bx(add(shp, add(mul(right, sd * 0.02 * s), mul(up, 0.083 * s))), fwdT, right, up, 0.07 * s * pw, 0.045 * s * pw, 0.008 * s, L.trim ?? shadeHex(L.pauldrons, 1.3)));
+    }
     parts.push({ k: 'cap', a: shp, b: el, ra: armR, rb: armR * 0.9, c: AR });
     parts.push({ k: 'cap', a: el, b: ha, ra: armR * 0.9, rb: armR * 0.8, c: L.gloves ? GL : AR });
-    parts.push({ k: 'ball', p: ha, r: 0.045 * s * Math.min(1.4, W), c: GL });
+    {
+      const hd = norm(sub(ha, el)), hy = norm(cross(hd, [0, 0, 1])), hz = norm(cross(hy, hd));
+      const hw = Math.min(1.4, W);
+      parts.push(bx(add(ha, mul(hd, 0.01 * s)), hd, hy, hz, 0.05 * s * hw, 0.04 * s * hw, 0.045 * s * hw, GL));
+      if (armored && L.gloves) parts.push(bx(add(el, mul(hd, 0.08 * s)), hd, hy, hz, 0.06 * s, 0.05 * s * hw, 0.05 * s * hw, shadeHex(GL, 1.15)));
+    }
   }
   if (L.extraArms) for (const sd of [1, -1]) {
     const sp = add(add(chest, mul(up, -0.16 * s)), mul(right, sd * sw * 0.9));
@@ -249,48 +290,72 @@ export function buildHuman(L: HumanLook, P: HPose, time = 0): FrameOut {
     parts.push({ k: 'cap', a: e2, b: h2, ra: armR * 0.7, rb: armR * 0.5, c: L.extraArms });
     parts.push({ k: 'cap', a: h2, b: add(h2, mul(fwd, 0.1 * s)), ra: 0.02 * s, rb: 0.004, c: '#d8d0c0' });
   }
-  // Kopf
+  // Kopf: Block mit eigenem Blick (hf), Haare, Kapuze oder Helm als Blöcke darüber
   const hf = norm(rotZ(sph(P.head[0], P.head[1]), P.twist));
-  const hr = 0.115 * s;
+  const hR = norm(cross([0, 0, 1], hf)), hU = norm(cross(hf, hR));
+  const hB = (o: V3, f: number, r: number, u: number, x: number, y: number, z: number, c: string, glow?: boolean) =>
+    parts.push(bx(add(headC, add(add(mul(hf, o[0] * s), mul(hR, o[1] * s)), mul(hU, o[2] * s))), hf, hR, hU, f * s * x, r * s * y, u * s * z, c, glow));
   const skull = L.head === 'skull';
-  parts.push({ k: 'ball', p: headC, r: hr, c: skull ? '#d9d1bd' : L.skin, sy: 1.08 });
   const hairC = L.hair ?? '#2a1e18';
   const hs = L.hairStyle ?? 'short';
+  const helmed = L.head === 'helm' || L.head === 'horned' || L.head === 'crown';
+  const hc = L.headC ?? (helmed ? '#8a8f99' : T);
+  // Gesicht
+  hB([0, 0, 0], 0.095, 0.088, 0.105, 1, 1, 1, skull ? '#d9d1bd' : L.skin);
+  if (skull) { hB([0.06, 0, -0.07], 0.04, 0.06, 0.03, 1, 1, 1, '#c4bca8'); hB([0.096, 0, -0.01], 0.01, 0.012, 0.022, 1, 1, 1, '#2a2020'); }
+  let eyeF = 0.098, eyeU = 0.012, eyeHidden = false;
   if (L.head === 'hood' || L.head === 'cowl') {
-    const hc = L.headC ?? T;
-    parts.push({ k: 'ball', p: add(headC, add(mul(hf, -0.03 * s), [0, 0, 0.02 * s])), r: hr * 1.22, c: hc, sy: 1.15 });
-    if (L.head === 'hood') parts.push({ k: 'cap', a: add(headC, add(mul(hf, -0.05 * s), [0, 0, 0.1 * s])), b: add(headC, add(mul(hf, -0.2 * s), [0, 0, 0.02 * s])), ra: 0.07 * s, rb: 0.02 * s, c: hc });
-  } else if (L.head === 'helm' || L.head === 'horned' || L.head === 'crown' || L.head === 'mask') {
-    const hc = L.headC ?? '#7c8088';
-    if (L.head !== 'mask') parts.push({ k: 'ball', p: add(headC, [0, 0, 0.025 * s]), r: hr * 1.12, c: hc, sy: 1.1 });
-    else parts.push({ k: 'ball', p: add(headC, mul(hf, 0.03 * s)), r: hr * 1.02, c: hc, sy: 1.12 });
-    if (L.head === 'helm') parts.push({ k: 'cap', a: add(headC, [0, 0, 0.12 * s]), b: add(headC, add(mul(hf, -0.12 * s), [0, 0, 0.16 * s])), ra: 0.025 * s, rb: 0.012 * s, c: L.trim ?? '#9a2b2b' });
-    if (L.head === 'crown') for (let i = 0; i < 5; i++) {
-      const a = i * 72 + P.twist;
-      const b0 = add(headC, [Math.cos(a * D) * hr * 0.9, Math.sin(a * D) * hr * 0.9, hr * 0.9]);
-      parts.push({ k: 'cap', a: b0, b: add(b0, [0, 0, 0.08 * s]), ra: 0.02 * s, rb: 0.006, c: L.trim ?? '#d6b25a' });
+    hB([-0.025, 0, 0.02], 0.125, 0.118, 0.135, 1, 1, 1, hc);
+    hB([0.1, 0, -0.005], 0.012, 0.072, 0.08, 1, 1, 1, '#120d12');
+    if (L.head === 'hood') { hB([-0.13, 0, 0.09], 0.05, 0.05, 0.05, 1, 1, 1, hc); hB([-0.17, 0, 0.12], 0.03, 0.03, 0.03, 1, 1, 1, shadeHex(hc, 0.85)); }
+    eyeF = 0.112; eyeHidden = !L.eyeGlow;
+  } else if (helmed) {
+    // Topfhelm mit Sehschlitz und Atemlöchern
+    hB([0, 0, 0.012], 0.118, 0.11, 0.128, 1, 1, 1, hc);
+    hB([0.002, 0, 0.13], 0.1, 0.095, 0.012, 1, 1, 1, shadeHex(hc, 1.18));
+    hB([0.118, 0, 0.012], 0.006, 0.085, 0.014, 1, 1, 1, '#0b080b');
+    hB([0.118, 0, 0.012], 0.006, 0.01, 0.11, 1, 1, 1, shadeHex(hc, 1.3));
+    for (const sd of [-1, 1]) hB([0.117, sd * 0.045, -0.06], 0.006, 0.008, 0.008, 1, 1, 1, '#0b080b');
+    if (L.head === 'helm') {
+      // Federbusch von vorn nach hinten
+      const pc = L.trim ?? '#a8303a';
+      for (let i = 0; i < 6; i++) hB([0.06 - i * 0.035, 0, 0.16 + Math.sin(i * 0.6) * 0.03 - i * 0.004], 0.02, 0.016, 0.03 + (i < 3 ? 0.01 : 0), 1, 1, 1, i % 2 ? shadeHex(pc, 0.85) : pc);
+      for (let i = 0; i < 3; i++) hB([-0.16 - i * 0.03, 0, 0.1 - i * 0.05 + P.sway * 0.02], 0.02, 0.014, 0.03, 1, 1, 1, shadeHex(pc, 0.75));
     }
+    if (L.head === 'crown') for (let i = 0; i < 5; i++) { const a2 = (i / 5) * Math.PI * 2; hB([Math.cos(a2) * 0.085, Math.sin(a2) * 0.08, 0.165], 0.016, 0.016, 0.04, 1, 1, 1, L.trim ?? '#e0b85a'); }
+    if (L.head === 'horned' && !L.horns) for (const sd of [1, -1]) {
+      hB([0, sd * 0.13, 0.07], 0.03, 0.035, 0.03, 1, 1, 1, '#d8ccb0');
+      hB([0.02, sd * 0.17, 0.12], 0.025, 0.025, 0.04, 1, 1, 1, '#d8ccb0');
+      hB([0.04, sd * 0.18, 0.18], 0.016, 0.016, 0.03, 1, 1, 1, '#efe4c8');
+    }
+    eyeF = 0.122; eyeU = 0.012; eyeHidden = !L.eyeGlow;
+  } else if (L.head === 'mask') {
+    hB([0.09, 0, 0.0], 0.02, 0.09, 0.1, 1, 1, 1, hc);
+    hB([0.11, 0, 0.012], 0.004, 0.06, 0.008, 1, 1, 1, '#0b080b');
+    eyeF = 0.112; eyeHidden = !L.eyeGlow;
+    if (hs !== 'bald') hB([-0.02, 0, 0.06], 0.1, 0.095, 0.06, 1, 1, 1, hairC);
   } else if (L.head === 'hat') {
-    parts.push({ k: 'ball', p: add(headC, [0, 0, 0.07 * s]), r: hr * 2.0, c: L.headC ?? '#2b2622', sy: 0.18 });
-    parts.push({ k: 'cap', a: add(headC, [0, 0, 0.07 * s]), b: add(headC, [-0.03, 0, 0.26 * s]), ra: hr * 0.95, rb: hr * 0.35, c: L.headC ?? '#2b2622' });
+    hB([0, 0, 0.1], 0.2, 0.2, 0.012, 1, 1, 1, hc);
+    hB([-0.01, 0, 0.16], 0.09, 0.085, 0.06, 1, 1, 1, hc);
+    hB([-0.02, 0, 0.23], 0.05, 0.05, 0.03, 1, 1, 1, shadeHex(hc, 0.9));
   } else if (hs !== 'bald' && !skull) {
-    parts.push({ k: 'ball', p: add(headC, add(mul(hf, -0.025 * s), [0, 0, 0.03 * s])), r: hr * 1.06, c: hairC, sy: 1.02 });
-    if (hs === 'long') parts.push({ k: 'cap', a: add(headC, mul(hf, -0.06 * s)), b: add(add(headC, mul(hf, -0.1 * s)), [0, 0, -0.26 * s]), ra: hr * 0.9, rb: hr * 0.65, c: hairC });
-    if (hs === 'bun') parts.push({ k: 'ball', p: add(headC, add(mul(hf, -0.11 * s), [0, 0, 0.07 * s])), r: hr * 0.5, c: hairC });
-    if (hs === 'wild') for (let i = 0; i < 4; i++) parts.push({ k: 'cap', a: headC, b: add(headC, add(mul(hf, -0.15 * s), [0, (i - 1.5) * 0.06, 0.08 * s])), ra: 0.04 * s, rb: 0.01, c: hairC });
+    hB([-0.012, 0, 0.065], 0.103, 0.096, 0.05, 1, 1, 1, hairC);
+    hB([-0.07, 0, 0.0], 0.04, 0.096, 0.1, 1, 1, 1, hairC);
+    for (const sd of [-1, 1]) hB([-0.01, sd * 0.09, 0.02], 0.08, 0.012, 0.06, 1, 1, 1, hairC);
+    if (hs === 'long') hB([-0.1, 0, -0.14], 0.03, 0.08, 0.14, 1, 1, 1, hairC);
+    if (hs === 'bun') hB([-0.11, 0, 0.1], 0.04, 0.04, 0.04, 1, 1, 1, hairC);
+    if (hs === 'wild') for (let i = 0; i < 4; i++) hB([-0.06 + i * 0.03, (i % 2 ? 1 : -1) * 0.05, 0.13 + (i % 2) * 0.02], 0.025, 0.025, 0.035, 1, 1, 1, hairC);
   }
   if (L.horns) for (const sd of [1, -1]) {
-    const b0 = add(headC, add(mul(right, sd * hr * 0.75), [0, 0, hr * 0.6]));
-    const m = add(b0, add(mul(right, sd * 0.1 * s), [0, 0, 0.08 * s]));
-    parts.push({ k: 'cap', a: b0, b: m, ra: 0.035 * s, rb: 0.025 * s, c: L.horns });
-    parts.push({ k: 'cap', a: m, b: add(m, add(mul(fwd, 0.06 * s), [0, 0, 0.1 * s])), ra: 0.025 * s, rb: 0.004, c: L.horns });
+    hB([0, sd * 0.12, 0.08], 0.03, 0.035, 0.03, 1, 1, 1, L.horns);
+    hB([0.02, sd * 0.16, 0.14], 0.025, 0.025, 0.04, 1, 1, 1, L.horns);
+    hB([0.05, sd * 0.17, 0.2], 0.016, 0.016, 0.03, 1, 1, 1, shadeHex(L.horns, 1.25));
   }
-  // Augen (nur sichtbar, wenn das Gesicht zur Kamera zeigt: bake prüft face)
+  // Augen: auf der Vorderseite des Kopfs (bei Helm im Sehschlitz)
   const eyeC = L.eyes ?? '#1a1210';
-  const eyeR = (L.eyeGlow ? 0.024 : 0.018) * s;
-  for (const sd of [1, -1]) {
-    const er = norm(rotZ(sph(P.head[0] + sd * 28, P.head[1] + 4), P.twist));
-    parts.push({ k: 'dot', p: add(headC, mul(er, hr * 0.98)), r: eyeR, c: eyeC, glow: L.eyeGlow, face: hf });
+  if (!eyeHidden) for (const sd of [1, -1]) {
+    const ep = add(headC, add(add(mul(hf, eyeF * s), mul(hR, sd * 0.04 * s)), mul(hU, eyeU * s)));
+    parts.push({ k: 'dot', p: ep, r: (L.eyeGlow ? 0.02 : 0.016) * s, c: eyeC, glow: L.eyeGlow, face: hf });
   }
   // Waffen und Schild
   const wdR = norm(rotZ(sph(P.wr[0], P.wr[1]), P.twist));
