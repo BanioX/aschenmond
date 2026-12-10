@@ -53,7 +53,7 @@ class Input {
   private mx0 = 0; private my0 = 0;
   private padPrev: boolean[] = [];
   private padAxisNav = { x: 0, y: 0, t: 0 };
-  private padStick = { active: false, t: 0, hold: false };
+  private padStick = { active: false, t: 0, hold: false, lx: 0, ly: 0 };
   private padRT = false; private padLT = false;
   private tabT = 0;
   seq = 0;
@@ -72,6 +72,7 @@ class Input {
     window.addEventListener('mouseup', (e) => this.mouseUp(e));
     zone.addEventListener('wheel', (e) => this.wheel(e), { passive: false });
     this.setDevice(matchMedia('(pointer: coarse)').matches ? 'touch' : 'kb');
+    document.body.classList.add('input-' + this.device);
   }
   setDevice(d: Device): void {
     if (this.device === d) return;
@@ -175,8 +176,11 @@ class Input {
 
   // ---------------------------------------------------------------- Bild für Bild
   /** Jeden Frame: Gamepad lesen, Bewegung zusammenführen, Gesten abholen */
+  private lastPoll = -1;
   poll(): void {
     const now = performance.now();
+    if (now - this.lastPoll < 4) return;
+    this.lastPoll = now;
     this.pollPad(now);
     let x = 0, y = 0;
     if (this.inGame && !this.ringOpen) {
@@ -212,11 +216,11 @@ class Input {
       // Rechter Stick: Schnippen = Wischen in rechter (oder bei LT linker) Hälfte; ruhig halten = Zielen
       const rm = Math.hypot(rx, ry);
       const hx = this.padLT ? -0.3 : 0.3;
-      if (rm > 0.55 && !this.padStick.active) { this.padStick.active = true; this.padStick.t = now; this.rec.down(hx, 0, now); this.rec.move(hx + rx * 0.9, ry * 0.9, now + 1); }
-      else if (this.padStick.active && rm > 0.25) { this.rec.move(hx + rx * 0.9, ry * 0.9, now); if (now - this.padStick.t > 260) this.padAim = { x: rx, y: ry }; }
+      if (rm > 0.55 && !this.padStick.active) { this.padStick.active = true; this.padStick.t = now; this.padStick.lx = rx; this.padStick.ly = ry; this.rec.down(hx, 0, now); this.rec.move(hx + rx * 0.9, ry * 0.9, now + 1); }
+      else if (this.padStick.active && rm > 0.25) { if (rm > 0.55) { this.padStick.lx = rx; this.padStick.ly = ry; } this.rec.move(hx + rx * 0.9, ry * 0.9, now); if (now - this.padStick.t > 260) this.padAim = { x: rx, y: ry }; }
       else if (this.padStick.active && rm <= 0.25) {
         this.padStick.active = false;
-        if (now - this.padStick.t > 260) this.rec.abort(now); else this.rec.up(hx + rx * 2, ry * 2, now);
+        if (now - this.padStick.t > 260) this.rec.abort(now); else this.rec.up(hx + this.padStick.lx * 0.9, this.padStick.ly * 0.9, now);
       }
       if (!this.padStick.active && rm < 0.25) this.padAim = null;
       // RT: Tippen / Halten

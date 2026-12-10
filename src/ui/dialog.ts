@@ -54,7 +54,7 @@ export function portrait(look: Look, key: string, mood = 'calm'): HTMLCanvasElem
   if (hit) { const c = document.createElement('canvas'); c.width = hit.width; c.height = hit.height; c.getContext('2d')!.drawImage(hit, 0, 0); return c; }
   const tmp = document.createElement('canvas'); tmp.width = 220; tmp.height = 300;
   try { renderStill(look, mood === 'angry' ? 'block' : 'idle', 0.1, 1, 2.6, tmp); } catch { /* leeres Porträt */ }
-  const g = tmp.getContext('2d')!;
+  const g = tmp.getContext('2d', { willReadFrequently: true })!;
   const d = g.getImageData(0, 0, tmp.width, tmp.height).data;
   let top = tmp.height, l = tmp.width, r = 0, bot = 0;
   for (let y = 0; y < tmp.height; y++) for (let x = 0; x < tmp.width; x++) if (d[(y * tmp.width + x) * 4 + 3] > 20) { if (y < top) top = y; if (y > bot) bot = y; if (x < l) l = x; if (x > r) r = x; }

@@ -151,7 +151,7 @@ export class App implements SessionUi {
     const dt = Math.min(0.1, (now - this.lastT) / 1000);
     this.lastT = now;
     const s = this.session;
-    if (!s) return;
+    if (!s) { input.inGame = false; input.poll(); return; }
     input.inGame = s.mode === 'play' && !this.menuOpen;
     this.hud.update();
     this.touch.root.classList.toggle('busy', (s.mode !== 'play' && s.mode !== 'ring') || this.menuOpen);
