@@ -6,6 +6,7 @@
  */
 import { GameMap, Ter, type PropInst } from './map';
 import { Rng, hashStr } from './rng';
+import { shapeTerrain, type Fixed } from './terrain';
 import type { Txt } from '../i18n';
 import type { Cond, Effect } from './story';
 
@@ -170,6 +171,11 @@ export function generate(def: MapDef): GameMap {
   }
   // Spawn-/Ausgangsfelder sicher frei halten
   for (const p of pts) { const x = p[0] | 0, y = p[1] | 0; if (m.inside(x, y) && m.solid[y * W + x] === 1) m.solid[y * W + x] = 0; }
+  // Gelände: Höhenstufen, Treppen, Berge, Felsen, Geröll (src/core/terrain.ts)
+  const fixed: Fixed[] = pts.map((p) => ({ x: p[0], y: p[1], r: 2, hard: true }));
+  for (const c of def.clear ?? []) fixed.push({ x: c[0], y: c[1], r: c[2], hard: false });
+  for (const p of def.props ?? []) fixed.push({ x: p.x, y: p.y, r: p.use ? 1.5 : 1.2, hard: !!p.use });
+  shapeTerrain(def, m, reserved, fixed, hub);
   return m;
 
   // -------------------------------------------------------------------------------------------

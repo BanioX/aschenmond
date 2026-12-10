@@ -34,6 +34,8 @@ export class ActorLayer {
   private frame = 0;
   /** Bildschirm-Position des Helden (für Verdecken/Licht) */
   heroSX = 0; heroSY = 0;
+  /** Gelände (Bodenhöhe, Sortier-Schlüssel); null = flach */
+  ground: { heightAt(x: number, y: number): number; depthKey(x: number, y: number): number; levelAt(x: number, y: number): number } | null = null;
   constructor(private sc: Phaser.Scene, private sets: (key: string) => { set: SheetSet; scale: number } | null) {}
 
   clear(): void { for (const v of this.views.values()) this.kill(v); this.views.clear(); }
@@ -78,11 +80,12 @@ export class ActorLayer {
   private draw(v: View, a: Actor, gear: Gear | null, showBars: boolean): void {
     const key = a.set;
     const entry = this.sets(key);
-    const sx = isoX(a.x, a.y), sy = isoY(a.x, a.y, a.z + (a.fly ? 0.9 + Math.sin(a.animT * 4) * 0.08 : 0));
-    const depth = 1000 + (a.x + a.y) * 10;
+    const gz = this.ground ? this.ground.heightAt(a.x, a.y) : 0;
+    const sx = isoX(a.x, a.y), sy = isoY(a.x, a.y, gz + a.z + (a.fly ? 0.9 + Math.sin(a.animT * 4) * 0.08 : 0));
+    const depth = 1000 + (this.ground ? this.ground.depthKey(a.x, a.y) : a.x + a.y) * 10;
     if (a.kind === 'hero') { this.heroSX = sx; this.heroSY = sy; }
     const fade = a.alive ? 1 : Math.max(0, 1 - Math.max(0, a.deadT - 1.4) / 1);
-    v.shadow.setPosition(isoX(a.x, a.y), isoY(a.x, a.y)).setScale(a.r * 2.2 * (entry?.scale ?? 1) * (a.fly ? 0.7 : 1)).setAlpha(0.8 * fade);
+    v.shadow.setPosition(isoX(a.x, a.y), isoY(a.x, a.y, gz)).setDepth(this.ground && this.ground.levelAt(a.x, a.y) > 0 ? depth - 0.03 : 2).setScale(a.r * 2.2 * (entry?.scale ?? 1) * (a.fly ? 0.7 : 1)).setAlpha(0.8 * fade);
     if (!entry) { v.spr.setVisible(false); return; }
     const set = entry.set;
     const an = this.pickAnim(set, a.anim);

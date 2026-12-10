@@ -306,5 +306,21 @@ export function paintGround(g: CanvasRenderingContext2D, map: GameMap, theme: Th
     g.strokeStyle = rgba(fol[1], 0.95); g.lineWidth = 1; g.stroke(b.mid);
     g.fillStyle = rgba(shade(fol[2], 0.15), 0.9); g.fill(b.tip);
   }
+  // ---- 4. Schlagschatten am Fuß höherer Nachbarn (Klippen fallen nach vorn ab) ----
+  if (map.level.some((v) => v > 0)) {
+    const lvA = (i: number, j: number) => (i >= 0 && j >= 0 && i < W && j < Hm ? map.level[j * W + i] : 0);
+    const sh = new Path2D(), sh2 = new Path2D();
+    const band = (p: Path2D, a: [number, number], b: [number, number], nx: number, ny: number) => { p.moveTo(X(a[0], a[1]), Y(a[0], a[1])); p.lineTo(X(b[0], b[1]), Y(b[0], b[1])); p.lineTo(X(b[0] + nx, b[1] + ny), Y(b[0] + nx, b[1] + ny)); p.lineTo(X(a[0] + nx, a[1] + ny), Y(a[0] + nx, a[1] + ny)); p.closePath(); };
+    for (let j = Math.max(0, jMin); j <= Math.min(Hm - 1, jMax); j++) for (let i = Math.max(0, iMin); i <= Math.min(W - 1, iMax); i++) {
+      const t = j * W + i;
+      if (map.stair[t]) continue;
+      const L0 = map.level[t];
+      const dx = lvA(i - 1, j) - L0, dy = lvA(i, j - 1) - L0;
+      if (dx > 0 && !map.stair[t - 1]) { const d = Math.min(0.55, 0.3 + 0.1 * dx); band(sh, [i, j], [i, j + 1], d, 0); band(sh2, [i, j], [i, j + 1], d * 0.45, 0); }
+      if (dy > 0 && !map.stair[t - W]) { const d = Math.min(0.55, 0.3 + 0.1 * dy); band(sh, [i, j], [i + 1, j], 0, d); band(sh2, [i, j], [i + 1, j], 0, d * 0.45); }
+    }
+    g.fillStyle = 'rgba(8,6,12,0.16)'; g.fill(sh);
+    g.fillStyle = 'rgba(8,6,12,0.2)'; g.fill(sh2);
+  }
   g.restore();
 }

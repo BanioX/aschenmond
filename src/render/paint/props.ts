@@ -42,7 +42,7 @@ export function paintProp(type: string, v: number, s: number, rot: number, theme
   return art;
 }
 /** flache Bodendekore ohne Abdunklung */
-const FLAT = new Set(['stones', 'bones', 'flowers', 'mushroom', 'stairs', 'bridge', 'candles', 'moonshard', 'crystal', 'shard', 'portal']);
+const FLAT = new Set(['rubble', 'debris', 'stones', 'bones', 'flowers', 'mushroom', 'stairs', 'bridge', 'candles', 'moonshard', 'crystal', 'shard', 'portal']);
 /** Teile, die weiche Ränder behalten (flache Bodendekore) */
 const SOFT = new Set<string>([]);
 
@@ -258,6 +258,65 @@ const PAINTERS: Record<string, Painter> = {
     }
     if (r.next() < 0.7) { const x = b[0] + 4 * s, y = b[1] - 3 * s; blob(g, x, y, 4.5 * s, 4 * s, '#d8cfb6', 0.3, -0.3); g.fillStyle = '#2a2320'; g.fillRect(Math.round(x - 2.5 * s), Math.round(y - 0.5), 2, 2); g.fillRect(Math.round(x + 0.5 * s), Math.round(y - 0.5), 2, 2); }
     return null;
+  },
+  rubble(g, P, r, th, v) {
+    // Geröll: Fächer kantiger Steine, große unten, feine Splitter am Rand
+    const b = P.p(0, 0, 0), s = P.s;
+    const base = th.id === 'desert' ? mix(th.stone[1], th.ground[7][1], 0.4) : th.stone[1];
+    const n = 14 + v * 3;
+    const pts: { x: number; y: number; w: number; h: number }[] = [];
+    for (let i = 0; i < n; i++) {
+      const a = r.next() * Math.PI * 2, d = Math.sqrt(r.next());
+      const w = (1.5 + r.next() * (d < 0.5 ? 4.5 : 2.5)) * s;
+      pts.push({ x: b[0] + Math.cos(a) * d * 26 * s, y: b[1] + Math.sin(a) * d * 10 * s, w, h: w * (0.55 + r.next() * 0.3) });
+    }
+    pts.sort((p, q) => p.y - q.y);
+    for (const q of pts) {
+      const tone = shade(base, (r.next() - 0.5) * 0.3);
+      g.fillStyle = rgba(shade(base, -0.7), 0.55); g.fillRect(Math.round(q.x - q.w * 0.5 + 1), Math.round(q.y), Math.max(1, Math.round(q.w)), 1);
+      poly(g, [[q.x - q.w * 0.5, q.y], [q.x - q.w * 0.3, q.y - q.h], [q.x + q.w * 0.4, q.y - q.h * 0.85], [q.x + q.w * 0.55, q.y - q.h * 0.1], [q.x + q.w * 0.1, q.y + q.h * 0.3]], shade(tone, -0.2));
+      poly(g, [[q.x - q.w * 0.5, q.y], [q.x - q.w * 0.3, q.y - q.h], [q.x + q.w * 0.4, q.y - q.h * 0.85], [q.x, q.y - q.h * 0.35]], shade(tone, 0.12));
+    }
+    if (isSnow(th)) dust(g, r, b[0], b[1] - 2, 18 * s, 6 * s, '#e4eaf0', 5);
+    else if (mossy(th) && r.next() < 0.6) dust(g, r, b[0] - 4, b[1], 14 * s, 5 * s, th.foliage[1], 3);
+    return null;
+  },
+  debris(g, P, r, th) {
+    // Bruchstücke: schräg liegende, an den Kanten abgeschlagene Mauersteine, Splitter und Staub
+    const b = P.p(0, 0, 0), s = P.s;
+    const c = shade(mix(th.stone[1], th.stone[0], 0.25), -0.05);
+    dust(g, r, b[0], b[1], 20 * s, 7 * s, shade(c, -0.2), 8);
+    const k = 3 + r.int(0, 2);
+    const ps: { x: number; y: number; w: number; h: number; t: number }[] = [];
+    for (let i = 0; i < k; i++) ps.push({ x: b[0] + (r.next() - 0.5) * 30 * s, y: b[1] + (r.next() - 0.5) * 11 * s, w: (4 + r.next() * 5) * s, h: (2.5 + r.next() * 3) * s, t: (r.next() - 0.5) * 0.7 });
+    ps.sort((p, q) => p.y - q.y);
+    for (const q of ps) {
+      const tone = shade(c, (r.next() - 0.5) * 0.25), tl = q.t * q.w;
+      g.fillStyle = 'rgba(6,5,10,0.35)'; g.fillRect(Math.round(q.x - q.w), Math.round(q.y + 1), Math.round(q.w * 2), 1);
+      // Front (dunkel), Deckel (hell), abgeschlagene Ecke
+      poly(g, [[q.x - q.w, q.y - tl * 0.3], [q.x + q.w * 0.7, q.y + tl * 0.3], [q.x + q.w * 0.7, q.y + tl * 0.3 - q.h], [q.x - q.w, q.y - tl * 0.3 - q.h]], shade(tone, -0.32));
+      poly(g, [[q.x - q.w, q.y - tl * 0.3 - q.h], [q.x + q.w * 0.7, q.y + tl * 0.3 - q.h], [q.x + q.w, q.y + tl * 0.3 - q.h - q.w * 0.35], [q.x - q.w * 0.55, q.y - tl * 0.3 - q.h - q.w * 0.45]], shade(tone, 0.1));
+      poly(g, [[q.x + q.w * 0.7, q.y + tl * 0.3], [q.x + q.w, q.y + tl * 0.3 - q.w * 0.3], [q.x + q.w, q.y + tl * 0.3 - q.h - q.w * 0.35], [q.x + q.w * 0.7, q.y + tl * 0.3 - q.h]], shade(tone, -0.5));
+      g.fillStyle = rgba(shade(tone, -0.7), 0.8); g.fillRect(Math.round(q.x - q.w * 0.2), Math.round(q.y - q.h * 0.6), 1, Math.max(1, Math.round(q.h * 0.5)));
+    }
+    for (let i = 0; i < 7; i++) { const x = b[0] + (r.next() - 0.5) * 34 * s, y = b[1] + (r.next() - 0.5) * 13 * s; g.fillStyle = rgba(shade(c, r.next() < 0.5 ? -0.4 : 0.15), 0.85); g.fillRect(Math.round(x), Math.round(y), r.next() < 0.4 ? 2 : 1, 1); }
+    if (isSnow(th)) dust(g, r, b[0], b[1] - 3, 16 * s, 5 * s, '#e4eaf0', 4);
+    return null;
+  },
+  collapsed(g, P, r, th, v) {
+    // eingestürzte Mauer: Haufen aus Blöcken, oben ein schräger Rest, Geröll drumherum
+    const c = th.stone[1], s = P.s;
+    const b = P.p(0, 0, 0);
+    for (let i = 0; i < 10; i++) { const a = r.next() * 6.28, d = 0.5 + r.next() * 0.5; blob(g, b[0] + Math.cos(a) * 28 * d * s, b[1] + Math.sin(a) * 11 * d * s, 3 + r.next() * 3, 2 + r.next() * 1.5, shade(c, -0.1), 0.25, -0.4); }
+    const blocks: [number, number, number, number][] = [];
+    for (let i = 0; i < 7; i++) blocks.push([(r.next() - 0.5) * 0.9, (r.next() - 0.5) * 0.7, i < 4 ? 0 : 0.18 + r.next() * 0.1, 0.24 + r.next() * 0.12]);
+    blocks.sort((p, q) => p[0] + p[1] + p[2] * 3 - (q[0] + q[1] + q[2] * 3));
+    for (const [x, y, z, w] of blocks) boxC(g, P, x - w / 2, y - w / 2, z, w, w * 0.75, w * 0.6, shade(c, (r.next() - 0.5) * 0.25));
+    // stehen gebliebener Mauerrest
+    if (v % 2 === 0) { boxC(g, P, -0.45, 0.1, 0, 0.3, 0.25, 0.6 + r.next() * 0.3, c); boxC(g, P, -0.15, 0.1, 0, 0.25, 0.25, 0.35, shade(c, -0.05)); }
+    if (mossy(th)) dust(g, r, b[0], b[1] - 8 * s, 18 * s, 6 * s, th.foliage[1], 6);
+    else if (isSnow(th)) dust(g, r, b[0], b[1] - 10 * s, 18 * s, 6 * s, '#e4eaf0', 8);
+    return { rx: 34, ry: 13, dx: 6, dy: 3 };
   },
   shard(g, P, r, _th) {
     const b = P.p(0, 0, 0), s = P.s;

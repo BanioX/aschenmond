@@ -14,10 +14,16 @@ export class GuideLayer {
   private edge: Phaser.GameObjects.Graphics;
   private txt: Phaser.GameObjects.Text;
   private txtScale = 0;
+  /** Pfeile auf erhöhtem Boden: je einer, einsortiert wie die Geländereihe darunter */
+  private up: Phaser.GameObjects.Graphics[] = [];
+  private sc: Phaser.Scene;
+  /** Gelände (Bodenhöhe und Sortierung) */
+  ground: { heightAt(x: number, y: number): number; depthKey(x: number, y: number): number; levelAt(x: number, y: number): number } | null = null;
   /** Lichtpunkte für die Lichtkarte (nachts glimmen die Pfeile) */
   readonly lights: { x: number; y: number; a: number }[] = [];
 
   constructor(sc: Phaser.Scene) {
+    this.sc = sc;
     this.g = sc.add.graphics().setDepth(5);
     this.edge = sc.add.graphics().setDepth(8300);
     this.txt = sc.add.text(0, 0, '', { fontFamily: 'Georgia, serif', fontSize: '11px', color: '#f4e2b0', stroke: '#140c0c', strokeThickness: 3 })
@@ -25,7 +31,7 @@ export class GuideLayer {
   }
 
   clear(): void {
-    this.g.clear(); this.edge.clear(); this.txt.setVisible(false); this.lights.length = 0;
+    this.g.clear(); this.edge.clear(); for (const u of this.up) u.clear().setVisible(false); this.txt.setVisible(false); this.lights.length = 0;
   }
 
   update(v: GuideView | null, time: number, cam: Phaser.Cameras.Scene2D.Camera, hx: number, hy: number): void {
@@ -35,28 +41,41 @@ export class GuideLayer {
     // Pfeile auf dem Boden: ab gut einem Meter vor dem Helden
     const ch = along(v.pts, 1.3, GUIDE.spacing, GUIDE.chevrons);
     const n = ch.length, head = (time / 1000 * 7) % 6;
+    const gr = this.ground;
     const wing = (c: { x: number; y: number; a: number }, s: number, out: number[]) => {
+      const z = gr ? gr.heightAt(c.x, c.y) : 0;
       const dx = Math.cos(c.a), dy = Math.sin(c.a), nx = -dy, ny = dx;
       const tipX = c.x + dx * 0.36 * s, tipY = c.y + dy * 0.36 * s;
       const bx = c.x - dx * 0.24 * s, by = c.y - dy * 0.24 * s;
       out.length = 0;
-      out.push(isoX(bx + nx * 0.5 * s, by + ny * 0.5 * s), isoY(bx + nx * 0.5 * s, by + ny * 0.5 * s),
-        isoX(tipX, tipY), isoY(tipX, tipY),
-        isoX(bx - nx * 0.5 * s, by - ny * 0.5 * s), isoY(bx - nx * 0.5 * s, by - ny * 0.5 * s));
+      out.push(isoX(bx + nx * 0.5 * s, by + ny * 0.5 * s), isoY(bx + nx * 0.5 * s, by + ny * 0.5 * s, z),
+        isoX(tipX, tipY), isoY(tipX, tipY, z),
+        isoX(bx - nx * 0.5 * s, by - ny * 0.5 * s), isoY(bx - nx * 0.5 * s, by - ny * 0.5 * s, z));
     };
     const P: number[] = [];
-    const stroke = () => { g.beginPath(); g.moveTo(P[0], P[1]); g.lineTo(P[2], P[3]); g.lineTo(P[4], P[5]); g.strokePath(); };
+    // Pfeil auf erhöhtem Boden: eigenes Grafik-Objekt über der Geländereihe, sonst läge er darunter
+    let nUp = 0;
+    const target = (c: { x: number; y: number }): Phaser.GameObjects.Graphics => {
+      if (!gr || gr.levelAt(c.x, c.y) <= 0) return g;
+      let u = this.up[nUp];
+      if (!u) { u = this.sc.add.graphics(); this.up.push(u); }
+      nUp++;
+      return u.setVisible(true).setDepth(1000 + gr.depthKey(c.x, c.y) * 10 - 0.05);
+    };
+    const tg: Phaser.GameObjects.Graphics[] = [];
+    for (let i = 0; i < n; i++) tg.push(target(ch[i]));
+    const stroke = (g: Phaser.GameObjects.Graphics) => { g.beginPath(); g.moveTo(P[0], P[1]); g.lineTo(P[2], P[3]); g.lineTo(P[4], P[5]); g.strokePath(); };
     for (let i = 0; i < n; i++) {
       const fall = 1 - 0.75 * i / n;
       // dunkler Grund
-      g.lineStyle(5.5, DARK, 0.5 * A * fall);
-      wing(ch[i], 1, P); stroke();
+      tg[i].lineStyle(5.5, DARK, 0.5 * A * fall);
+      wing(ch[i], 1, P); stroke(tg[i]);
     }
     for (let i = 0; i < n; i++) {
       const fall = 1 - 0.75 * i / n, pulse = Math.max(0, 1 - Math.abs((i % 6) - head) / 1.5);
       const a = A * fall * (0.6 + 0.4 * pulse);
-      g.lineStyle(2.6, pulse > 0.5 ? MOON : GOLD, a);
-      wing(ch[i], 1, P); stroke();
+      tg[i].lineStyle(2.6, pulse > 0.5 ? MOON : GOLD, a);
+      wing(ch[i], 1, P); stroke(tg[i]);
       if (i % 3 === 1) this.lights.push({ x: ch[i].x, y: ch[i].y, a: a * 0.6 });
     }
     // Randpfeil, wenn das Ziel außerhalb des Bildes liegt

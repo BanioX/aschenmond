@@ -18,12 +18,22 @@ export interface PropInst {
   id?: string;
 }
 export interface Exit { x: number; y: number; r: number; to: string; spawn: string; label?: string; }
+/** Höhe einer Geländestufe in Welt-Einheiten */
+export const LV = 0.5;
+/** Treppen: Richtung, in die es hinaufgeht (dx, dy je Code 1..4) */
+export const STAIR_DIR: readonly (readonly [number, number])[] = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
 export class GameMap {
   readonly terrain: Uint8Array;
   /** 0 frei, 1 Wand/Hindernis, 2 Wasser/Abgrund (Fliegende und Geschosse dürfen drüber) */
   readonly solid: Uint8Array;
   readonly fog: Uint8Array;
+  /** Geländestufe je Feld (0 = Grundebene); Felder an Stufenkanten sind fest (solid 1), außer Treppen */
+  readonly level: Uint8Array;
+  /** Treppe/Rampe: 0 keine, sonst Richtung nach oben (STAIR_DIR); level ist die obere Stufe */
+  readonly stair: Uint8Array;
+  /** Fels/Berg: fest, oben gewachsener Stein (für die Darstellung) */
+  readonly rock: Uint8Array;
   props: PropInst[] = [];
   exits: Exit[] = [];
   spawns: Record<string, [number, number]> = {};
@@ -36,12 +46,32 @@ export class GameMap {
     this.terrain = new Uint8Array(w * h);
     this.solid = new Uint8Array(w * h);
     this.fog = new Uint8Array(w * h);
+    this.level = new Uint8Array(w * h);
+    this.stair = new Uint8Array(w * h);
+    this.rock = new Uint8Array(w * h);
     this.flow = new Uint16Array(w * h);
     this.queue = new Int32Array(w * h);
   }
   inside(tx: number, ty: number): boolean { return tx >= 0 && ty >= 0 && tx < this.w && ty < this.h; }
   idx(tx: number, ty: number): number { return ty * this.w + tx; }
   ter(x: number, y: number): number { const tx = x | 0, ty = y | 0; return this.inside(tx, ty) ? this.terrain[ty * this.w + tx] : Ter.Void; }
+  /** Bodenhöhe (Welt-Einheiten) am Punkt: Stufe des Feldes, auf Treppen stufenlos von unten nach oben */
+  heightAt(x: number, y: number): number {
+    const tx = Math.floor(x), ty = Math.floor(y);
+    if (!this.inside(tx, ty)) return 0;
+    const i = ty * this.w + tx, l = this.level[i], st = this.stair[i];
+    if (!st) return l * LV;
+    const f = st === 1 ? x - tx : st === 2 ? 1 - (x - tx) : st === 3 ? y - ty : 1 - (y - ty);
+    return (l - 1 + f) * LV;
+  }
+  /** Geländestufe des Feldes am Punkt (0 außerhalb) */
+  levelAt(x: number, y: number): number { const tx = Math.floor(x), ty = Math.floor(y); return this.inside(tx, ty) ? this.level[ty * this.w + tx] : 0; }
+  /** Sortier-Schlüssel (x + y) für Figuren und Requisiten: auf erhöhtem Boden mindestens vor der eigenen Feldreihe */
+  depthKey(x: number, y: number): number {
+    const tx = Math.floor(x), ty = Math.floor(y);
+    if (!this.inside(tx, ty) || !this.level[ty * this.w + tx]) return x + y;
+    return Math.max(x + y, tx + ty + 1.02);
+  }
   /** blockiert für Gehende? */
   blocked(tx: number, ty: number, fly = false): boolean {
     if (!this.inside(tx, ty)) return true;

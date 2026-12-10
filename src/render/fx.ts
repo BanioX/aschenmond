@@ -48,6 +48,12 @@ export class FxLayer {
   flash = 0; flashColor = 0xffffff;
   /** Einstellungen */
   numbersOn = true; reduceFlash = false; cb = false; shakeMul = 1;
+  /** Gelände (Bodenhöhe, Sortier-Schlüssel); null = flach */
+  ground: { heightAt(x: number, y: number): number; depthKey(x: number, y: number): number; levelAt(x: number, y: number): number } | null = null;
+  private gz(x: number, y: number): number { return this.ground ? this.ground.heightAt(x, y) : 0; }
+  private dk(x: number, y: number): number { return this.ground ? this.ground.depthKey(x, y) : x + y; }
+  /** Ankündigungen auf erhöhtem Boden (über dem Gelände) */
+  private teleHi: Phaser.GameObjects.Graphics;
 
   constructor(sc: Phaser.Scene) {
     for (let i = 0; i < 900; i++) {
@@ -65,6 +71,7 @@ export class FxLayer {
       this.zoneGlow.push(sc.add.image(0, 0, 'disc').setVisible(false).setDepth(2.5));
     }
     this.tele = sc.add.graphics().setDepth(2.8);
+    this.teleHi = sc.add.graphics().setDepth(4990);
     for (let i = 0; i < 16; i++) this.slashes.push({ img: sc.add.image(0, 0, 'slash').setVisible(false).setBlendMode(Phaser.BlendModes.ADD), life: 0, max: 0.2 });
   }
 
@@ -192,7 +199,7 @@ export class FxLayer {
         const s = this.slashes.find((x) => x.life <= 0); if (!s) break;
         const sa = worldAngleToScreen(f.a);
         s.life = s.max = 0.16;
-        s.img.setVisible(true).setPosition(isoX(f.x, f.y), isoY(f.x, f.y, 1)).setRotation(sa).setScale(Math.min(1.6, 0.6 + f.v / 180), 0.8).setTint(f.c ? hex(colorOf(f.c)) : 0xffffff).setDepth(1000 + (f.x + f.y) * 10 + 0.5).setAlpha(0.85);
+        s.img.setVisible(true).setPosition(isoX(f.x, f.y), isoY(f.x, f.y, 1 + this.gz(f.x, f.y))).setRotation(sa).setScale(Math.min(1.6, 0.6 + f.v / 180), 0.8).setTint(f.c ? hex(colorOf(f.c)) : 0xffffff).setDepth(1000 + this.dk(f.x, f.y) * 10 + 0.5).setAlpha(0.85);
         if (f.s === '' || f.c === '') sfx('swing', { pitch: 0.9 + Math.random() * 0.25, vol: 0.6 });
         else sfx(f.v > 200 ? 'swing_heavy' : 'swing', { pitch: 0.9 + Math.random() * 0.25, vol: 0.7 });
         break;
@@ -268,20 +275,20 @@ export class FxLayer {
       p.x += p.vx * dt; p.y += p.vy * dt; p.vz -= p.g * dt; p.z += p.vz * dt;
       if (p.z < 0 && p.g > 0) { p.z = 0; p.vz *= -0.3; p.vx *= 0.6; p.vy *= 0.6; }
       const k = 1 - p.life / p.max;
-      p.img.setPosition(isoX(p.x, p.y), isoY(p.x, p.y, p.z)).setScale(p.s0 + (p.s1 - p.s0) * k).setAlpha(p.a0 * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85)).setDepth(1000 + (p.x + p.y) * 10 + 3);
+      p.img.setPosition(isoX(p.x, p.y), isoY(p.x, p.y, p.z + this.gz(p.x, p.y))).setScale(p.s0 + (p.s1 - p.s0) * k).setAlpha(p.a0 * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85)).setDepth(1000 + this.dk(p.x, p.y) * 10 + 3);
       if (p.spin) p.img.rotation += p.spin * dt;
     }
     for (const n of this.nums) {
       if (n.life <= 0) continue;
       n.life -= dt; n.z += dt * (0.6 + n.life); n.x += n.vx * dt;
-      n.t.setPosition(isoX(n.x, n.y), isoY(n.x, n.y, n.z)).setAlpha(Math.min(1, n.life * 3)).setScale(n.t.scale);
+      n.t.setPosition(isoX(n.x, n.y), isoY(n.x, n.y, n.z + this.gz(n.x, n.y))).setAlpha(Math.min(1, n.life * 3)).setScale(n.t.scale);
       if (n.life <= 0) n.t.setVisible(false);
       void zoom;
     }
     for (const n of this.texts) {
       if (n.life <= 0) continue;
       n.life -= dt; n.z += dt * 0.5;
-      n.t.setPosition(isoX(n.x, n.y), isoY(n.x, n.y, n.z)).setAlpha(Math.min(1, n.life * 2.5));
+      n.t.setPosition(isoX(n.x, n.y), isoY(n.x, n.y, n.z + this.gz(n.x, n.y))).setAlpha(Math.min(1, n.life * 2.5));
       if (n.life <= 0) n.t.setVisible(false);
     }
     for (const s of this.slashes) { if (s.life <= 0) continue; s.life -= dt; s.img.setAlpha(Math.max(0, s.life / s.max) * 0.85); if (s.life <= 0) s.img.setVisible(false); }
@@ -301,14 +308,14 @@ export class FxLayer {
       const tex = kind === 'arrow' ? 'p_arrow' : kind === 'bolt' ? 'p_bolt' : kind === 'knife' ? 'p_knife' : kind === 'feather' ? 'p_feather' : kind === 'spit' ? 'p_spit' : kind === 'wave' ? 'p_wave' : kind === 'rune' ? 'rune' : kind === 'shard' ? 'shard' : 'p_orb';
       const c = colorOf(p.elem || p.color || '');
       const ci = hex(c);
-      const sx = isoX(p.x, p.y), sy = isoY(p.x, p.y, p.z);
+      const sx = isoX(p.x, p.y), sy = isoY(p.x, p.y, p.z + this.gz(p.x, p.y)), pd = 1000 + this.dk(p.x, p.y) * 10;
       const sa = Math.atan2((p.vx + p.vy) * 16, (p.vx - p.vy) * 32);
       const glowy = tex === 'p_orb' || tex === 'rune' || tex === 'p_spit' || tex === 'p_wave' || tex === 'shard';
-      img.setVisible(true).setTexture(tex).setPosition(sx, sy).setRotation(tex === 'rune' ? w.t * 8 : sa).setDepth(1000 + (p.x + p.y) * 10 + 2);
+      img.setVisible(true).setTexture(tex).setPosition(sx, sy).setRotation(tex === 'rune' ? w.t * 8 : sa).setDepth(pd + 2);
       const lvl = Math.max(1, p.lvl);
       if (glowy) img.setTint(ci).setBlendMode(Phaser.BlendModes.ADD).setScale(tex === 'p_orb' ? (0.5 + p.r * 2.2) * (0.8 + lvl * 0.2) : 0.6 + p.r);
       else img.setTint(p.elem ? ci : 0xffffff).setBlendMode(Phaser.BlendModes.NORMAL).setScale(1);
-      gl.setVisible(glowy || !!p.elem).setPosition(sx, sy).setTint(ci).setScale((0.3 + p.r * 1.6) * (0.8 + lvl * 0.35)).setAlpha(0.6).setDepth(1000 + (p.x + p.y) * 10 + 1.9);
+      gl.setVisible(glowy || !!p.elem).setPosition(sx, sy).setTint(ci).setScale((0.3 + p.r * 1.6) * (0.8 + lvl * 0.35)).setAlpha(0.6).setDepth(pd + 1.9);
       // Spur
       if (glowy && Math.random() < 0.6 + lvl * 0.15) this.emit(p.elem === 'fire' ? 'ember' : 'glow', p.x, p.y, p.z, { life: 0.25 + lvl * 0.08, s0: 0.25 + p.r * (0.5 + lvl * 0.3), s1: 0.05, c: ci, a: 0.7 });
       if (lvl >= 3 && Math.random() < 0.5) this.elemPuff((p.elem || 'fire') as Elem, p.x, p.y, p.z, 0.15);
@@ -324,8 +331,10 @@ export class FxLayer {
       const sc = (z.r * PPU) / 88;
       const k = z.dur > 0 ? z.t / z.dur : 0;
       const a = Math.min(1, z.t * 4) * Math.min(1, (z.dur - z.t) * 2);
-      img.setVisible(true).setPosition(isoX(z.x, z.y), isoY(z.x, z.y)).setScale(sc).setTint(ci).setAlpha(0.65 * a).setRotation(0);
-      gl.setVisible(true).setPosition(isoX(z.x, z.y), isoY(z.x, z.y)).setScale((z.r * PPU * 2) / 64, (z.r * PPU) / 64).setTint(ci).setAlpha(0.35 * a);
+      // auf erhöhtem Boden: angehoben und über die Reihen der eigenen Fläche gelegt
+      const zz = this.gz(z.x, z.y), up = !!this.ground && this.ground.levelAt(z.x, z.y) > 0;
+      img.setVisible(true).setPosition(isoX(z.x, z.y), isoY(z.x, z.y, zz)).setScale(sc).setTint(ci).setAlpha(0.65 * a).setRotation(0).setDepth(up ? 1000 + (z.x + z.y + z.r * 2 + 1) * 10 : 3);
+      gl.setVisible(true).setPosition(isoX(z.x, z.y), isoY(z.x, z.y, zz)).setScale((z.r * PPU * 2) / 64, (z.r * PPU) / 64).setTint(ci).setAlpha(0.35 * a).setDepth(up ? 1000 + (z.x + z.y + z.r * 2 + 1) * 10 - 0.01 : 2.5);
       void k;
       if (Math.random() < 0.5) {
         const ang = Math.random() * 6.28, rr = Math.sqrt(Math.random()) * z.r;
@@ -348,18 +357,19 @@ export class FxLayer {
   }
   /** Ankündigungen am Boden */
   private drawTells(w: World): void {
-    const g = this.tele;
-    g.clear();
+    this.tele.clear(); this.teleHi.clear();
     for (const a of w.actors) {
       if (!a.alive || !a.atk || a.atkPhase !== 0 || a.team !== 1) continue;
       const atk = a.atk;
+      // Ankündigung auf erhöhtem Boden: angehoben, über dem Gelände gezeichnet
+      const az = this.gz(a.x, a.y), g = this.ground && this.ground.levelAt(a.x, a.y) > 0 ? this.teleHi : this.tele;
       const red = !!atk.unblockable;
       const col = red ? 0xff3030 : 0xffd040;
       const prog = Math.min(1, a.atkT / Math.max(0.05, atk.tell));
       const alpha = 0.18 + prog * 0.32;
       const fa = Math.atan2(a.atkY - a.y, a.atkX - a.x);
       const pts: { x: number; y: number }[] = [];
-      const P = (x: number, y: number) => pts.push({ x: isoX(x, y), y: isoY(x, y) });
+      const P = (x: number, y: number) => pts.push({ x: isoX(x, y), y: isoY(x, y, az) });
       if (atk.kind === 'nova' || atk.kind === 'rain' || atk.kind === 'leap' || atk.kind === 'summon') {
         const cx = atk.kind === 'nova' ? a.x : a.atkX, cy = atk.kind === 'nova' ? a.y : a.atkY, r = atk.radius ?? atk.reach ?? 2.5;
         if (atk.kind === 'summon') continue;

@@ -16,6 +16,8 @@ import type { GuideView } from '../core/route';
 import { FONT_CHARS, makeDigitFont, makeTextures } from './textures';
 import { paintGround } from './paint/ground';
 import { paintProp } from './paint/props';
+import { cliffStyle, type CliffStyle } from './paint/cliffs';
+import { buildStrips } from './terrain';
 import { themeOf, type Theme } from './paint/themes';
 import { BEAST_ANIMS, HUMAN_ANIMS } from '../art/rig';
 
@@ -40,6 +42,8 @@ export interface ViewHost {
 }
 
 const CH = 512;
+/** Rand der Boden-Stücke (für die Oberseiten erhöhter Felder an den Stück-Grenzen) */
+const GM = 32;
 const humanAll = Object.keys(HUMAN_ANIMS);
 const beastAll = Object.keys(BEAST_ANIMS);
 
@@ -51,7 +55,8 @@ export class WorldScene extends Phaser.Scene {
   actors!: ActorLayer;
   fx!: FxLayer;
   guide!: GuideLayer;
-  private chunks = new Map<string, { img: Phaser.GameObjects.Image; key: string; used: number }>();
+  private chunks = new Map<string, { img: Phaser.GameObjects.Image; key: string; used: number; strips: Phaser.GameObjects.Image[]; skeys: string[]; vis: boolean }>();
+  private cliffStyle: CliffStyle = 'rock';
   private chunkQueue: string[] = [];
   private props: { p: PropInst; img: Phaser.GameObjects.Image; occl: boolean; depth: number; alpha: number; hx: number; hy: number; vis: boolean }[] = [];
   private map: GameMap | null = null;
@@ -70,7 +75,7 @@ export class WorldScene extends Phaser.Scene {
   fps = 60;
   private fpsAcc = 0; private fpsN = 0;
   /** Lichtquellen der Requisiten im Gebiet */
-  private staticLights: { x: number; y: number; r: number; c: number; flick: number; seed: number }[] = [];
+  private staticLights: { x: number; y: number; z: number; r: number; c: number; flick: number; seed: number }[] = [];
 
   constructor(ready: () => void) { super({ key: 'world' }); this.ready = ready; }
 
@@ -167,7 +172,7 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------------------------------------------------------------- Gebiet laden
   setMap(map: GameMap, def: MapDef): void {
-    for (const c of this.chunks.values()) { c.img.destroy(); this.textures.remove(c.key); }
+    for (const c of this.chunks.values()) this.dropChunk(c);
     this.chunks.clear(); this.chunkQueue.length = 0;
     for (const p of this.props) p.img.destroy();
     this.props = [];
@@ -176,17 +181,21 @@ export class WorldScene extends Phaser.Scene {
     this.guide.clear();
     this.map = map;
     this.theme = themeOf(def.theme);
+    this.cliffStyle = cliffStyle(def.layout, this.theme.id);
+    this.actors.ground = map; this.fx.ground = map; this.guide.ground = map;
     this.staticLights = [];
     for (const p of map.props) {
       const art = paintProp(p.type, p.v, p.s, p.rot, this.theme);
       const key = `prop|${p.type}|${p.v}|${p.s}|${p.rot}|${this.theme.id}`;
       if (!this.textures.exists(key)) this.textures.addCanvas(key, art.c);
-      const img = this.add.image(isoX(p.x, p.y), isoY(p.x, p.y), key).setOrigin(art.ox / art.c.width, art.oy / art.c.height);
+      // auf erhöhtem Boden: um die Bodenhöhe angehoben und vor der eigenen Feldreihe sortiert
+      const gz = map.heightAt(p.x, p.y), up = map.level[Math.floor(p.y) * map.w + Math.floor(p.x)] > 0;
+      const img = this.add.image(isoX(p.x, p.y), isoY(p.x, p.y, gz), key).setOrigin(art.ox / art.c.width, art.oy / art.c.height);
       const flat = p.solid === 0 && !p.occl && !p.light && p.type !== 'altar' && p.type !== 'waystone';
-      const depth = flat ? 4 : 1000 + (p.x + p.y) * 10 + (p.type === 'wall' || p.type === 'cliff' ? 0.2 : 0);
+      const depth = flat ? (up ? 1000 + (Math.floor(p.x) + Math.floor(p.y) + 1.01) * 10 : 4) : 1000 + map.depthKey(p.x, p.y) * 10 + (p.type === 'wall' || p.type === 'cliff' ? 0.2 : 0);
       img.setDepth(depth);
       this.props.push({ p, img, occl: p.occl, depth, alpha: 1, hx: art.c.width, hy: art.c.height, vis: true });
-      if (p.light) this.staticLights.push({ x: p.x, y: p.y, r: p.light.r, c: Phaser.Display.Color.HexStringToColor(p.light.c).color, flick: p.light.flick, seed: Math.random() * 100 });
+      if (p.light) this.staticLights.push({ x: p.x, y: p.y, z: gz, r: p.light.r, c: Phaser.Display.Color.HexStringToColor(p.light.c).color, flick: p.light.flick, seed: Math.random() * 100 });
     }
     // Sichtbare Stücke sofort malen
     this.updateChunks(true);
@@ -194,7 +203,7 @@ export class WorldScene extends Phaser.Scene {
   }
   /** Gebiet verlassen (zurück zum Titel) */
   clearMap(): void {
-    for (const c of this.chunks.values()) { c.img.destroy(); this.textures.remove(c.key); }
+    for (const c of this.chunks.values()) this.dropChunk(c);
     this.chunks.clear(); this.chunkQueue.length = 0;
     for (const p of this.props) p.img.destroy();
     this.props = [];
@@ -236,7 +245,8 @@ export class WorldScene extends Phaser.Scene {
     const cam = this.cameras.main;
     const vw = cam.width / cam.zoom, vh = cam.height / cam.zoom;
     const x0 = Math.floor((this.camX - vw / 2 - 64) / CH), x1 = Math.floor((this.camX + vw / 2 + 64) / CH);
-    const y0 = Math.floor((this.camY - vh / 2 - 64) / CH), y1 = Math.floor((this.camY + vh / 2 + 64) / CH);
+    // unten mehr Rand: erhöhtes Gelände (Berge) ragt aus tieferen Stücken nach oben ins Bild
+    const y0 = Math.floor((this.camY - vh / 2 - 64) / CH), y1 = Math.floor((this.camY + vh / 2 + 190) / CH);
     const minX = Math.floor(isoX(0, map.h) / CH), maxX = Math.floor(isoX(map.w, 0) / CH), maxY = Math.floor(isoY(map.w, map.h) / CH);
     let made = 0;
     for (let cy = Math.max(-1, y0); cy <= Math.min(maxY, y1); cy++) for (let cx = Math.max(minX, x0); cx <= Math.min(maxX, x1); cx++) {
@@ -244,20 +254,33 @@ export class WorldScene extends Phaser.Scene {
       const ex = this.chunks.get(id);
       if (ex) { ex.used = this.frameN; continue; }
       if (!all && made >= 2) continue;
-      const c = document.createElement('canvas'); c.width = CH; c.height = CH;
+      // mit Rand (links/rechts/unten GM): daraus nehmen die erhöhten Reihen ihre Oberseiten
+      const c = document.createElement('canvas'); c.width = CH + GM * 2; c.height = CH + GM;
       const g = c.getContext('2d')!;
-      paintGround(g, map, this.theme, cx * CH, cy * CH, CH, CH);
-      const key = `gchunk|${map.id}|${id}|${Math.random().toString(36).slice(2, 7)}`;
+      paintGround(g, map, this.theme, cx * CH - GM, cy * CH, CH + GM * 2, CH + GM);
+      const tag = `${map.id}|${id}|${Math.random().toString(36).slice(2, 7)}`;
+      const key = `gchunk|${tag}`;
       this.textures.addCanvas(key, c);
-      const img = this.add.image(cx * CH, cy * CH, key).setOrigin(0).setDepth(0);
-      this.chunks.set(id, { img, key, used: this.frameN });
+      const img = this.add.image(cx * CH - GM, cy * CH, key).setOrigin(0).setDepth(0);
+      const st = buildStrips(this, map, this.theme, this.cliffStyle, cx * CH, cy * CH, CH, c, cx * CH - GM, cy * CH, tag);
+      this.chunks.set(id, { img, key, used: this.frameN, strips: st.imgs, skeys: st.keys, vis: true });
       made++;
+    }
+    // nur sichtbare Stücke zeichnen
+    for (const ch of this.chunks.values()) {
+      const vis = ch.used === this.frameN;
+      if (vis !== ch.vis) { ch.vis = vis; ch.img.setVisible(vis); for (const s of ch.strips) s.setVisible(vis); }
     }
     // Alte Stücke entsorgen
     if (this.chunks.size > 40) {
       const old = [...this.chunks.entries()].sort((a, b) => a[1].used - b[1].used);
-      for (let i = 0; i < old.length - 36; i++) { old[i][1].img.destroy(); this.textures.remove(old[i][1].key); this.chunks.delete(old[i][0]); }
+      for (let i = 0; i < old.length - 36; i++) { this.dropChunk(old[i][1]); this.chunks.delete(old[i][0]); }
     }
+  }
+  private dropChunk(c: { img: Phaser.GameObjects.Image; key: string; strips: Phaser.GameObjects.Image[]; skeys: string[] }): void {
+    c.img.destroy(); this.textures.remove(c.key);
+    for (const s of c.strips) s.destroy();
+    for (const k of c.skeys) this.textures.remove(k);
   }
 
   // ---------------------------------------------------------------- Jedes Bild
@@ -280,7 +303,7 @@ export class WorldScene extends Phaser.Scene {
     // Kamera
     const o = host.camOverride;
     const tx = o ? isoX(o.x, o.y) : this.actors.heroSX;
-    const ty = o ? isoY(o.x, o.y) - 20 : this.actors.heroSY - 26;
+    const ty = o ? isoY(o.x, o.y, this.map.heightAt(o.x, o.y)) - 20 : this.actors.heroSY - 26;
     const k = 1 - Math.exp(-dt * (o ? 2.5 : 9));
     this.camX += (tx - this.camX) * k; this.camY += (ty - this.camY) * k;
     if (Math.abs(tx - this.camX) > 600 || this.frameN < 3) { this.camX = tx; this.camY = ty; }
@@ -346,17 +369,18 @@ export class WorldScene extends Phaser.Scene {
     };
     // Held trägt Licht (nachts stärker)
     const h = w.hero;
-    put(h.x, h.y, 0.8, 4.5 + host.heroLight * 3, 0xffd8a0, 0.35 + host.heroLight * 0.5);
+    const gz = (x: number, y: number) => this.map!.heightAt(x, y);
+    put(h.x, h.y, 0.8 + gz(h.x, h.y), 4.5 + host.heroLight * 3, 0xffd8a0, 0.35 + host.heroLight * 0.5);
     const tt = time / 1000;
     for (const l of this.staticLights) {
       const fl = 1 - l.flick * 0.12 * (Math.sin(tt * 9 + l.seed) * 0.5 + Math.sin(tt * 23 + l.seed * 3) * 0.5);
-      put(l.x, l.y, 0.6, l.r * fl, l.c, 0.9);
+      put(l.x, l.y, 0.6 + l.z, l.r * fl, l.c, 0.9);
     }
-    for (const l of this.fx.lights) put(l.x, l.y, 0.8, l.r, l.c, Math.min(1, (l.life / l.max) * l.i));
+    for (const l of this.fx.lights) put(l.x, l.y, 0.8 + gz(l.x, l.y), l.r, l.c, Math.min(1, (l.life / l.max) * l.i));
     // Wegweiser glimmt nachts
-    for (const l of this.guide.lights) put(l.x, l.y, 0.1, 1.3, 0xffd98a, l.a);
+    for (const l of this.guide.lights) put(l.x, l.y, 0.1 + gz(l.x, l.y), 1.3, 0xffd98a, l.a);
     // Leuchtende Gegner (Irrlichter, Geister)
-    for (const a of w.actors) if (a.alive && a.def?.color && (a.ghost || a.def.rank === 'boss' || a.def.rank === 'final')) put(a.x, a.y, 1, 3 + a.r * 2, Phaser.Display.Color.HexStringToColor(a.def.color).color, 0.5);
+    for (const a of w.actors) if (a.alive && a.def?.color && (a.ghost || a.def.rank === 'boss' || a.def.rank === 'final')) put(a.x, a.y, 1 + gz(a.x, a.y), 3 + a.r * 2, Phaser.Display.Color.HexStringToColor(a.def.color).color, 0.5);
     rt.endDraw();
     rt.setAlpha(amb.dark > 0.02 ? 1 : 0);
   }
@@ -383,14 +407,21 @@ export class WorldScene extends Phaser.Scene {
     const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
     const p = this.cameras.main.getWorldPoint(cssX * dpr, cssY * dpr);
     // Iso zurückrechnen: X=(x−y)*32, Y=(x+y)*16
-    const a = p.x / 32, b = p.y / 16;
-    return { x: (a + b) / 2, y: (b - a) / 2 };
+    // auf erhöhtem Boden: zweimal mit der Bodenhöhe am Schätzpunkt nachrechnen
+    let x = 0, y = 0, z = 0;
+    for (let k = 0; k < 3; k++) {
+      const a = p.x / 32, b = (p.y + z * PPU * 0.866) / 16;
+      x = (a + b) / 2; y = (b - a) / 2;
+      z = this.map ? this.map.heightAt(x, y) : 0;
+    }
+    return { x, y };
   }
   /** Welt → Bildschirm (CSS-Pixel) */
   worldToScreen(x: number, y: number, z = 0): { x: number; y: number } {
     const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
     const cam = this.cameras.main;
-    const sx = (isoX(x, y) - cam.worldView.x) * cam.zoom, sy = (isoY(x, y, z) - cam.worldView.y) * cam.zoom;
+    const gz = this.map ? this.map.heightAt(x, y) : 0;
+    const sx = (isoX(x, y) - cam.worldView.x) * cam.zoom, sy = (isoY(x, y, z + gz) - cam.worldView.y) * cam.zoom;
     return { x: sx / dpr, y: sy / dpr };
   }
 }
